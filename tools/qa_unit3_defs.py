@@ -165,7 +165,7 @@ questions = [
         "topicId": "u3-t15",
         "answer": (
             "<b>Grading Up:</b><br>"
-            "A system of continuous outcrossing in which purebred sires of an established, superior breed are mated "
+            "A system of outbreeding (continuous backcrossing) in which purebred sires of an established, superior breed are mated "
             "successively generation after generation to nondescript, unimproved indigenous scrub females and their female descendants.<br><br>"
             "<b>Inheritance in 4th Generation (G4):</b><br>"
             "The fraction of improved/exotic breed inheritance increases in successive backcross generations according to the formula: <code>1 - (&frac12;)<sup>n</sup></code>.<br>"

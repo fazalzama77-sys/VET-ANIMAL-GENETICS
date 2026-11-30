@@ -1076,7 +1076,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "An attribute or set of attributes that uniquely identifies every record in a veterinary database table is the:",
+        "q": "The chosen candidate key (non-null attribute or set of attributes) designated to uniquely identify every record in a veterinary database table is the:",
         "o": [
           "Foreign Key",
           "Primary Key",
@@ -2134,13 +2134,12 @@ var quizBank = {
     ],
     "fib": [
       {
-        "q": "The term 'Biometry' was coined by Sir Francis ______.",
+        "q": "The 'Father of Biometry' who established early biometric methods in heredity is Sir Francis ______.",
         "a": [
-          "Galton",
-          "Francis Galton"
+          "Galton"
         ],
         "a_display": "Galton",
-        "e": "Sir Francis Galton coined the term 'Biometry' and established early biometric methods in heredity.",
+        "e": "Sir Francis Galton is recognized as the Father of Biometry for establishing early biometric methods in heredity (the term 'biometry' itself was coined by W. F. R. Weldon).",
         "topicId": "u1-t01",
         "subSection": "u1-s1",
         "diff": 1
@@ -2296,7 +2295,7 @@ var quizBank = {
           "68.3",
           "68"
         ],
-        "a_display": "68.27%",
+        "a_display": "68.27",
         "e": "The area under a normal curve between μ - σ and μ + σ is approximately 68.27%.",
         "topicId": "u1-t11",
         "subSection": "u1-s2",
@@ -2320,8 +2319,7 @@ var quizBank = {
           "sigma",
           "σ",
           "1 sigma",
-          "1σ",
-          "s"
+          "1σ"
         ],
         "a_display": "σ (sigma)",
         "e": "The inflection points of a normal curve occur at one standard deviation on either side of the mean (μ ± σ).",
@@ -2386,7 +2384,7 @@ var quizBank = {
           "r"
         ],
         "a_display": "Correlation",
-        "e": "r = sqrt(b_yx * b_xy). The correlation coefficient is the geometric mean of the two regression coefficients.",
+        "e": "r = ± sqrt(b_yx * b_xy), taking the common algebraic sign of b_yx and b_xy. In magnitude, the correlation coefficient is the geometric mean of the two regression coefficients.",
         "topicId": "u1-t13",
         "subSection": "u1-s3",
         "diff": 2
@@ -2792,7 +2790,7 @@ var quizBank = {
           "one"
         ],
         "a_display": "1",
-        "e": "df = k − 1. One further df is lost for each parameter estimated from the data (e.g., k − 2 when the gene frequency is estimated when testing Mendelian or H–W ratios with 3 classes).",
+        "e": "df = k − 1. One further df is lost for each parameter estimated from the data (e.g., k − 2 = 1 when allele frequency is estimated in Hardy–Weinberg testing with 3 genotype classes; fixed Mendelian ratios lose no extra df).",
         "topicId": "u1-t17",
         "subSection": "u1-s4",
         "diff": 2,
@@ -2804,7 +2802,9 @@ var quizBank = {
           "error",
           "residual",
           "error or residual",
-          "within"
+          "within",
+          "within-group",
+          "within-groups"
         ],
         "a_display": "Error (residual / within-group)",
         "e": "Total SS = Treatment (between-group) SS + Error (within-group, residual) SS. In RBD a block SS is also separated out.",
@@ -3219,7 +3219,7 @@ var quizBank = {
           "It is an autosomal sex-limited gene whose expression is triggered by estrogens"
         ],
         "a": 1,
-        "e": "The O (orange) locus is on the X chromosome. Heterozygous females (X^O X^B) form a mosaic of orange and black patches due to random lyonization.",
+        "e": "The O (orange) locus is on the X chromosome. Heterozygous females (X^O X^o, with autosomal black allele B_) form a mosaic of orange and black patches due to random lyonization.",
         "topicId": "u2-t09",
         "subSection": "u2-s2",
         "diff": 2
@@ -3723,7 +3723,7 @@ var quizBank = {
           "0"
         ],
         "a": 0,
-        "e": "df = Number of genotypes (3) - Number of independent alleles estimated (2) = 3 - 2 = 1.",
+        "e": "df = Number of genotypes (3) - 1 (fixed total N) - Number of independent allele frequencies estimated (1) = 3 - 1 - 1 = 1 (since q = 1 - p).",
         "topicId": "u2-t21",
         "subSection": "u2-s4",
         "diff": 2
@@ -4669,7 +4669,7 @@ var quizBank = {
       {
         "q": "Taq DNA polymerase used in PCR is isolated from the thermophilic bacterium Thermus aquaticus.",
         "a": true,
-        "e": "Taq polymerase is derived from Thermus aquaticus, remaining enzymatic active after repeated cycles at 95°C.",
+        "e": "Taq polymerase is derived from Thermus aquaticus, remaining enzymatically active after repeated cycles at 95°C.",
         "topicId": "u2-t18",
         "subSection": "u2-s3",
         "diff": 1
@@ -4733,7 +4733,7 @@ var quizBank = {
       {
         "q": "Genetic drift has a much more pronounced effect in large livestock populations than in small herds.",
         "a": false,
-        "e": "Genetic drift is inversely proportional to population size (1 / (2*Ne)); its effects are strongest in very small populations.",
+        "e": "The variance of genetic drift per generation is inversely proportional to population size (pq / (2*Ne), with inbreeding rate ΔF = 1 / (2*Ne)); its effects are strongest in very small populations.",
         "topicId": "u2-t22",
         "subSection": "u2-s4",
         "diff": 1
@@ -5077,7 +5077,8 @@ var quizBank = {
       {
         "q": "Crossing over occurs during the ______ sub-stage of Prophase I of meiosis.",
         "a": [
-          "pachytene"
+          "pachytene",
+          "pachynema"
         ],
         "a_display": "Pachytene",
         "e": "Genetic crossing over and chiasma formation occur during pachytene.",
@@ -5329,7 +5330,7 @@ var quizBank = {
           "one"
         ],
         "a_display": "1",
-        "e": "Degrees of freedom = 3 genotypes - 2 alleles = 1 df.",
+        "e": "Degrees of freedom = 3 genotypes - 1 (total N) - 1 (allele frequency estimated) = 1 df.",
         "topicId": "u2-t21",
         "subSection": "u2-s4",
         "diff": 2
@@ -5372,7 +5373,8 @@ var quizBank = {
       {
         "q": "Random mating in a population is also referred to as ______.",
         "a": [
-          "panmixia"
+          "panmixia",
+          "panmixis"
         ],
         "a_display": "Panmixia",
         "e": "Panmixia is the biological term for completely random mating where every individual has an equal chance of mating.",
@@ -5499,11 +5501,10 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "The direction of shell coiling in the snail Limnaea, decided by the mother's genotype rather than the offspring's own, is a classic example of maternal ______.",
+        "q": "The direction of shell coiling in the snail Lymnaea (Limnaea), decided by the mother's genotype rather than the offspring's own, is a classic example of maternal ______.",
         "a": [
           "effect",
-          "effects",
-          "inheritance"
+          "effects"
         ],
         "a_display": "Effect",
         "e": "In maternal effect the offspring's phenotype follows the mother's nuclear genotype (via substances in the egg), so the ratio appears one generation late. It differs from true cytoplasmic (mitochondrial) inheritance.",
@@ -5596,8 +5597,7 @@ var quizBank = {
         "q": "The systematic arrangement of metaphase chromosomes in homologous pairs by size and centromere position is called a ______.",
         "a": [
           "karyotype",
-          "karyogram",
-          "idiogram"
+          "karyogram"
         ],
         "a_display": "Karyotype (karyogram)",
         "e": "A karyotype is used to detect numerical and structural aberrations (e.g., the 1/29 translocation) in breeding bulls. A diagrammatic karyotype is an idiogram.",
@@ -6113,7 +6113,7 @@ var quizBank = {
           "64"
         ],
         "a": 2,
-        "e": "Horse provides n = 32 and Donkey provides n = 31, producing a hybrid mule with 2n = 63 chromosomes that cannot pair during meiotic meiosis, causing sterility.",
+        "e": "Horse provides n = 32 and Donkey provides n = 31, producing a hybrid mule with 2n = 63 chromosomes that cannot pair during meiosis, causing sterility.",
         "topicId": "u3-t11",
         "subSection": "u3-s2",
         "diff": 2
@@ -6189,7 +6189,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "Which indigenous dairy cattle breed of Gujarat has a convex forehead, pendulous long ears, and lyre-shaped horns?",
+        "q": "Which indigenous dairy cattle breed of Gujarat has a convex forehead, pendulous long ears, and half-moon curved horns?",
         "o": [
           "Kankrej",
           "Gir",
@@ -6331,13 +6331,13 @@ var quizBank = {
       {
         "q": "The world-famous luxury cashmere (Pashmina) fiber is harvested from the undercoat of which goat breed found in Ladakh?",
         "o": [
-          "Changthangi (Cheghu)",
+          "Changthangi",
           "Gaddi hill goat",
           "Sirohi meat goat",
           "Osmanabadi breed"
         ],
         "a": 0,
-        "e": "Changthangi and Cheghu goats living at high altitudes in Ladakh/Himalayas produce ultra-fine Pashmina cashmere fiber (<15 microns).",
+        "e": "Changthangi (Ladakh) and Chegu (Himachal Pradesh) goats living at high altitudes produce ultra-fine Pashmina cashmere fiber (<15 microns).",
         "topicId": "u3-t15",
         "subSection": "u3-s3",
         "diff": 1
@@ -6416,7 +6416,7 @@ var quizBank = {
         "q": "In sire evaluation, Contemporary Comparison compares the performance of a bull's daughters against:",
         "o": [
           "Their own maternal dams evaluated across preceding lactation cycles",
-          "Contemporary herdmates born in the same herd, year, and season",
+          "Contemporary herdmates calving in the same herd, year, and season",
           "The national breed historical average regardless of season or feeding",
           "Full-sib sisters managed concurrently in an isolated research station"
         ],
@@ -6623,7 +6623,7 @@ var quizBank = {
         "diff": 1
       },
       {
-        "q": "In-vitro fertilization (IVF) coupled with transvaginal aspiration of immature oocytes from live cows is called:",
+        "q": "Transvaginal ultrasound-guided aspiration of immature oocytes from live cows for in-vitro fertilization (IVF) is called:",
         "o": [
           "Ovum Pick-Up (OPU)",
           "Embryo Bisection (EB)",
@@ -6651,12 +6651,12 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "Which indigenous sheep breed of Rajasthan has been designated as an endangered germplasm needing urgent in-situ conservation?",
+        "q": "Which localized desert sheep breed of Bikaner and Jaisalmer in Rajasthan has a small purebred population requiring targeted in-situ conservation?",
         "o": [
           "Chokla / Shekhawati",
           "Sonadi / Chanothar",
           "Malpura carpet breed",
-          "Pugal / Kheri"
+          "Pugal"
         ],
         "a": 3,
         "e": "Several native breeds with restricted geographical pockets (e.g. Pugal sheep, Toda buffalo, Punganur dwarf cow) require targeted conservation.",
@@ -7231,7 +7231,7 @@ var quizBank = {
         "exam": true
       },
       {
-        "q": "In the equiparent (Rice's) sire index, the sire's index is computed as:",
+        "q": "In the equiparent (Mount Hope / Hansson-Yapp) sire index, the sire's index is computed as:",
         "o": [
           "2D − M",
           "D − M",
@@ -7669,7 +7669,7 @@ var quizBank = {
       {
         "q": "The Central Zoo Authority (CZA) is the statutory body regulating captive conservation breeding programs in India.",
         "a": true,
-        "e": "CZA coordinates coordinated conservation breeding for 73 endangered species across Indian zoos.",
+        "e": "CZA coordinates conservation breeding for endangered species across Indian zoos.",
         "topicId": "u3-t28",
         "subSection": "u3-s5",
         "diff": 1
@@ -8008,7 +8008,7 @@ var quizBank = {
           "62.5%",
           "5/8"
         ],
-        "a_display": "62.5% (5/8)",
+        "a_display": "62.5 (5/8)",
         "e": "Exotic inheritance is capped at 50% to 62.5% to balance milk yield and environmental adaptation.",
         "topicId": "u3-t14",
         "subSection": "u3-s3",
@@ -8198,12 +8198,13 @@ var quizBank = {
         "diff": 2
       },
       {
-        "q": "The French mini-straw standardly used for packaging frozen bull semen has a volume of 0.______ mL.",
+        "q": "The French mini-straw routinely used for packaging frozen bull semen has a volume of ______ mL.",
         "a": [
-          "25",
-          "25 ml"
+          "0.25",
+          ".25",
+          "0.25 ml"
         ],
-        "a_display": "25",
+        "a_display": "0.25",
         "e": "French mini-straws hold 0.25 mL of cryopreserved semen.",
         "topicId": "u3-t22",
         "subSection": "u3-s4",

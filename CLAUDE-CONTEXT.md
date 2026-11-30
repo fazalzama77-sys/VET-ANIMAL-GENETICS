@@ -4,7 +4,7 @@ Read this whole file before doing anything else. It tells you who I am, what we 
 building, the codebase layout, my conventions, and how I prefer to work. After reading,
 say "Got it — what do you want to work on?" and wait for my actual task.
 
-**Last updated:** 2026-11-24 (100% Offline Interactive Visual Lab & 3D Simulation Engine across all 104 topics, `vgen-v29`, dual paper readiness, 100+ term glossary, offline PWA)
+**Last updated:** 2026-11-30 (Full Units 1–3 academic, statistical & ICAR/NBAGR breed accuracy audit & fixes completed across Theory, Practical, WHY, Q&A, 690-Q Quiz, 660-Term Glossary, Visual Lab/3D Simulations, and UI Search; `vgen-v29`, dual paper readiness, offline PWA)
 
 ---
 
@@ -47,7 +47,7 @@ This project follows the exact proven architecture, three-layer navigation model
 4. **Question & Answer** — Written-exam practice: short notes, long answers, differentiate-between tables, definitions, and numerical problems.
 5. **Quiz** — MCQ / True-False / Fill-blank, with unit-wise, paper-wise, grand mock test, practical, Exam Mode (timed) and Smart Review (spaced repetition).
 6. **Dashboard** — Dual VCI Board Exam readiness gauges (Paper I vs Paper II), 6-Unit Mastery Matrix, streak tracker, 84-day heatmap, and 5-box Leitner memory pipeline (0–1000 XP Genetics Mastery Index).
-7. **Library** — Bookmarks · Personal Notes · Multi-colour Highlights · 100+ Term UG Animal Genetics Glossary with SpeechSynthesis audio pronunciation.
+7. **Library** — Bookmarks · Personal Notes · Multi-colour Highlights · 660-Term UG Animal Genetics Glossary with SpeechSynthesis audio pronunciation.
 8. **Settings** — Theme selection (Light canonical default, optional Dark), data backup/restore (JSON), and about modal.
 
 ### Exam Structure (VCI Annual Board Examination)
@@ -107,7 +107,8 @@ D:\ANIMAL GENETICS APPLICATION\
 ├── SYNC-TO-REPO.bat           Local offline robocopy mirror into repo/
 ├── index.html                 Single-page app shell. All sections live here.
 ├── manifest.json              PWA manifest (theme-color #1565c0)
-├── service-worker.js          Offline cache (CACHE_VERSION = "vgen-v29")
+├── service-worker.js          Versioned offline cache and network-first delivery
+├── version.json               Generated SHA-256 release version
 ├── README.md                  Content writing guide
 ├── REPO.md                    GitHub repository guide
 ├── CLAUDE-CONTEXT.md          THIS FILE (AI reads this first)
@@ -137,7 +138,7 @@ D:\ANIMAL GENETICS APPLICATION\
 │   ├── app.js                 Router + shell + section renderers + highlighter + inline sim mount/unmount
 │   ├── quiz.js                Quiz engine (window.quizApp)
 │   ├── dashboard.js           Analytics & dual paper readiness (window.dashboardApp)
-│   ├── glossary.js            100+ term UG dictionary + tooltip decorator + SpeechSynthesis
+│   ├── glossary.js            660-term UG dictionary + tooltip decorator + SpeechSynthesis
 │   ├── search.js              Global search engine (Ctrl+K)
 │   ├── deep-guide.js          Deep diagnostic guide overlay
 │   ├── events.js              Department announcements renderer
@@ -179,7 +180,10 @@ explains something. Complete UG coverage, but nothing irrelevant.**
 - **`clinical` = an applied note at the bottom of EVERY topic.** Written for Indian
   practice: name the breeds, field breeding policies, herd data conditions, and practical breeding decisions.
 - Use ALL-CAPS bold for section headers inside `desc`, and `<ul><li>` for lists.
-- HTML allowed in content fields: `<b> <i> <br> <ul> <li> <ol> <p> <sup>`.
+- HTML allowed in content fields: `<b> <i> <br> <ul> <li> <ol> <p> <sup> <sub>`. Never leave raw LaTeX escapes (`\bar{x}`, `\hat{y}`, `$...$`) or invalid HTML entities (`&supn;`)—use Unicode (`x̄`, `Ŷ`, `μ`, `σ²`, `χ²`) or HTML tags instead (no MathJax/KaTeX runtime is bundled).
+- **Content generator vs direct edit workflow:**
+  - `data/data-theory-unit1.JS`, `data/data-theory-unit2.JS`, and `data/data-theory-unit3.JS` contain direct post-generator edits and MUST be edited directly (do **not** overwrite them by running `tools/build_unit1.py` / `build_unit2.py` / `build_unit3.py`).
+  - `data/data-practical.JS` (rebuild with `python tools/build_practical.py` and re-attach `img`/`imgCaption` from `tools/image_updates_map.json`), `data/data-why.JS` (`python tools/build_why.py`), `data/data-qa.JS` (`python tools/build_qa.py`), and `data/data-quiz.JS` (`python tools/assemble_quiz.py` — keep 230 questions/unit = 90 MCQ / 45 TF / 45 FIB + 50 exam questions intact) stay synced with their `tools/*.py` sources.
 
 ### Mandatory Content Boundaries
 - **No Darwinian theory, evolutionary-origin explanations, ancestry narratives, or
@@ -202,4 +206,4 @@ explains something. Complete UG coverage, but nothing irrelevant.**
 2. **Local Mirror Tool:**
    - Run `SYNC-TO-REPO.bat` whenever an offline mirror is required for USB distribution.
 3. **Cache Bumping:**
-   - Bump `CACHE_VERSION` in `service-worker.js` (`vgen-v1` → `vgen-v2`) before every major release.
+   - The uploader generates the build hash and updates the service worker and asset URLs.

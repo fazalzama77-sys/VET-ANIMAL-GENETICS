@@ -876,25 +876,31 @@ window.simEngine = (function () {
     var pts = [], maxY = 0;
     var power = kurt > 3 ? 2 - (kurt - 3) * 0.28 : 2 + (3 - kurt) * 0.9;
     var meanSum = 0, wSum = 0, modeX = 0;
+    var dx = 8 / 160;
     for (var i = 0; i <= 160; i++) {
-      var x = -4 + (8 * i) / 160;
+      var x = -4 + dx * i;
       var base = Math.exp(-0.5 * Math.pow(Math.abs(x), Math.max(0.8, power)));
       var cdf = env.math.normalCDF(skew * x * 1.35);
       var y = 2 * base * cdf;
       pts.push({ x: x, y: y });
-      if (y > maxY) { maxY = y; modeX = x; }
       meanSum += x * y;
       wSum += y;
     }
+    var area = (wSum * dx) || 1;
+    for (var ii = 0; ii < pts.length; ii++) {
+      pts[ii].y /= area;
+      if (pts[ii].y > maxY) { maxY = pts[ii].y; modeX = pts[ii].x; }
+    }
+    var yTop = Math.max(maxY, 0.4);
     var meanX = meanSum / (wSum || 1);
     var cum = 0, medX = 0;
     for (var j = 0; j < pts.length; j++) {
-      cum += pts[j].y;
-      if (cum >= wSum / 2) { medX = pts[j].x; break; }
+      cum += pts[j].y * dx;
+      if (cum >= 0.5) { medX = pts[j].x; break; }
     }
 
     function sx(x) { return pad.l + ((x + 4) / 8) * (w - pad.l - pad.r); }
-    function sy(y) { return h - pad.b - (y / (maxY * 1.18 || 1)) * (h - pad.t - pad.b); }
+    function sy(y) { return h - pad.b - (y / (yTop * 1.18)) * (h - pad.t - pad.b); }
 
     // Top legend
     [["Mode", P.purple], ["Median", P.teal], ["Mean", P.coral], ["Normal Ref", P.textFaint]].forEach(function (it, idx) {
@@ -904,7 +910,7 @@ window.simEngine = (function () {
       ctx.fillText(it[0], lx + 16, 22);
     });
 
-    // Reference Mesokurtic Symmetric dashed curve
+    // Reference Mesokurtic Symmetric dashed curve (Standard Normal PDF)
     ctx.save();
     ctx.setLineDash([5, 5]);
     ctx.strokeStyle = P.textFaint;
@@ -912,7 +918,7 @@ window.simEngine = (function () {
     ctx.beginPath();
     for (var k = 0; k <= 100; k++) {
       var rx = -4 + (8 * k) / 100;
-      var ry = Math.exp(-0.5 * rx * rx) * (maxY * 0.72);
+      var ry = env.math.normalPDF(rx, 0, 1);
       if (k === 0) ctx.moveTo(sx(rx), sy(ry)); else ctx.lineTo(sx(rx), sy(ry));
     }
     ctx.stroke();
@@ -1140,8 +1146,8 @@ window.simEngine = (function () {
         { label: "Slope (b_yx)", value: reg.b.toFixed(3), tone: "accent" },
         { label: "R² (Explained)", value: (reg.r2 * 100).toFixed(1) + "%", tone: "purple" }
       ],
-      insight: "<b>Click anywhere on the plot</b> to add an animal observation and watch the red residuals and least-squares line adjust! <b>R² = " + (reg.r2 * 100).toFixed(1) + "%</b> of the variance in Y is explained by X. Remember: <b>r = √(b_yx · b_xy)</b> and both regression coefficients always share the same sign as r.",
-      formula: "Ŷ = a + bX   |   b = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²   |   r = √(b_yx · b_xy)   |   −1 ≤ r ≤ +1"
+      insight: "<b>Click anywhere on the plot</b> to add an animal observation and watch the red residuals and least-squares line adjust! <b>R² = " + (reg.r2 * 100).toFixed(1) + "%</b> of the variance in Y is explained by X. Remember: <b>r = ±√(b_yx · b_xy)</b> and both regression coefficients always share the same sign as r.",
+      formula: "Ŷ = a + bX   |   b = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²   |   r = ±√(b_yx · b_xy)   |   −1 ≤ r ≤ +1"
     };
   };
   corrReg.onPointerDown = function (pos, st) {
@@ -1442,7 +1448,7 @@ window.simEngine = (function () {
       var mn = env.math.mean(vals), sd = env.math.sd(vals, true);
       var outVal = fnName === "AVERAGE" ? mn.toFixed(2) + " L" :
         (fnName === "STDEV.S" ? sd.toFixed(2) + " L" :
-        (fnName === "TTEST" ? "p = 0.032 (*)" : "p = 0.418 (NS)"));
+        (fnName === "TTEST" ? "p = 0.007 (**)" : "p = 0.259 (NS)"));
       var syntax = fnName === "AVERAGE" ? "=AVERAGE(B2:B7)" :
         (fnName === "STDEV.S" ? "=STDEV.S(B2:B7)" :
         (fnName === "TTEST" ? "=T.TEST(B2:B7, C2:C7, 2, 2)" : "=CHISQ.TEST(B2:B3, C2:C3)"));
@@ -1475,7 +1481,9 @@ window.simEngine = (function () {
       }
       for (var r = 0; r < rows.length; r++) {
         for (var c2 = 0; c2 < 4; c2++) {
-          var isSel = c2 === 1 || (c2 === 2 && (fnName === "TTEST" || fnName === "CHISQ.TEST"));
+          var isSel = fnName === "CHISQ.TEST"
+            ? (r < 2 && (c2 === 1 || c2 === 2))
+            : (c2 === 1 || (c2 === 2 && fnName === "TTEST"));
           ctx.fillStyle = isSel ? P.tealLight : P.surface;
           ctx.fillRect(padX + c2 * cw, y0 + (r + 1) * rh, cw, rh);
           ctx.strokeStyle = P.border; ctx.strokeRect(padX + c2 * cw, y0 + (r + 1) * rh, cw, rh);
@@ -1710,7 +1718,7 @@ window.simEngine = (function () {
           seed = (seed * 16807) % 2147483647;
           var u = (seed / 2147483647) - 0.5;
           var sdDrift = Math.sqrt((dp * (1 - dp)) / (2 * ne));
-          dp = Math.max(0, Math.min(1, dp + u * sdDrift * 3.1));
+          dp = Math.max(0, Math.min(1, dp + u * sdDrift * Math.sqrt(12)));
           arr.push(dp);
         }
         driftLines.push(arr);
@@ -2036,7 +2044,9 @@ window.simEngine = (function () {
       ctx.beginPath(); ctx.moveTo(sx(cutX), pad.t); ctx.lineTo(sx(cutX), h - pad.b); ctx.stroke();
       herd.forEach(function (a) { a.sel = a.x >= cutX; if (a.sel) selSet.push(a); });
     } else if (method === "icl") {
-      var cxCut = 52, cyCut = 52;
+      var sortedICL = herd.map(function (a) { return Math.min(a.x, a.y); }).sort(function (a, b) { return b - a; });
+      var cutICL = sortedICL[19];
+      var cxCut = cutICL, cyCut = cutICL;
       ctx.fillStyle = P.okSoft;
       ctx.fillRect(sx(cxCut), pad.t, w - pad.r - sx(cxCut), sy(cyCut) - pad.t);
       ctx.strokeStyle = P.ok; ctx.lineWidth = 2.5;
@@ -2046,15 +2056,25 @@ window.simEngine = (function () {
       var sortedI = herd.slice().sort(function (a, b) { return b.score - a.score; });
       var cutI = sortedI[19].score;
       var xTop = Math.max(0, (cutI - 40) / 0.6);
-      var yRight = Math.max(0, (cutI - 60) / 0.4);
+      var rawYRight = (cutI - 60) / 0.4;
       ctx.beginPath();
       ctx.moveTo(sx(xTop), sy(100));
-      ctx.lineTo(sx(100), sy(yRight));
+      if (rawYRight >= 0) {
+        ctx.lineTo(sx(100), sy(rawYRight));
+      } else {
+        var xBot = Math.min(100, cutI / 0.6);
+        ctx.lineTo(sx(xBot), sy(0));
+        ctx.lineTo(sx(100), sy(0));
+      }
       ctx.lineTo(sx(100), pad.t);
       ctx.closePath();
       ctx.fillStyle = P.okSoft; ctx.fill();
       ctx.strokeStyle = P.ok; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(sx(xTop), sy(100)); ctx.lineTo(sx(100), sy(yRight)); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(sx(xTop), sy(100));
+      if (rawYRight >= 0) ctx.lineTo(sx(100), sy(rawYRight));
+      else ctx.lineTo(sx(Math.min(100, cutI / 0.6)), sy(0));
+      ctx.stroke();
       herd.forEach(function (a) { a.sel = a.score >= cutI; if (a.sel) selSet.push(a); });
     }
 
@@ -2229,14 +2249,15 @@ window.simEngine = (function () {
       ctx.fillText(sys.lbl, cx, h - pad.b + 20);
     });
 
+    var isSynth = env.cfg && env.cfg.tag && env.cfg.tag.indexOf("BREED SYNTHESIS") >= 0;
     return {
       readouts: [
         { label: "Mid-Parent (P̄)", value: pMid.toFixed(0) + " kg", tone: "accent" },
-        { label: "F1 Mean (F̄₁)", value: f1.toFixed(0) + " kg", tone: "teal" },
+        { label: isSynth ? "Synthetic Mean" : "F1 Mean (F̄₁)", value: f1.toFixed(0) + " kg", tone: "teal" },
         { label: "Heterosis (H%)", value: (hPct >= 0 ? "+" : "") + hPct.toFixed(2) + "%", tone: hPct > 0 ? "ok" : "danger" },
         { label: "Crisscross / 3-Rot", value: "66.7% / 85.7%", tone: "purple" }
       ],
-      insight: "<b>Heterosis (Hybrid Vigour):</b> F1 (" + f1 + " kg) exceeds mid-parent mean (" + pMid + " kg) by <b>+" + hPct.toFixed(1) + "%</b> due to dominance &amp; overdominance masking deleterious recessives. Retained heterosis at equilibrium: <b>2-breed Crisscrossing = 66.7%</b>, <b>3-breed Rotational = 85.7%</b>, and <b>n-breed Synthetic = (n−1)/n</b>!",
+      insight: "<b>Heterosis (Hybrid Vigour):</b> " + (isSynth ? "Synthesized crossbred" : "F1") + " (" + f1 + " kg) exceeds mid-parent mean (" + pMid + " kg) by <b>+" + hPct.toFixed(1) + "%</b> due to dominance &amp; overdominance masking deleterious recessives. Retained heterosis at equilibrium: <b>2-breed Crisscrossing = 66.7%</b>, <b>3-breed Rotational = 85.7%</b>, and <b>n-breed Synthetic = (n−1)/n</b>!",
       formula: "H% = [ (F̄₁ − P̄) / P̄ ] × 100   |   Rotational Retained H = (2ⁿ − 2) / (2ⁿ − 1)"
     };
   });

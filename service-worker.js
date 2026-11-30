@@ -1,20 +1,10 @@
-/* ============================================================
-   service-worker.js  —  Offline support
-   Animal Genetics and Breeding Studio
-   ------------------------------------------------------------
-   Strategy:
-     - App shell (HTML, CSS, JS, data files): cache first, then
-       update in the background. The site opens instantly and
-       works with no signal.
-     - Images: cache as they are used, up to a sensible limit.
-
-   IMPORTANT: bump CACHE_VERSION whenever you change any file in
-   PRECACHE, otherwise students keep seeing the old version.
-   ============================================================ */
-
-var CACHE_VERSION = "vgen-v29";
-var SHELL_CACHE = CACHE_VERSION + "-shell";
-var IMG_CACHE = CACHE_VERSION + "-img";
+/* Animal Genetics and Breeding Studio offline support. */
+var BUILD_HASH = "ab8e46ff765b2087402e0e1d2d8a759827ce9680c23cc4087f8ff3bca49167fc";
+var CACHE_PREFIX = "vgen:" + self.registration.scope + ":";
+var CACHE_NAME = CACHE_PREFIX + BUILD_HASH;
+var SCOPE_URL = new URL(self.registration.scope);
+var APP_INDEX = new URL("index.html", self.registration.scope);
+var VERSION_URL = new URL("version.json", self.registration.scope);
 
 var PRECACHE = [
   "./",
@@ -60,96 +50,90 @@ var PRECACHE = [
   "images/icon-maskable-512.png"
 ];
 
-self.addEventListener("install", function (e) {
-  e.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then(function (c) {
-        // addAll fails entirely if one file 404s, so add them one by one.
-        return Promise.all(PRECACHE.map(function (url) {
-          return c.add(url).catch(function () { /* skip missing file */ });
-        }));
-      })
-      .then(function () { return self.skipWaiting(); })
-  );
-});
+function versionedUrl(url) {
+  var versioned = new URL(url, self.registration.scope);
+  versioned.searchParams.set("v", BUILD_HASH);
+  return versioned.href;
+}
 
-self.addEventListener("activate", function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) {
-        if (k.indexOf(CACHE_VERSION) !== 0) return caches.delete(k);
+self.addEventListener("install", function (event) {
+  event.waitUntil((async function () {
+    var requestedHash = new URL(self.location.href).searchParams.get("v");
+    if (requestedHash && requestedHash !== BUILD_HASH) {
+      throw new Error("Service worker response does not match the requested build");
+    }
+    try {
+      var cache = await caches.open(CACHE_NAME);
+      // One missing optional asset should not prevent the worker from installing.
+      await Promise.allSettled(PRECACHE.map(function (path) {
+        return cache.add(new Request(versionedUrl(path), { cache: "no-store" }));
       }));
-    }).then(function () { return self.clients.claim(); })
-  );
+    } finally {
+      await self.skipWaiting();
+    }
+  })());
 });
 
-self.addEventListener("message", function (e) {
-  if (e.data && e.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+self.addEventListener("activate", function (event) {
+  event.waitUntil((async function () {
+    try {
+      var keys = await caches.keys();
+      await Promise.all(keys.filter(function (key) {
+        return (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) ||
+          /^vgen-v\d+-(?:shell|img)$/.test(key);
+      }).map(function (key) {
+        return caches.delete(key);
+      }));
+    } finally {
+      await self.clients.claim();
+    }
+  })());
+});
+
+async function offlineResponse(req, url, response) {
+  try {
+    var cache = await caches.open(CACHE_NAME);
+    var hit = await cache.match(req);
+    if (hit) return hit;
+
+    // Precached files use the build's query string. Only fall back for unversioned URLs.
+    if (!url.search) {
+      hit = await cache.match(versionedUrl(url));
+      if (hit) return hit;
+    }
+    if (url.pathname === APP_INDEX.pathname || url.pathname === SCOPE_URL.pathname) {
+      hit = await cache.match(versionedUrl(APP_INDEX));
+      if (hit) return hit;
+    }
+  } catch (error) {
+    // Storage may be unavailable, so let the browser handle the network failure.
   }
-});
+  return response;
+}
 
-self.addEventListener("fetch", function (e) {
-  var req = e.request;
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
   if (req.method !== "GET") return;
 
   var url = new URL(req.url);
-  if (url.origin !== location.origin) return;   // never touch third-party requests
+  if (url.origin !== self.location.origin) return;
 
-  // ---- HTML Navigation Requests (Opening app / refreshing while offline) ----
-  if (req.mode === "navigate" || (req.headers.get("accept") && req.headers.get("accept").indexOf("text/html") !== -1)) {
-    e.respondWith(
-      fetch(req).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(SHELL_CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        return caches.match("index.html").then(function (hit) {
-          return hit || caches.match("./");
-        });
-      })
-    );
+  var network = fetch(req, { cache: "no-store" });
+  if (url.pathname === VERSION_URL.pathname || url.searchParams.has("update_check")) {
+    event.respondWith(network);
     return;
   }
 
-  // ---- Images: cache on first use ----
-  if (/\.(png|jpg|jpeg|webp|gif|svg)$/i.test(url.pathname)) {
-    e.respondWith(
-      caches.open(IMG_CACHE).then(function (c) {
-        return c.match(req).then(function (hit) {
-          if (hit) return hit;
-          return fetch(req).then(function (res) {
-            if (res && res.status === 200) c.put(req, res.clone());
-            return res;
-          }).catch(function () { return hit; });
-        });
-      })
-    );
-    return;
-  }
+  event.waitUntil(network.then(async function (response) {
+    if (response.status !== 200) return;
+    var copy = response.clone();
+    var cache = await caches.open(CACHE_NAME);
+    await cache.put(req, copy);
+  }).catch(function () { /* network and storage failures are handled separately */ }));
 
-  // ---- App code & data (JS, CSS, JSON, HTML): Network-first with Cache fallback ----
-  // Ensures the live GitHub web link always delivers the newest updates immediately
-  // while retaining full offline access when disconnected.
-  e.respondWith(
-    fetch(req).then(function (res) {
-      if (res && res.status === 200) {
-        var copy = res.clone();
-        caches.open(SHELL_CACHE).then(function (c) { c.put(req, copy); });
-      }
-      return res;
-    }).catch(function () {
-      // Offline fallback
-      return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-        if (hit) return hit;
-        if (req.mode === "navigate" || (req.headers.get("accept") && req.headers.get("accept").indexOf("text/html") !== -1)) {
-          return caches.match("index.html").then(function (fallback) {
-            return fallback || caches.match("./");
-          });
-        }
-      });
-    })
-  );
+  event.respondWith(network.then(function (response) {
+    return response.status < 500 ? response : offlineResponse(req, url, response);
+  }, function () {
+    return offlineResponse(req, url, Response.error());
+  }));
 });

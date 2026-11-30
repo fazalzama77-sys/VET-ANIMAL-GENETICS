@@ -8,7 +8,8 @@ APK_PROJECT_DIR = r"D:\ANIMAL GENETICS APK"
 DEST_ASSETS = os.path.join(APK_PROJECT_DIR, "app", "src", "main", "assets", "site")
 JAVA_HOME = r"D:\ANDROID STUDIO\jbr"
 
-print("1. Synchronizing latest site files into APK assets...")
+print("1. Generating the site version and synchronizing APK assets...")
+subprocess.run(["node", os.path.join(SITE_DIR, "tools", "build-version.js")], check=True)
 os.makedirs(DEST_ASSETS, exist_ok=True)
 
 # Copy folders: assets, data, images, js
@@ -19,7 +20,7 @@ for folder in ["assets", "data", "images", "js"]:
     subprocess.run(["robocopy", src, dst, "/MIR", "/NFL", "/NDL", "/NJH", "/NJS", "/NP"], check=False)
 
 # Copy root files
-for fname in ["index.html", "manifest.json", "service-worker.js"]:
+for fname in ["index.html", "manifest.json", "service-worker.js", "version.json"]:
     src = os.path.join(SITE_DIR, fname)
     dst = os.path.join(DEST_ASSETS, fname)
     shutil.copy2(src, dst)

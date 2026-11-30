@@ -234,7 +234,7 @@ const searchEngine = {
         container.innerHTML = `
             <div class="search-empty-state">
                 <i class="fas fa-search" style="font-size:2rem; opacity:.3; margin-bottom:10px;"></i>
-                <div>Search across all 6 Theory Units, Practicals, WHY, and Questions.</div>
+                <div>Search across all 3 Theory Units, 3 Practicals, WHY, and Questions.</div>
                 <div style="font-size:0.75rem; opacity:.6; margin-top:6px;">Type at least 2 letters &middot; Press <kbd>ESC</kbd> to exit</div>
             </div>
         `;
@@ -249,7 +249,7 @@ const searchEngine = {
                 <div class="search-empty-state">
                     <i class="fas fa-inbox" style="font-size:2rem; opacity:.3; margin-bottom:10px;"></i>
                     <div>No results found for "<strong>${this.escapeHtml(query)}</strong>"</div>
-                    <div style="font-size:0.75rem; opacity:.6; margin-top:6px;">Try terms like <em>necrosis</em>, <em>infarction</em>, <em>anthrax</em>, or <em>cloudy swelling</em>.</div>
+                    <div style="font-size:0.75rem; opacity:.6; margin-top:6px;">Try terms like <em>heritability</em>, <em>epistasis</em>, <em>BLUP</em>, or <em>chi-square</em>.</div>
                 </div>
             `;
             return;

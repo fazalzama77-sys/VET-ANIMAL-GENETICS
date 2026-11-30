@@ -37,9 +37,9 @@ why_entries = [
             "Orange gene locus is situated exclusively on the mammalian X chromosome.",
             "Heterozygous females (X_O X_o) randomly inactivate either the maternal or paternal X chromosome in each cell.",
             "Inactivation creates clonal patches of orange and black melanocytes (cellular mosaicism).",
-            "Calico males arise only through meiotic non-disjunction producing 39,XXY, which inevitably causes testicular azoospermia."
+            "Calico males most commonly (~75–80%) arise through meiotic non-disjunction producing 39,XXY (which causes testicular azoospermia), with rare fertile XY chimeras or mosaics."
         ],
-        "clinical": "Clients presenting male calico tomcats should be counseled that the cat is a cytogenetic Klinefelter aneuploid (39,XXY) and biologically incapable of siring offspring."
+        "clinical": "Clients presenting male calico tomcats should be counseled that the cat is most commonly a sterile 39,XXY Klinefelter aneuploid (rare exceptions are fertile XY chimeras or mosaics)."
     },
     {
         "id": 3,
@@ -77,7 +77,7 @@ why_entries = [
         "category": "species",
         "unit": "unit-2",
         "comparison": "Bos indicus vs Bos taurus",
-        "why": "Zebu cattle possess evolutionary genetic adaptations for thermoregulation: a higher density of larger, shallowly located sweat glands, a shorter, sleeker hair coat (often influenced by the <b>slick hair locus PRLR</b>), and elevated cellular synthesis of <b>Heat Shock Proteins (HSP70/HSP90)</b> that protect enzymes from thermal denaturation.<br><br>Furthermore, Bos indicus skin has a denser subcutaneous vascular bed facilitating radiant cooling and produces unique cutaneous sebum secretions rich in branched-chain fatty acids that actively repel <i>Rhipicephalus microplus</i> ticks. In contrast, temperate Bos taurus cattle have deep sweat glands, a thick insulating woolly hair coat, and lack tick-deterrent skin lipids, resulting in rapid hyperthermia and severe tick infestation.",
+        "why": "Zebu cattle possess thermoregulatory adaptations: a higher density of larger, shallowly located sweat glands, a shorter, sleeker hair coat, and elevated cellular synthesis of <b>Heat Shock Proteins (HSP70/HSP90)</b> that protect enzymes from thermal denaturation.<br><br>Furthermore, Bos indicus skin has a denser subcutaneous vascular bed facilitating radiant cooling and produces unique cutaneous sebum secretions rich in branched-chain fatty acids that actively repel <i>Rhipicephalus microplus</i> ticks. In contrast, temperate Bos taurus cattle have deep sweat glands, a thick insulating woolly hair coat, and lack tick-deterrent skin lipids, resulting in rapid hyperthermia and severe tick infestation.",
         "mechanism": [
             "Zebu skin contains higher density of large, sacculated sweat glands positioned near the epidermis.",
             "Slick coat architecture allows rapid radiant and evaporative heat dissipation.",
@@ -137,7 +137,7 @@ why_entries = [
         "category": "species",
         "unit": "unit-2",
         "comparison": "River Buffalo (2n = 50) vs Swamp Buffalo (2n = 48)",
-        "why": "During the evolutionary divergence of water buffaloes, Swamp buffaloes underwent a <b>tandem chromosomal fusion</b> between acrocentric chromosomes 4 and 9 of the River buffalo karyotype, reducing their diploid number to <code>2n = 48</code> (6 bi-armed, 17 acrocentric pairs) compared to <code>2n = 50</code> (5 bi-armed, 19 acrocentric pairs) in River buffaloes.<br><br>When mated, the F1 crossbred inherits 25 chromosomes from River and 24 from Swamp, resulting in an <b>unbalanced diploid count of 2n = 49</b>. During meiotic prophase I in F1 hybrids, the fused Swamp chromosome must align with two separate River homologues to form a trivalent, leading to meiotic arrest, gametic aneuploidy, and a 20–30% drop in fertility.",
+        "why": "Swamp buffaloes differ from River buffaloes by a <b>tandem chromosomal fusion</b> between submetacentric chromosome 4 (4p) and acrocentric chromosome 9 of the River buffalo karyotype, reducing their diploid number to <code>2n = 48</code> (5 bi-armed, 18 acrocentric autosomal pairs + 1 acrocentric sex pair) compared to <code>2n = 50</code> (5 bi-armed, 19 acrocentric autosomal pairs + 1 acrocentric sex pair) in River buffaloes.<br><br>When mated, the F1 crossbred inherits 25 chromosomes from River and 24 from Swamp, resulting in an <b>unbalanced diploid count of 2n = 49</b>. During meiotic prophase I in F1 hybrids, the fused Swamp chromosome must align with two separate River homologues to form a trivalent, leading to meiotic arrest, gametic aneuploidy, and a 20–30% drop in fertility.",
         "mechanism": [
             "Swamp buffalo genome evolved via tandem fusion of River chromosomes 4 and 9.",
             "F1 inter-subspecies cross inherits 2n = 49 chromosomes.",
@@ -167,14 +167,14 @@ why_entries = [
         "category": "species",
         "unit": "unit-2",
         "comparison": "Suffolk / Hampshire Sheep vs Other Breeds",
-        "why": "Spider Lamb Syndrome (Ovine Hereditary Chondrodysplasia) is an autosomal recessive skeletal dysplasia caused by a point mutation (T &rarr; A transversion) in the <b>Fibroblast Growth Factor Receptor 3 gene (FGFR3)</b>.<br><br>The mutation substitutes a Histidine for Glutamine at residue 498 in the tyrosine kinase catalytic domain, causing constitutive over-activation that disrupts normal growth plate cartilage calcification and leads to long, bent, fragile spider-like limbs and scoliosis. This mutation arose as a <b>founder mutation in a prominent US Suffolk champion ram ('Walking Tall')</b> in the 1970s and spread rapidly because carriers had long, tall show-ring conformation favored by judges.",
+        "why": "Spider Lamb Syndrome (Ovine Hereditary Chondrodysplasia) is an autosomal recessive skeletal dysplasia caused by a point mutation (T &rarr; A transversion) in exon 17 of the <b>Fibroblast Growth Factor Receptor 3 gene (FGFR3)</b>.<br><br>The mutation substitutes Glutamic acid for Valine at residue 700 (<b>Val700Glu</b>) in the tyrosine kinase II domain, causing <b>loss of function</b> (removing negative inhibition of chondrocyte proliferation) that disrupts normal growth plate cartilage calcification and leads to long, bent, fragile spider-like limbs and scoliosis. This mutation spread rapidly from an influential US Suffolk lineage because heterozygous carriers often exhibited tall, long show-ring conformation favored by judges.",
         "mechanism": [
-            "Point mutation in FGFR3 gene causes loss of negative regulation of chondrocyte maturation.",
+            "Point mutation (Val700Glu) in FGFR3 gene causes loss of negative regulation of chondrocyte maturation.",
             "Growth plates fail to ossify organized trabecular bone, forming twisted, elongated limbs.",
-            "Arose in an elite founder ram and disseminated widely due to artificial selection for tall frame.",
-            "Remains confined to Suffolk/Hampshire pedigrees tracing back to that founder lineage."
+            "Spread widely due to artificial selection for tall frame in show-ring lineages.",
+            "Confined primarily to Suffolk/Hampshire pedigrees carrying the founder allele."
         ],
-        "clinical": "Homozygous lambs (NN) die at birth or require euthanasia; carrier rams (NS) must be identified via PCR-RFLP and culled from registered breeding flocks."
+        "clinical": "Homozygous affected lambs (SS) die at birth or require euthanasia; carrier rams (NS) must be identified via PCR-RFLP and culled from registered breeding flocks."
     },
     {
         "id": 12,
@@ -204,7 +204,7 @@ why_entries = [
             "Granulosa cell escape from atresia leads to multiple synchronous ovulations (ovulation rate 2.5–4.0).",
             "Carrier ewes produce twins, triplets, and quadruplets, dramatically elevating lambing percentage."
         ],
-        "clinical": "The FecB allele from Garole sheep has been introgressed into Malpura and Deccani sheep to synthesize prolifically superior strain 'Avishaan' producing 50% more lambs."
+        "clinical": "The FecB allele from Garole sheep has been introgressed into Malpura and Patanwadi sheep to synthesize the prolifically superior strain 'Avishaan' (50% Patanwadi, 37.5% Malpura, 12.5% Garole) producing ~50% more lambs (and into Deccani to develop NARI Suwarna)."
     },
     {
         "id": 14,
@@ -242,7 +242,7 @@ why_entries = [
         "category": "species",
         "unit": "unit-3",
         "comparison": "50-62.5% Halfbred vs 87.5-100% High-Grade Exotic Cattle",
-        "why": "Grading up indigenous cattle beyond 62.5% exotic inheritance (e.g., 75% or 87.5% Holstein Friesian) drastically disrupts the <b>genotype-environment interaction ($G \times E$)</b> under Indian tropical conditions.<br><br>High-grade exotic cattle lack functional sweat gland density, possess heavy heat-retaining hair coats, and have high metabolic heat production from high milk synthesis. In ambient temperatures >38°C, they suffer chronic heat distress, severe drop in dry matter intake, high incidence of mastitis, repeat breeding, and fatal susceptibility to tick-borne <i>Theileria annulata</i>. The 50–62.5% level provides the optimal physiological compromise: doubling milk production while retaining enough Zebu resilience to survive tropical climate and low-quality roughage.",
+        "why": "Grading up indigenous cattle beyond 62.5% exotic inheritance (e.g., 75% or 87.5% Holstein Friesian) creates adverse <b>genotype-environment interaction (G &times; E)</b> under Indian tropical conditions.<br><br>High-grade exotic cattle lack functional sweat gland density, possess heavy heat-retaining hair coats, and have high metabolic heat production from high milk synthesis. In ambient temperatures >38°C, they suffer chronic heat distress, severe drop in dry matter intake, high incidence of mastitis, repeat breeding, and fatal susceptibility to tick-borne <i>Theileria annulata</i>. The 50–62.5% level provides the optimal physiological compromise: doubling milk production while retaining enough Zebu resilience to survive tropical climate and low-quality roughage.",
         "mechanism": [
             "High-grade exotics (>75%) exceed physiological heat dissipation capacity under tropical heat loads.",
             "Chronic hyperthermia suppresses thyroid hormone and feed intake, causing reproductive anestrus.",
@@ -377,7 +377,7 @@ why_entries = [
         "category": "species",
         "unit": "unit-2",
         "comparison": "Avian Karyotype (Macro + Micro) vs Mammalian Karyotype",
-        "why": "The avian karyotype (<code>2n = 78</code>) is characteristically bimodal, consisting of <b>10 pairs of large, cytogenetically distinct Macrochromosomes</b> and <b>28 pairs of minute, dot-like Microchromosomes</b> (under 1 &mu;m).<br><br>While mammals underwent repeated chromosomal fusions and translocations over 200 million years that consolidated genes into uniformly large chromosomes, the avian genome maintained ancestral reptilian chromosomal architecture. Crucially, avian microchromosomes are not junk DNA: they possess <b>three times higher gene density, higher GC content (GC-rich), elevated CpG island frequency, and three-fold higher recombination rates</b> than macrochromosomes, functioning as the primary transcriptional powerhouses of the bird genome.",
+        "why": "The avian karyotype (<code>2n = 78</code>) is characteristically bimodal, consisting of <b>9 pairs of large, cytogenetically distinct Macrochromosomes</b> (including the sex chromosomes Z/W) and <b>30 pairs of minute, dot-like Microchromosomes</b> (under 1 &mu;m).<br><br>While mammals underwent repeated chromosomal fusions and translocations over 200 million years that consolidated genes into uniformly large chromosomes, the avian genome maintained ancestral reptilian chromosomal architecture. Crucially, avian microchromosomes are not junk DNA: they possess <b>three times higher gene density, higher GC content (GC-rich), elevated CpG island frequency, and three-fold higher recombination rates</b> than macrochromosomes, functioning as the primary transcriptional powerhouses of the bird genome.",
         "mechanism": [
             "Avian genome preserved ancestral diapsid bimodal chromosome organization without whole-arm fusions.",
             "Mammals underwent widespread Robertsonian fusions that grouped genes into large, uniform autosomes.",
@@ -403,7 +403,7 @@ why_entries = [
     },
     {
         "id": 27,
-        "title": "Why was Contemporary Comparison (Daughter-Dam Comparison) replaced by Animal Model BLUP for sire evaluation?",
+        "title": "Why were Daughter-Dam and Contemporary Comparison methods replaced by Animal Model BLUP for sire evaluation?",
         "category": "diagnostic",
         "unit": "unit-3",
         "comparison": "Contemporary Comparison vs Animal Model BLUP",
@@ -442,7 +442,7 @@ why_entries = [
             "River buffalo breeds share identical 2n = 50 chromosome structures and homologous meiotic synapsis.",
             "Successive backcrossing smoothly concentrates superior Murrah milk alleles across generations.",
             "Cattle and buffaloes belong to different genera (Bos vs Bubalus) with divergent chromosome numbers (60 vs 50).",
-            "Interspecific fertilization fails or aborts within days due to catastrophic mitotic mitotic spindle failure."
+            "Interspecific fertilization fails or aborts within days due to catastrophic mitotic spindle failure."
         ],
         "clinical": "Grading up nondescript rural buffaloes with Murrah semen is India's most successful livestock genetic intervention, producing millions of high-yielding Murrah-type milch animals."
     },
@@ -482,7 +482,7 @@ why_entries = [
         "category": "species",
         "unit": "unit-2",
         "comparison": "Male Ram (Hh Horned) vs Female Ewe (Hh Polled)",
-        "why": "The inheritance of horns in breeds like Dorset and Suffolk sheep is a classic <b>Sex-Influenced Trait</b> controlled by an autosomal locus (<i>H</i>) whose allelic dominance is <b>modulated by circulating sex hormones</b>.<br><br>High levels of testosterone in rams enhance the biochemical expression of the horned allele (<i>H</i>), rendering it <b>dominant in males</b>: heterozygous rams (<code>Hh</code>) develop prominent horns. In contrast, circulating estrogen in ewes suppresses the action of the <i>H</i> allele, rendering it <b>recessive in females</b>: heterozygous ewes (<code>Hh</code>) remain completely hornless (polled). Only homozygous ewes (<code>HH</code>) possess enough gene dosage to develop horns in the absence of male androgens.",
+        "why": "The inheritance of horns in crosses between Dorset Horn (HH) and Suffolk (hh) sheep (and in segregating breeds like Merino/Rambouillet) is a classic <b>Sex-Influenced Trait</b> controlled by an autosomal locus (<i>H</i>) whose allelic dominance is <b>modulated by circulating sex hormones</b>.<br><br>High levels of testosterone in rams enhance the biochemical expression of the horned allele (<i>H</i>), rendering it <b>dominant in males</b>: heterozygous rams (<code>Hh</code>) develop prominent horns. In contrast, circulating estrogen in ewes suppresses the action of the <i>H</i> allele, rendering it <b>recessive in females</b>: heterozygous ewes (<code>Hh</code>) remain completely hornless (polled). Only homozygous ewes (<code>HH</code>) possess enough gene dosage to develop horns in the absence of male androgens.",
         "mechanism": [
             "Horns locus (H) resides on an autosome present in equal diploid copy in both sexes.",
             "Testosterone in intact rams acts as a transcriptional co-activator for the H allele.",

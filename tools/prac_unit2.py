@@ -104,7 +104,7 @@ topics["p2-t02"] = {
         "<li><b>Recessive Epistasis:</b> <code>9 : 3 : 4</code> (Coat color in Labrador Retrievers).</li>"
         "<li><b>Dominant Epistasis:</b> <code>12 : 3 : 1</code> (Coat color in dogs; plumage in poultry).</li>"
         "<li><b>Duplicate Dominant Epistasis:</b> <code>15 : 1</code> (Feathered shanks).</li>"
-        "<li><b>Duplicate Recessive (Complementary):</b> <code>9 : 7</code> (Comb type interaction).</li>"
+        "<li><b>Duplicate Recessive (Complementary):</b> <code>9 : 7</code> (Sweet pea flower colour; Silkie &times; Wyandotte white plumage interaction).</li>"
         "<li><b>Dominant & Recessive Interaction (Inhibitory Gene):</b> <code>13 : 3</code> (White plumage in Leghorn vs colored).</li>"
         "<li><b>Duplicate Genes with Cumulative Effect:</b> <code>9 : 6 : 1</code>.</li>"
         "</ul><br>"
@@ -132,7 +132,7 @@ topics["p2-t02"] = {
         "<b>VIVA-VOCE QUESTIONS & ANSWERS:</b>"
         "<ol>"
         "<li><b>Q: Why do recessive lethal alleles produce a 2:1 ratio instead of 3:1?</b><br>"
-        "<b>A:</b> Because the homozygous dominant (or homozygous recessive) genotype dies in utero or before hatching (e.g., Dexter bulldog calves), removing 1/4 of the expected progeny.</li>"
+        "<b>A:</b> Because the allele has a dominant/incompletely dominant visible effect in heterozygotes and is lethal when homozygous (e.g., A<sup>Y</sup>A<sup>Y</sup> yellow mice, BdBd Dexter bulldog calves), removing 1/4 of the expected progeny and leaving 2 heterozygotes : 1 wild-type.</li>"
         "<li><b>Q: Which sex is heterogametic in birds vs mammals?</b><br>"
         "<b>A:</b> Mammalian females are homogametic (XX) and males heterogametic (XY); avian females are <b>heterogametic (ZW)</b> and avian males are <b>homogametic (ZZ)</b>.</li>"
         "</ol>"
@@ -164,9 +164,9 @@ topics["p2-t02"] = {
                 ["Recessive Epistasis", "9 : 3 : 4", "Labrador Retriever coat color", "Homozygous recessive 'ee' masks B/b locus"],
                 ["Dominant Epistasis", "12 : 3 : 1", "Dog coat color (Dominant Black)", "Dominant allele at one locus masks both alleles of second"],
                 ["Inhibitory Gene Interaction", "13 : 3", "White Leghorn plumage color", "Dominant inhibitor 'I' suppresses color gene 'C'"],
-                ["Complementary (Duplicate Recessive)", "9 : 7", "Comb types / Flower color", "Homozygous recessives at either locus produce same mutant phenotype"],
+                ["Complementary (Duplicate Recessive)", "9 : 7", "Sweet pea flower colour / White poultry crosses (C_O_)", "Homozygous recessives at either locus produce same mutant phenotype"],
                 ["Duplicate Dominant", "15 : 1", "Feathered shanks in poultry", "Dominant allele at either locus produces the trait"],
-                ["Duplicate Genes with Cumulative Effect", "9 : 6 : 1", "Pork quality / Grain shape", "Two dominants produce extreme, single dominant intermediate"]
+                ["Duplicate Genes with Cumulative Effect", "9 : 6 : 1", "Duroc-Jersey pig coat colour (Red / Sandy / White)", "Two dominants produce extreme, single dominant intermediate"]
             ]
         }
     ],
@@ -313,14 +313,14 @@ topics["p2-t04"] = {
         "<li><b>Pig (<i>Sus scrofa</i>):</b> <code>2n = 38</code>.</li>"
         "<li><b>Horse (<i>Equus caballus</i>):</b> <code>2n = 64</code>.</li>"
         "<li><b>Dog (<i>Canis familiaris</i>):</b> <code>2n = 78</code>.</li>"
-        "<li><b>Chicken (<i>Gallus domesticus</i>):</b> <code>2n = 78</code> (9 macrochromosome pairs + 30 microchromosome pairs).</li>"
+        "<li><b>Chicken (<i>Gallus domesticus</i>):</b> <code>2n = 78</code> (8 autosomal macrochromosome pairs + 30 microchromosome pairs + 1 pair sex chromosomes ZZ/ZW).</li>"
         "</ul>"
     ),
     "eliteDesc": (
         "<b>EXAMINER'S SCORING TIPS & SHORTCUTS</b><br>"
         "<ul>"
         "<li>Why Sodium Heparin and NOT EDTA? EDTA irreversibly chelates Ca&sup2;&plus; and Mg&sup2;&plus;, halting lymphocyte cell division. Stating this secures full marks in viva.</li>"
-        "<li>Diagnosing Robertsonian Translocation: The <code>rob(1;29)</code> centric fusion in cattle reduces chromosome count from 60 to <b>59 (heterozygote)</b> or <b>58 (homozygote)</b>, producing a massive dicentric submetacentric chromosome.</li>"
+        "<li>Diagnosing Robertsonian Translocation: The <code>rob(1;29)</code> centric fusion in cattle reduces chromosome count from 60 to <b>59 (heterozygote)</b> or <b>58 (homozygote)</b>, producing a massive monocentric submetacentric chromosome.</li>"
         "</ul>"
     ),
     "keyPoints": [
@@ -342,12 +342,12 @@ topics["p2-t04"] = {
             "rows": [
                 ["Cattle (Zebu / Taurine)", "Bos indicus / Bos taurus", "2n = 60", "All 58 autosomes are Acrocentric", "X: Large Submetacentric; Y: Small Acrocentric (Zebu) / Metacentric (HF)"],
                 ["River Buffalo", "Bubalus bubalis", "2n = 50", "Pairs 1–5: Submetacentric; Pairs 6–24: Acrocentric", "X: Largest Acrocentric; Y: Small Acrocentric"],
-                ["Swamp Buffalo", "Bubalus bubalis carabanesis", "2n = 48", "Pairs 1–5: Submetacentric; Pairs 6–23: Acrocentric", "X: Large Acrocentric; Y: Small Acrocentric"],
+                ["Swamp Buffalo", "Bubalus bubalis carabanensis", "2n = 48", "Pairs 1–5: Bi-armed; Pairs 6–23: Acrocentric", "X: Large Acrocentric; Y: Small Acrocentric"],
                 ["Sheep", "Ovis aries", "2n = 54", "Pairs 1–3: Metacentric; Pairs 4–26: Acrocentric", "X: Large Acrocentric; Y: Minute Metacentric"],
-                ["Goat", "Capra hircus", "2n = 60", "All 58 autosomes are Acrocentric", "X: Large Acrocentric; Y: Small Acrocentric"],
+                ["Goat", "Capra hircus", "2n = 60", "All 58 autosomes are Acrocentric", "X: Large Acrocentric; Y: Small Metacentric"],
                 ["Pig (Swine)", "Sus scrofa", "2n = 38", "Metacentric, Submetacentric & Telocentric", "X: Metacentric; Y: Small Metacentric"],
                 ["Dog", "Canis familiaris", "2n = 78", "All 76 autosomes are Acrocentric", "X: Large Submetacentric; Y: Small Metacentric"],
-                ["Chicken", "Gallus domesticus", "2n = 78", "9 pairs Macrochromosomes + 30 pairs Microchromosomes", "ZZ: Metacentric (Male); ZW: Z-Metacentric, W-Microchromosome (Female)"]
+                ["Chicken", "Gallus domesticus", "2n = 78", "38 autosomal pairs (8 Macro + 30 Microchromosome pairs)", "ZZ: Metacentric (Male); ZW: Z-Metacentric, W-Microchromosome (Female)"]
             ]
         }
     ],
@@ -562,7 +562,7 @@ topics["p2-t07"] = {
         "<li><b>1. Recurrent Mutation:</b><br>"
         "Forward mutation (A &rarr; a) at rate <code>u</code>; Reverse mutation (a &rarr; A) at rate <code>v</code>.<br>"
         "<code>&Delta;q = u(1 - q) - vq = u &times; p - v &times; q</code>.<br>"
-        "Equilibrium gene frequency: <code>\\hat{q} = u / (u + v)</code>.</li>"
+        "Equilibrium gene frequency: <code>q̂ = u / (u + v)</code>.</li>"
         "<li><b>2. Migration (Gene Flow):</b><br>"
         "Immigrants enter population with frequency <code>q_m</code> at migration rate <code>m</code>.<br>"
         "New gene frequency: <code>q_1 = m &times; q_m + (1 - m) &times; q_0</code>.<br>"
@@ -654,13 +654,13 @@ topics["p2-t08"] = {
         "<b>Heritability:</b> <code>h&sup2; = 4 &times; t = 4 &times; &sigma;&sup2;_s / (&sigma;&sup2;_s + &sigma;&sup2;_w)</code>.</li>"
         "<li><b>2. Offspring-Parent Regression Heritability:</b><br>"
         "Offspring on Single Parent: <code>h&sup2; = 2 &times; b_{OP}</code>.<br>"
-        "Offspring on Mid-Parent Average: <code>h&sup2; = b_{O\\bar{P}}</code>.</li>"
+        "Offspring on Mid-Parent Average: <code>h&sup2; = b_{OP̄}</code>.</li>"
         "<li><b>3. Repeatability (r):</b><br>"
         "Between-Animal Variance (<code>&sigma;&sup2;_a</code>) and Within-Animal Variance (<code>&sigma;&sup2;_e</code>):<br>"
         "<code>r = &sigma;&sup2;_a / (&sigma;&sup2;_a + &sigma;&sup2;_e)</code>.</li>"
         "<li><b>4. Estimated Breeding Value (EBV):</b><br>"
-        "Based on Individual Phenotype: <code>EBV = h&sup2; &times; (P - \\bar{P})</code>.<br>"
-        "Based on Progeny Average (n daughters): <code>EBV = [ (2n &times; h&sup2;) / (4 + (n - 1)h&sup2;) ] &times; (\\bar{D} - \\bar{P})</code>.</li>"
+        "Based on Individual Phenotype: <code>EBV = h&sup2; &times; (P - P̄)</code>.<br>"
+        "Based on Progeny Average (n daughters): <code>EBV = [ (2n &times; h&sup2;) / (4 + (n - 1)h&sup2;) ] &times; (D̄ - P̄)</code>.</li>"
         "</ul><br>"
         "<b>MODEL EXAM PROBLEM (PATERNAL HALF-SIB HERITABILITY):</b><br>"
         "An analysis of 305-day milk yield was conducted on 40 daughters belonging to 5 sires (8 daughters per sire, k = 8). "
@@ -682,7 +682,7 @@ topics["p2-t08"] = {
         "<b>MODEL EXAM PROBLEM 2 (BREEDING VALUE):</b><br>"
         "A Sahiwal cow produces 3,200 kg milk in a herd averaging 2,500 kg. If heritability of milk yield is <code>h&sup2; = 0.30</code>, calculate her Estimated Breeding Value (EBV).<br>"
         "<b>Solution:</b><br>"
-        "<code>EBV = h&sup2; &times; (P - \\bar{P}) = 0.30 &times; (3200 - 2500) = 0.30 &times; 700 = +210 kg</code>.<br>"
+        "<code>EBV = h&sup2; &times; (P - P̄) = 0.30 &times; (3200 - 2500) = 0.30 &times; 700 = +210 kg</code>.<br>"
         "Expected Transmitting Ability (ETA) = <code>(1/2) &times; EBV = +105 kg</code>."
     ),
     "eliteDesc": (
@@ -698,7 +698,7 @@ topics["p2-t08"] = {
         "Sire variance component formula: σ²s = (MS_s - MS_w) / k.",
         "Heritability from single-parent regression: h² = 2 * b_OP.",
         "Heritability from mid-parent regression: h² = b_ŌP.",
-        "Repeatability is the upper limit of heritability: r = (σ²A + σ²Eg) / σ²P.",
+        "Repeatability is the upper limit of heritability: r = (σ²G + σ²Eg) / σ²P = (σ²A + σ²D + σ²I + σ²Eg) / σ²P.",
         "Intraclass correlation for repeatability: r = σ²a / (σ²a + σ²e).",
         "Individual Estimated Breeding Value: EBV = h² * (P - P̄).",
         "Predicted Transmitting Ability (PTA) is half of breeding value: PTA = (1/2) * EBV.",

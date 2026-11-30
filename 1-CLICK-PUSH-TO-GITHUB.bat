@@ -13,6 +13,12 @@ set "SRC=%ROOT%"
 set "DEST=%ROOT%\repo"
 
 echo [1/3] Synchronizing 'repo' folder...
+node "%ROOT%\tools\build-version.js"
+if errorlevel 1 (
+    echo [ERROR] Site version generation failed.
+    pause
+    exit /b 1
+)
 robocopy "%SRC%" "%DEST%" /MIR /XD .git .claude repo tmp /XF SYNC-TO-REPO.bat 1-CLICK-PUSH-TO-GITHUB.bat *.tmp *.bak *.log >nul
 
 if not exist "%ROOT%\.git" (

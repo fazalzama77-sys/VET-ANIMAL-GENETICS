@@ -94,7 +94,7 @@ questions = [
             "<ul>"
             "<li><b>Milk Production:</b> For every 1% increase in inbreeding (<code>&Delta;F = 0.01</code>), 305-day lactation milk yield declines by <b>15 to 25 kg</b>, and lifetime production declines by over 200 kg.</li>"
             "<li><b>Reproduction & Fertility:</b> Calving interval increases, service period prolongs, age at first calving increases, and embryonic mortality rises significantly.</li>"
-            "<li><b>Calf Survivability & Vigor:</b> Birth weight decreases by 0.5 kg per 1% F; pre-weaning calf mortality increases due to suppressed immunocompetence.</li>"
+            "<li><b>Calf Survivability & Vigor:</b> Birth weight decreases slightly (~0.03&ndash;0.08 kg per 1% F); pre-weaning calf mortality increases due to suppressed immunocompetence.</li>"
             "</ul>"
             "<b>3. Remedial Management Strategies:</b>"
             "<ul>"
@@ -185,7 +185,7 @@ questions = [
         "id": "u3-q18",
         "type": "diff",
         "marks": 5,
-        "question": "Compare Contemporary Comparison (Daughter-Dam Comparison) and Animal Model BLUP for sire evaluation in dairy cattle.",
+        "question": "Compare Contemporary Comparison (Herdmate Comparison) and Animal Model BLUP for sire evaluation in dairy cattle.",
         "topicId": "u3-t06",
         "answer": (
             "<b>Comparison of Sire Evaluation Methods:</b><br>"

@@ -708,7 +708,7 @@ unit1_mcq = [
         "diff": 1
     },
     {
-        "q": "An attribute or set of attributes that uniquely identifies every record in a veterinary database table is the:",
+        "q": "The chosen candidate key (non-null attribute or set of attributes) designated to uniquely identify every record in a veterinary database table is the:",
         "o": ["Foreign Key", "Primary Key", "Candidate Key", "Secondary Key"],
         "a": 1,
         "e": "A Primary Key uniquely identifies each row (e.g. Unique Animal Ear Tag Number or Microchip ID) in an RDBMS table without nulls.",
@@ -1222,10 +1222,10 @@ unit1_fib = [
     # u1-s1: Data Classification, Central Tendency & Dispersion (9 FIB)
     # ============================================================
     {
-        "q": "The term 'Biometry' was coined by Sir Francis ______.",
-        "a": ["Galton", "Francis Galton"],
+        "q": "The 'Father of Biometry' who established early biometric methods in heredity is Sir Francis ______.",
+        "a": ["Galton"],
         "a_display": "Galton",
-        "e": "Sir Francis Galton coined the term 'Biometry' and established early biometric methods in heredity.",
+        "e": "Sir Francis Galton is recognized as the Father of Biometry for establishing early biometric methods in heredity (the term 'biometry' itself was coined by W. F. R. Weldon).",
         "topicId": "u1-t01",
         "subSection": "u1-s1",
         "diff": 1
@@ -1345,7 +1345,7 @@ unit1_fib = [
     {
         "q": "In a normal distribution, approximately ______ percent of total observations lie within the interval μ ± 1σ.",
         "a": ["68.27", "68.27%", "68.3", "68"],
-        "a_display": "68.27%",
+        "a_display": "68.27",
         "e": "The area under a normal curve between μ - σ and μ + σ is approximately 68.27%.",
         "topicId": "u1-t11",
         "subSection": "u1-s2",
@@ -1362,7 +1362,7 @@ unit1_fib = [
     },
     {
         "q": "The points of inflection of a normal distribution curve occur at X = μ ± ______.",
-        "a": ["sigma", "σ", "1 sigma", "1σ", "s"],
+        "a": ["sigma", "σ", "1 sigma", "1σ"],
         "a_display": "σ (sigma)",
         "e": "The inflection points of a normal curve occur at one standard deviation on either side of the mean (μ ± σ).",
         "topicId": "u1-t11",
@@ -1413,7 +1413,7 @@ unit1_fib = [
         "q": "The geometric mean of the two regression coefficients b_yx and b_xy is equal to the ______ coefficient.",
         "a": ["correlation", "correlation coefficient", "r"],
         "a_display": "Correlation",
-        "e": "r = sqrt(b_yx * b_xy). The correlation coefficient is the geometric mean of the two regression coefficients.",
+        "e": "r = ± sqrt(b_yx * b_xy), taking the common algebraic sign of b_yx and b_xy. In magnitude, the correlation coefficient is the geometric mean of the two regression coefficients.",
         "topicId": "u1-t13",
         "subSection": "u1-s3",
         "diff": 2

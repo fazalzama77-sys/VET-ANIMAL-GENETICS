@@ -34,7 +34,7 @@ questions = [
             "<b>B. Pedigree Selection:</b>"
             "<ul>"
             "<li><b>Principle:</b> Selection based on the phenotypic performance of ancestors (parents, grandparents).</li>"
-            "<li><b>Accuracy:</b> Based on single parent: <code>r<sub>AI</sub> = &frac12; h</code>; based on mid-parent: <code>r<sub>AI</sub> = h &times; &radic;[1 / (2 - h&sup2;)]</code> (Maximum theoretical accuracy from parents alone cannot exceed <code>1/&radic;2 = 0.71</code> even if <code>h&sup2; = 1.0</code>).</li>"
+            "<li><b>Accuracy:</b> Based on single parent: <code>r<sub>AI</sub> = &frac12; h</code>; based on mid-parent: <code>r<sub>AI</sub> = h / &radic;2 = &radic;(h&sup2; / 2)</code> (Maximum theoretical accuracy from parents alone cannot exceed <code>1/&radic;2 = 0.71</code> even if <code>h&sup2; = 1.0</code>).</li>"
             "<li><b>Advantages:</b> Allows selection at an extremely young age (at birth or calfhood), minimizing generation interval; useful for sex-limited traits.</li>"
             "<li><b>Limitations:</b> Lower accuracy than individual selection for high-h² traits; cannot evaluate Mendelian sampling variance (variation among full sibs with identical parents). Over-reliance leads to inbreeding.</li>"
             "<li><b>Trait Suitability:</b> Preliminary screening of young dairy bulls and replacement heifers prior to maturity.</li>"
@@ -42,7 +42,7 @@ questions = [
             "<b>C. Collateral / Sib Selection (Half-Sibs & Full-Sibs):</b>"
             "<ul>"
             "<li><b>Principle:</b> Selection based on the performance of collateral relatives of the same generation (brothers, sisters, half-sibs). Categorized into <b>Full-sib selection</b> (information from full-brothers/sisters) and <b>Half-sib selection</b>.</li>"
-            "<li><b>Accuracy for <code>n</code> half-sibs:</b> <code>r<sub>AI</sub> = &frac14; n h&sup2; / &radic;[ n &times; (1 + (n - 1) &times; &frac14; h&sup2;) ]</code>. As <code>n &rarr; &infin;</code>, maximum accuracy reaches <code>0.50</code>.</li>"
+            "<li><b>Accuracy for <code>n</code> half-sibs:</b> <code>r<sub>AI</sub> = &frac14; n h / &radic;[ n &times; (1 + (n - 1) &times; &frac14; h&sup2;) ] = &frac12; &radic;[ n h&sup2; / (4 + (n - 1)h&sup2;) ]</code>. As <code>n &rarr; &infin;</code>, maximum accuracy reaches <code>0.50</code>.</li>"
             "<li><b>Advantages:</b> Essential for <b>carcass traits</b> (dressing percentage, meat tenderness, intramuscular marbling) where candidate breeding animals cannot be slaughtered themselves; valuable for sex-limited traits.</li>"
             "<li><b>Limitations:</b> Half-sib accuracy capped at 0.50; full-sibs share common maternal environment (<code>c&sup2;</code>), which can bias genetic estimates.</li>"
             "<li><b>Trait Suitability:</b> Carcass quality in pigs, broilers, and feedlot cattle.</li>"
@@ -72,7 +72,7 @@ questions = [
             "rows": [
                 ["Individual (Mass)", "Individual's own phenotype", "r_AI = √h² = h", "1.00 (if h²=1)", "Short (evaluated at maturity)", "High h² traits expressed in both sexes (body weight, fleece weight, backfat)"],
                 ["Pedigree", "Ancestors (sire, dam, grandparents)", "r_AI = 0.5 * h (one parent)", "0.71 (mid-parent)", "Very Short (evaluated at birth/weaning)", "Early screening of young dairy bulls & heifers prior to production"],
-                ["Sib Selection", "Collateral relatives (full-sibs or half-sibs)", "r_AI = (1/4 n h²) / √[n (1 + (n-1) 1/4 h²)]", "0.50 (half-sibs) / 0.71 (full-sibs)", "Intermediate (same generation)", "Carcass traits requiring slaughter (dressing %, meat quality) in swine/poultry"],
+                ["Sib Selection", "Collateral relatives (full-sibs or half-sibs)", "r_AI = (1/4 n h) / √[n (1 + (n-1) 1/4 h²)] (half-sib)", "0.50 (half-sibs) / 0.71 (full-sibs)", "Intermediate (same generation)", "Carcass traits requiring slaughter (dressing %, meat quality) in swine/poultry"],
                 ["Progeny Testing", "Daughters / Offspring performance", "r_AI = √[n / (n + (4-h²)/h²)]", "Approaches 1.00 as n -> ∞", "Very Long (5-6 yrs in dairy cattle)", "Sex-limited traits (milk yield) and low h² fertility/fitness traits in dairy sires"]
             ]
         },
@@ -193,7 +193,7 @@ questions = [
             "</ul><br>"
             "<b>D. Grading Up of Nondescript Buffaloes with Murrah / Nili-Ravi:</b>"
             "<ul>"
-            "<li>Buffaloes contribute >50% of total national milk production and the majority of high-fat milk.</li>"
+            "<li>Buffaloes contribute ~44&ndash;45% of total national milk production and the majority of high-fat milk.</li>"
             "<li>Nondescript riverine buffaloes across central and peninsular India are systematically <b>graded up using frozen semen of pedigreed Murrah or Nili-Ravi bulls</b>.</li>"
             "<li>By G4/G5 generations (93.75&ndash;96.88% Murrah inheritance), buffaloes produce >2000 kg milk per lactation with 7&ndash;8% fat, transforming rural dairy economies.</li>"
             "</ul><br>"
@@ -247,7 +247,7 @@ questions = [
             "<ul>"
             "<li>Slow feathering allele (<code>K</code>) is dominant over rapid feathering (<code>k</code>). In birds, males are homogametic (<code>ZZ</code>) and females heterogametic (<code>ZW</code>).</li>"
             "<li><b>Mating Design:</b> Rapid feathering Male (<code>k k</code>) &times; Slow feathering Female (<code>K W</code>):</li>"
-            "<li><b>Female Chicks (Pullets):</b> Inherit Z from sire &rarr; <b><code>k W</code> (Rapid feathering)</b>: Primary wing covert feathers are distinctly longer than under-coverts at hatch.</li>"
+            "<li><b>Female Chicks (Pullets):</b> Inherit Z from sire &rarr; <b><code>k W</code> (Rapid feathering)</b>: Primary wing feathers (primaries) are distinctly longer than primary coverts at hatch.</li>"
             "<li><b>Male Chicks (Cockerels):</b> Inherit Z from dam &rarr; <b><code>K k</code> (Slow feathering)</b>: Primary wing feathers are the same length or shorter than covert feathers.</li>"
             "</ul><br>"
             "<b>B. Silver vs Gold Plumage (S / s locus on Z chromosome):</b><br>"
@@ -261,9 +261,9 @@ questions = [
             "To uplift rural tribal livelihoods and provide nutritional security, ICAR institutions developed hardy, multi-colored dual-purpose crossbred chicken varieties that thrive under scavenged backyard scavenging without commercial feed:"
             "<ul>"
             "<li><b>Vanaraja (ICAR-DPR, Hyderabad):</b> Multi-colored dual-purpose cross bred for free-range rural farming. Body weight: 1.5&ndash;1.8 kg at 12 weeks; produces 100&ndash;110 large brown eggs/year under scavenging. High immune competence against Ranikhet disease.</li>"
-            "<li><b>Gramapriya (ICAR-DPR, Hyderabad):</b> Layer-type rural crossbred producing 200&ndash;220 tinted brown eggs/year with low feed input; excellent camouflage plumage protecting from predatory birds.</li>"
+            "<li><b>Gramapriya (ICAR-DPR, Hyderabad):</b> Layer-type rural crossbred producing 160&ndash;180 tinted brown eggs/year under backyard scavenging (up to ~200 under intensive care); excellent camouflage plumage protecting from predatory birds.</li>"
             "<li><b>Giriraja (KVAFSU, Bengaluru):</b> Multi-colored broiler-cum-egg bird with rapid growth (2.0 kg at 10 weeks) and 130&ndash;150 eggs/year.</li>"
-            "<li><b>Srinidhi, Cari-Nirbheek, Pratapdhan:</b> Adapted backyard crosses incorporating native germplasm (Aseel, Kadaknath) for broodiness, escape agility, and high market preference for pigmented meat and brown eggs.</li>"
+            "<li><b>Srinidhi (ICAR-DPR), CARI-Nirbheek (ICAR-CARI; Aseel &times; CARI Red), Pratapdhan (MPUAT Udaipur; incorporates native Mewari):</b> Adapted backyard crosses with multi-colored plumage, escape agility, and high market preference for pigmented meat and brown eggs.</li>"
             "</ul>"
         ),
         "keyPoints": [
@@ -279,7 +279,7 @@ questions = [
             "rows": [
                 ["Commercial Hybrid Layers", "Annual egg number (hen-housed), egg weight (58-62g), shell breaking strength, early sexual maturity (18-19 wks), feed efficiency per dozen eggs", "320 - 340 eggs per year; FCR 1.9 - 2.1 kg feed/kg egg mass", "Moderate to high h² for egg size; low h² for egg numbers (exploits heterosis)"],
                 ["Commercial Hybrid Broilers", "Body weight at 35-42 days, feed conversion ratio (FCR), breast meat yield, livability, ascites/skeletal defect resistance", "2.2 - 2.5 kg at 35 days; FCR 1.45 - 1.55; breast yield >22%", "Moderate to high h² (0.30 - 0.45) for growth rate and body composition"],
-                ["Layer Dam Line (Lines C & D)", "High peak egg production, persistency (>90% production across 40 weeks), low adult body weight (reduces maintenance feed cost)", "92% peak hatchability; low maintenance cost", "Negative genetic correlation between egg number and body weight handled via index"],
+                ["Layer Dam Line (Lines C & D)", "High peak egg production, persistency (>90% production across 40 weeks), low adult body weight (reduces maintenance feed cost)", "92–95% peak egg production; ~85% hatchability; low maintenance cost", "Negative genetic correlation between egg number and body weight handled via index"],
                 ["Broiler Dam Line (Lines C & D)", "Hatching egg production, fertility, hatchability under skip-a-day feed restriction", "175 - 185 hatching eggs per hen housed", "Requires strict feed restriction during rearing to prevent obesity and ovarian disorders"]
             ]
         },

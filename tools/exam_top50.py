@@ -354,12 +354,12 @@ exam_unit1_fib = [
         "q": "In a Chi-square goodness-of-fit test with k classes (and no parameter estimated from the data), the degrees of freedom are k − ______.",
         "a": ["1", "one"],
         "a_display": "1",
-        "e": "df = k − 1. One further df is lost for each parameter estimated from the data (e.g., k − 2 when the gene frequency is estimated when testing Mendelian or H–W ratios with 3 classes).",
+        "e": "df = k − 1. One further df is lost for each parameter estimated from the data (e.g., k − 2 = 1 when allele frequency is estimated in Hardy–Weinberg testing with 3 genotype classes; fixed Mendelian ratios lose no extra df).",
         "topicId": "u1-t17", "subSection": "u1-s4", "diff": 2
     },
     {
         "q": "In one-way ANOVA, the total sum of squares is partitioned into the treatment sum of squares and the ______ sum of squares.",
-        "a": ["error", "residual", "error or residual", "within"],
+        "a": ["error", "residual", "error or residual", "within", "within-group", "within-groups"],
         "a_display": "Error (residual / within-group)",
         "e": "Total SS = Treatment (between-group) SS + Error (within-group, residual) SS. In RBD a block SS is also separated out.",
         "topicId": "u1-t19", "subSection": "u1-s4", "diff": 2
@@ -654,8 +654,8 @@ exam_unit2_tf = [
 
 exam_unit2_fib = [
     {
-        "q": "The direction of shell coiling in the snail Limnaea, decided by the mother's genotype rather than the offspring's own, is a classic example of maternal ______.",
-        "a": ["effect", "effects", "inheritance"],
+        "q": "The direction of shell coiling in the snail Lymnaea (Limnaea), decided by the mother's genotype rather than the offspring's own, is a classic example of maternal ______.",
+        "a": ["effect", "effects"],
         "a_display": "Effect",
         "e": "In maternal effect the offspring's phenotype follows the mother's nuclear genotype (via substances in the egg), so the ratio appears one generation late. It differs from true cytoplasmic (mitochondrial) inheritance.",
         "topicId": "u2-t15", "subSection": "u2-s2", "diff": 2
@@ -704,7 +704,7 @@ exam_unit2_fib = [
     },
     {
         "q": "The systematic arrangement of metaphase chromosomes in homologous pairs by size and centromere position is called a ______.",
-        "a": ["karyotype", "karyogram", "idiogram"],
+        "a": ["karyotype", "karyogram"],
         "a_display": "Karyotype (karyogram)",
         "e": "A karyotype is used to detect numerical and structural aberrations (e.g., the 1/29 translocation) in breeding bulls. A diagrammatic karyotype is an idiogram.",
         "topicId": "u2-t14", "subSection": "u2-s2", "diff": 1
@@ -889,7 +889,7 @@ exam_unit3_mcq = [
         "topicId": "u3-t17", "subSection": "u3-s3", "diff": 3
     },
     {
-        "q": "In the equiparent (Rice's) sire index, the sire's index is computed as:",
+        "q": "In the equiparent (Mount Hope / Hansson-Yapp) sire index, the sire's index is computed as:",
         "o": ["2D − M", "D − M", "(D + M) / 2", "2M − D"],
         "a": 0,
         "e": "A daughter receives half her genes from each parent, so D = (S + M)/2 and therefore S = 2D − M, where D = daughters' average and M = their dams' average.",

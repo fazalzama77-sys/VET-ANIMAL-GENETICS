@@ -13,6 +13,12 @@ set "SRC=%ROOT%"
 set "DEST=%ROOT%\repo"
 
 echo Mirroring project files into repo\ ...
+node "%ROOT%\tools\build-version.js"
+if errorlevel 1 (
+    echo [ERROR] Site version generation failed.
+    pause
+    exit /b 1
+)
 robocopy "%SRC%" "%DEST%" /MIR /XD .git .claude repo tmp /XF SYNC-TO-REPO.bat 1-CLICK-PUSH-TO-GITHUB.bat *.tmp *.bak *.log >nul
 
 color 0A

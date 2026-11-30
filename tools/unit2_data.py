@@ -254,7 +254,7 @@ unit2_mcq = [
         "q": "Tortoiseshell or calico coat coloration (orange and black patches) in domestic cats is almost exclusively observed in females because:",
         "o": ["The orange allele is Y-linked and repressed in the presence of an X chromosome", "The orange gene is X-linked and undergoes random X-inactivation", "Male hemizygous embryos carrying black pigment die in utero before implantation", "It is an autosomal sex-limited gene whose expression is triggered by estrogens"],
         "a": 1,
-        "e": "The O (orange) locus is on the X chromosome. Heterozygous females (X^O X^B) form a mosaic of orange and black patches due to random lyonization.",
+        "e": "The O (orange) locus is on the X chromosome. Heterozygous females (X^O X^o, with autosomal black allele B_) form a mosaic of orange and black patches due to random lyonization.",
         "topicId": "u2-t09",
         "subSection": "u2-s2",
         "diff": 2
@@ -586,7 +586,7 @@ unit2_mcq = [
         "q": "When testing Hardy-Weinberg equilibrium for a two-allele locus using the Chi-Square goodness-of-fit test, the degrees of freedom is:",
         "o": ["1", "2", "3", "0"],
         "a": 0,
-        "e": "df = Number of genotypes (3) - Number of independent alleles estimated (2) = 3 - 2 = 1.",
+        "e": "df = Number of genotypes (3) - 1 (fixed total N) - Number of independent allele frequencies estimated (1) = 3 - 1 - 1 = 1 (since q = 1 - p).",
         "topicId": "u2-t21",
         "subSection": "u2-s4",
         "diff": 2
@@ -1023,7 +1023,7 @@ unit2_tf = [
     {
         "q": "Taq DNA polymerase used in PCR is isolated from the thermophilic bacterium Thermus aquaticus.",
         "a": True,
-        "e": "Taq polymerase is derived from Thermus aquaticus, remaining enzymatic active after repeated cycles at 95°C.",
+        "e": "Taq polymerase is derived from Thermus aquaticus, remaining enzymatically active after repeated cycles at 95°C.",
         "topicId": "u2-t18",
         "subSection": "u2-s3",
         "diff": 1
@@ -1091,7 +1091,7 @@ unit2_tf = [
     {
         "q": "Genetic drift has a much more pronounced effect in large livestock populations than in small herds.",
         "a": False,
-        "e": "Genetic drift is inversely proportional to population size (1 / (2*Ne)); its effects are strongest in very small populations.",
+        "e": "The variance of genetic drift per generation is inversely proportional to population size (pq / (2*Ne), with inbreeding rate ΔF = 1 / (2*Ne)); its effects are strongest in very small populations.",
         "topicId": "u2-t22",
         "subSection": "u2-s4",
         "diff": 1
@@ -1313,7 +1313,7 @@ unit2_fib = [
     # ============================================================
     {
         "q": "Crossing over occurs during the ______ sub-stage of Prophase I of meiosis.",
-        "a": ["pachytene"],
+        "a": ["pachytene", "pachynema"],
         "a_display": "Pachytene",
         "e": "Genetic crossing over and chiasma formation occur during pachytene.",
         "topicId": "u2-t02",
@@ -1512,7 +1512,7 @@ unit2_fib = [
         "q": "When testing Hardy-Weinberg equilibrium for two alleles using Chi-Square, the degrees of freedom is ______.",
         "a": ["1", "one"],
         "a_display": "1",
-        "e": "Degrees of freedom = 3 genotypes - 2 alleles = 1 df.",
+        "e": "Degrees of freedom = 3 genotypes - 1 (total N) - 1 (allele frequency estimated) = 1 df.",
         "topicId": "u2-t21",
         "subSection": "u2-s4",
         "diff": 2
@@ -1546,7 +1546,7 @@ unit2_fib = [
     },
     {
         "q": "Random mating in a population is also referred to as ______.",
-        "a": ["panmixia"],
+        "a": ["panmixia", "panmixis"],
         "a_display": "Panmixia",
         "e": "Panmixia is the biological term for completely random mating where every individual has an equal chance of mating.",
         "topicId": "u2-t21",

@@ -2,6 +2,8 @@
    Dependency-free local HTTP development server
    Animal Genetics and Breeding Studio
    ============================================================ */
+require("./build-version.js");
+
 var http = require("http"),
     fs = require("fs"),
     path = require("path"),

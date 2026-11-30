@@ -27,7 +27,7 @@
         { id: "dist", type: "toggle", label: "Diagram Type", value: "binomial", options: [
           { value: "binomial", label: "Bar / Histogram" }, { value: "normal", label: "Frequency Curve" }, { value: "poisson", label: "Rare Event Bars" }
         ]},
-        { id: "n", type: "slider", label: "Class Bins (n)", min: 5, max: 18, step: 1, value: 10, format: function (v) { return v + " bins"; } }
+        { id: "n", type: "slider", label: "Binomial Trials (n)", min: 5, max: 18, step: 1, value: 10, format: function (v) { return v + " trials"; } }
       ]
     },
     "p1-t03": {

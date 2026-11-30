@@ -742,7 +742,7 @@ var app = (function () {
       '<div class="home-why-body mt-3">' + w.why + '</div>' +
       (w.clinical ? '<div class="home-why-clinical mt-3"><b>' + icon("check") + ' Clinical Rule of Thumb:</b> ' + esc(w.clinical) + '</div>' : '') +
       '<div class="row mt-4">' +
-        '<a class="btn btn--sm btn--soft" href="#/why">' + icon("why") + ' Browse 100 WHY Mechanisms →</a>' +
+        '<a class="btn btn--sm btn--soft" href="#/why">' + icon("why") + ' Browse 40 WHY Mechanisms →</a>' +
         '<button class="btn btn--sm btn--subtle push" onclick="app.shuffleWhyMechanism()">' + icon("sparkle") + ' Shuffle Mechanism</button>' +
       '</div>' +
     '</div>';
@@ -760,7 +760,7 @@ var app = (function () {
   }
 
   function _renderGlossaryInner(term, def) {
-    var cat = "Feed Analysis & Proximate Principles";
+    var cat = "Animal Genetics & Breeding";
     if (window.glossary && glossary.categories) {
       for (var c in glossary.categories) {
         if (glossary.categories[c].indexOf(term.toLowerCase()) !== -1) {
@@ -2163,19 +2163,123 @@ var app = (function () {
     if (m) m.style.display = "none";
   }
 
+  async function clearAppCaches(keepHash) {
+    if (!("caches" in window)) return;
+    var prefix = "vgen:" + new URL("./", window.location.href).href + ":";
+    var keys = await caches.keys();
+    await Promise.all(keys.filter(function (key) {
+      return (key.startsWith(prefix) && key !== prefix + keepHash) ||
+        /^vgen-v\d+-(?:shell|img)$/.test(key);
+    }).map(function (key) {
+      return caches.delete(key);
+    }));
+  }
+
   function resetCache() {
-    if ("caches" in window) {
-      caches.keys().then(function (names) {
-        return Promise.all(names.map(function (n) { return caches.delete(n); }));
-      }).then(function () {
-        toast("App cache cleared — reloading latest files");
-        setTimeout(function () { location.reload(true); }, 800);
-      }).catch(function () {
-        location.reload(true);
+    clearAppCaches().then(function () {
+      toast("App cache cleared — reloading latest files");
+      setTimeout(function () { window.location.reload(); }, 800);
+    }).catch(function () {
+      window.location.reload();
+    });
+  }
+
+  function startAppUpdates() {
+    var marker = el('meta[name="app-version"]');
+    if (!marker || !/^https?:$/.test(window.location.protocol)) return;
+
+    var buildHash = marker.content;
+    var workers = navigator.serviceWorker;
+    var initialController = workers && workers.controller;
+    var reloadKey = "vgen-reloaded:" + new URL("./", window.location.href).href;
+    var checking = false;
+    var updating = false;
+    var reloading = false;
+    var initialRegistration;
+
+    function registerWorker(hash) {
+      return workers.register("./service-worker.js?v=" + hash, {
+        scope: "./",
+        updateViaCache: "none"
+      }).catch(function (error) {
+        console.warn("[PWA] Service worker registration failed:", error);
       });
-    } else {
-      location.reload(true);
     }
+
+    function reloadOnce(hash) {
+      if (reloading) return;
+      reloading = true;
+      try {
+        if (hash) sessionStorage.setItem(reloadKey, hash);
+      } catch (error) { /* session storage can be disabled */ }
+      window.location.reload();
+    }
+
+    if (workers) {
+      workers.addEventListener("controllerchange", function () {
+        if (!workers.controller || updating || reloading) return;
+        var hash = new URL(workers.controller.scriptURL).searchParams.get("v");
+        // The document may already be current when its matching worker takes over.
+        if (hash === buildHash && initialController) return;
+        try {
+          // A worker can claim the new page just after the version check reloaded it.
+          if (hash === buildHash && sessionStorage.getItem(reloadKey) === hash) return;
+        } catch (error) { /* session storage can be disabled */ }
+        reloadOnce(hash);
+      });
+      initialRegistration = registerWorker(buildHash);
+    }
+
+    async function pageMatchesVersion(url, hash) {
+      var response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) return false;
+      var html = new DOMParser().parseFromString(await response.text(), "text/html");
+      var version = html.querySelector('meta[name="app-version"]');
+      return version && version.content === hash;
+    }
+
+    async function checkForUpdate() {
+      if (checking || reloading || !navigator.onLine) return;
+      checking = true;
+      try {
+        var response = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) return;
+        var version = await response.json();
+        var hash = version && version.hash;
+        if (typeof hash !== "string" || !/^[a-f0-9]{64}$/.test(hash) || hash === buildHash) return;
+
+        // Verify the new HTML has reached Pages before dropping the existing offline files.
+        var probe = new URL(window.location.href);
+        probe.searchParams.set("update_check", hash);
+        if (!await pageMatchesVersion(probe.href, hash) || reloading) return;
+
+        updating = true;
+        toast("Updating Animal Genetics Studio…");
+        var notice = new Promise(function (resolve) { setTimeout(resolve, 500); });
+        await clearAppCaches(hash).catch(function () { /* continue if storage is unavailable */ });
+
+        if (workers) {
+          await initialRegistration;
+          var registration = await registerWorker(hash);
+          if (registration) await registration.update().catch(function () { /* retry on next check */ });
+        }
+
+        if (await pageMatchesVersion(window.location.href, hash)) {
+          await notice;
+          reloadOnce(hash);
+        }
+      } catch (error) {
+        // An offline or partial deployment is retried on the next check.
+      } finally {
+        checking = false;
+        updating = false;
+      }
+    }
+
+    window.addEventListener("focus", checkForUpdate);
+    window.addEventListener("online", checkForUpdate);
+    window.setInterval(checkForUpdate, 120000);
+    checkForUpdate();
   }
 
   /* ============================================================
@@ -4936,6 +5040,8 @@ var app = (function () {
      ============================================================ */
   function init() {
     view = el("#view");
+    if (document.readyState === "complete") startAppUpdates();
+    else window.addEventListener("load", startAppUpdates, { once: true });
     store.bumpVisits();
     store.applyTheme();
     if (store.applySidebarState) store.applySidebarState();

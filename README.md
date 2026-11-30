@@ -1,6 +1,6 @@
 # Animal Genetics and Breeding Studio
 
-A modern, fast, offline-first curriculum companion for **B.V.Sc & A.H. second-year Animal Genetics and Breeding**, following the official VCI MSVE syllabus (Credit hours 3+1 = 4). Built in pure vanilla JavaScript, HTML, and CSS — zero build steps, zero npm dependencies, zero complex toolchains.
+A modern, fast, offline-first curriculum companion for **B.V.Sc & A.H. second-year Animal Genetics and Breeding**, following the official VCI MSVE syllabus (Credit hours 3+1 = 4). Built in vanilla JavaScript, HTML, and CSS with a dependency-free Node.js version generator.
 
 ---
 
@@ -26,7 +26,8 @@ D:\ANIMAL GENETICS APPLICATION\
 │
 ├── index.html                 Single-page application shell.
 ├── manifest.json              PWA manifest (standalone, theme-color #1565c0).
-├── service-worker.js          Offline caching (CACHE_VERSION = "vgen-v1").
+├── service-worker.js          Network-first delivery with offline fallback.
+├── version.json               Generated SHA-256 version checked by open tabs.
 ├── 1-CLICK-PUSH-TO-GITHUB.bat Double-click → syncs repo, stages, commits, and pushes to GitHub!
 ├── SYNC-TO-REPO.bat           Double-click → mirrors all files into repo/ sequentially.
 ├── README.md                  This content guide.
@@ -75,6 +76,7 @@ D:\ANIMAL GENETICS APPLICATION\
 └── tools/                     ← Student Automation Scripts
     ├── start-server.bat       Instant local HTTP server (Port 5179)
     ├── local-server.js        Zero-dependency Node HTTP server
+    ├── build-version.js       Generates and stamps the static site version
     ├── make-data-files.bat    Regenerates empty topic templates from syllabus
     ├── make-data-files.py     Python topic scaffolding engine
     └── sync-repo.bat          Local folder sync script

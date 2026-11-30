@@ -73,7 +73,7 @@ questions = [
                 ["Gene Product Expression", "Quantitative dosage effect; single active allele produces inadequate enzyme level", "Both alleles produce distinct, fully active functional proteins/antigens"],
                 ["F2 Phenotypic Ratio", "1 : 2 : 1 (e.g., 1 Black : 2 Blue : 1 White)", "1 : 2 : 1 (e.g., 1 Red : 2 Roan : 1 White)"],
                 ["Microscopic/Cellular Basis", "Uniformly intermediate pigmentation across cells", "Mosaic of distinct red hairs and pure white hairs intermixed"],
-                ["Classic Livestock Examples", "Blue Andalusian fowl; sheep ear notch trait", "Roan coat in Shorthorn cattle; erythrocyte blood group antigens"]
+                ["Classic Livestock Examples", "Blue Andalusian fowl; ear length in sheep (long / short / earless)", "Roan coat in Shorthorn cattle; erythrocyte blood group antigens"]
             ]
         },
         "pyq": ["GADVASU 2020", "IVRI 2022", "LUVAS 2023"]
@@ -150,10 +150,10 @@ questions = [
             "<b>Methods of Estimating Allele Frequencies:</b><br><br>"
             "<b>1. Gene Counting Method (Direct Counting):</b><br>"
             "Applicable when all genotypes can be phenotypically identified (e.g., codominance or incomplete dominance).<br>"
-            "For a population of size <code>N</code> with numbers <code>D</code> (AA), <code>H</code> (Aa), and <code>R</code> (aa):<br>"
+            "For a population of size <code>N</code> with genotype counts <code>D</code> (AA), <code>H</code> (Aa), and <code>R</code> (aa), and frequencies <code>P = D/N</code>, <code>H' = H/N</code>, <code>Q = R/N</code>:<br>"
             "Total alleles = <code>2N = 2(D + H + R)</code>.<br>"
-            "<code>p (freq of A) = (2D + H) / (2N) = P + &frac12; H</code><br>"
-            "<code>q (freq of a) = (2R + H) / (2N) = Q + &frac12; H</code><br>"
+            "<code>p (freq of A) = (2D + H) / (2N) = P + &frac12; H'</code><br>"
+            "<code>q (freq of a) = (2R + H) / (2N) = Q + &frac12; H'</code><br>"
             "<i>Illustration:</i> In 100 Shorthorn cattle: 49 Red (CRCR), 42 Roan (CRCW), 9 White (CWCW).<br>"
             "<code>p (C<sup>R</sup>) = (2 &times; 49 + 42) / 200 = 140 / 200 = 0.70</code><br>"
             "<code>q (C<sup>W</sup>) = (2 &times; 9 + 42) / 200 = 60 / 200 = 0.30</code> (Check: 0.70 + 0.30 = 1.0).<br><br>"

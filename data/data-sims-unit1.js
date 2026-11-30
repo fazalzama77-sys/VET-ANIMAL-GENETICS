@@ -31,7 +31,7 @@
       dataset: [20, 22, 23, 24, 24, 25, 25, 26, 27, 28],
       controls: [
         { id: "outlier", type: "slider", label: "Largest Calf Weight (kg)", min: 18, max: 44, step: 0.5, value: 28, format: function (v) { return v + " kg"; } },
-        { id: "sampleSize", type: "slider", label: "Tabulated Sample Size (n)", min: 5, max: 100, step: 5, value: 25, format: function (v) { return "n = " + v; } }
+        { id: "sampleSize", type: "slider", label: "Sample Size (n for SEM)", min: 5, max: 100, step: 5, value: 25, format: function (v) { return "n = " + v; } }
       ]
     },
     "u1-t03": {

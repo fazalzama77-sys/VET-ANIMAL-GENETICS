@@ -294,7 +294,7 @@ unit3_mcq = [
         "q": "What is the diploid chromosome number (2n) of a mule?",
         "o": ["60", "62", "63", "64"],
         "a": 2,
-        "e": "Horse provides n = 32 and Donkey provides n = 31, producing a hybrid mule with 2n = 63 chromosomes that cannot pair during meiotic meiosis, causing sterility.",
+        "e": "Horse provides n = 32 and Donkey provides n = 31, producing a hybrid mule with 2n = 63 chromosomes that cannot pair during meiosis, causing sterility.",
         "topicId": "u3-t11",
         "subSection": "u3-s2",
         "diff": 2
@@ -349,7 +349,7 @@ unit3_mcq = [
         "diff": 1
     },
     {
-        "q": "Which indigenous dairy cattle breed of Gujarat has a convex forehead, pendulous long ears, and lyre-shaped horns?",
+        "q": "Which indigenous dairy cattle breed of Gujarat has a convex forehead, pendulous long ears, and half-moon curved horns?",
         "o": ["Kankrej", "Gir", "Dangi", "Deoni"],
         "a": 1,
         "e": "Gir cattle from Saurashtra (Gujarat) are known for their prominent dome-like forehead and pendulous leaf-like curled ears.",
@@ -440,9 +440,9 @@ unit3_mcq = [
     },
     {
         "q": "The world-famous luxury cashmere (Pashmina) fiber is harvested from the undercoat of which goat breed found in Ladakh?",
-        "o": ["Changthangi (Cheghu)", "Gaddi hill goat", "Sirohi meat goat", "Osmanabadi breed"],
+        "o": ["Changthangi", "Gaddi hill goat", "Sirohi meat goat", "Osmanabadi breed"],
         "a": 0,
-        "e": "Changthangi and Cheghu goats living at high altitudes in Ladakh/Himalayas produce ultra-fine Pashmina cashmere fiber (<15 microns).",
+        "e": "Changthangi (Ladakh) and Chegu (Himachal Pradesh) goats living at high altitudes produce ultra-fine Pashmina cashmere fiber (<15 microns).",
         "topicId": "u3-t15",
         "subSection": "u3-s3",
         "diff": 1
@@ -494,7 +494,7 @@ unit3_mcq = [
     },
     {
         "q": "In sire evaluation, Contemporary Comparison compares the performance of a bull's daughters against:",
-        "o": ["Their own maternal dams evaluated across preceding lactation cycles", "Contemporary herdmates born in the same herd, year, and season", "The national breed historical average regardless of season or feeding", "Full-sib sisters managed concurrently in an isolated research station"],
+        "o": ["Their own maternal dams evaluated across preceding lactation cycles", "Contemporary herdmates calving in the same herd, year, and season", "The national breed historical average regardless of season or feeding", "Full-sib sisters managed concurrently in an isolated research station"],
         "a": 1,
         "e": "Contemporary comparison adjusts for herd environmental differences by comparing daughters directly against contemporary herdmates in the same season.",
         "topicId": "u3-t17",
@@ -632,7 +632,7 @@ unit3_mcq = [
         "diff": 1
     },
     {
-        "q": "In-vitro fertilization (IVF) coupled with transvaginal aspiration of immature oocytes from live cows is called:",
+        "q": "Transvaginal ultrasound-guided aspiration of immature oocytes from live cows for in-vitro fertilization (IVF) is called:",
         "o": ["Ovum Pick-Up (OPU)", "Embryo Bisection (EB)", "Somatic Cell Transfer (SCNT)", "Flow Sperm Sorting (FSS)"],
         "a": 0,
         "e": "OPU (Ovum Pick-Up) uses ultrasound-guided needle aspiration to recover oocytes from pregnant or cycling cows for in-vitro embryo production.",
@@ -650,8 +650,8 @@ unit3_mcq = [
         "diff": 2
     },
     {
-        "q": "Which indigenous sheep breed of Rajasthan has been designated as an endangered germplasm needing urgent in-situ conservation?",
-        "o": ["Chokla / Shekhawati", "Sonadi / Chanothar", "Malpura carpet breed", "Pugal / Kheri"],
+        "q": "Which localized desert sheep breed of Bikaner and Jaisalmer in Rajasthan has a small purebred population requiring targeted in-situ conservation?",
+        "o": ["Chokla / Shekhawati", "Sonadi / Chanothar", "Malpura carpet breed", "Pugal"],
         "a": 3,
         "e": "Several native breeds with restricted geographical pockets (e.g. Pugal sheep, Toda buffalo, Punganur dwarf cow) require targeted conservation.",
         "topicId": "u3-t21",
@@ -1202,7 +1202,7 @@ unit3_tf = [
     {
         "q": "The Central Zoo Authority (CZA) is the statutory body regulating captive conservation breeding programs in India.",
         "a": True,
-        "e": "CZA coordinates coordinated conservation breeding for 73 endangered species across Indian zoos.",
+        "e": "CZA coordinates conservation breeding for endangered species across Indian zoos.",
         "topicId": "u3-t28",
         "subSection": "u3-s5",
         "diff": 1
@@ -1394,7 +1394,7 @@ unit3_fib = [
     {
         "q": "Under Indian breeding policy, exotic inheritance in crossbred dairy cattle is restricted between 50% and ______ percent.",
         "a": ["62.5", "62.5%", "5/8"],
-        "a_display": "62.5% (5/8)",
+        "a_display": "62.5 (5/8)",
         "e": "Exotic inheritance is capped at 50% to 62.5% to balance milk yield and environmental adaptation.",
         "topicId": "u3-t14",
         "subSection": "u3-s3",
@@ -1549,9 +1549,9 @@ unit3_fib = [
         "diff": 2
     },
     {
-        "q": "The French mini-straw standardly used for packaging frozen bull semen has a volume of 0.______ mL.",
-        "a": ["25", "25 ml"],
-        "a_display": "25",
+        "q": "The French mini-straw routinely used for packaging frozen bull semen has a volume of ______ mL.",
+        "a": ["0.25", ".25", "0.25 ml"],
+        "a_display": "0.25",
         "e": "French mini-straws hold 0.25 mL of cryopreserved semen.",
         "topicId": "u3-t22",
         "subSection": "u3-s4",

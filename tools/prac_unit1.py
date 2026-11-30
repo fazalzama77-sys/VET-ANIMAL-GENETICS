@@ -61,10 +61,10 @@ topics["p1-t01"] = {
             "title": "Grouped Frequency Distribution Table for Sahiwal Daily Milk Yields (N = 30)",
             "headers": ["Parameter / Class Interval (kg)", "Class Mid-Value (x_i)", "Tally Marks", "Frequency (f_i)", "Less-than Cumulative Freq (cf)", "Relative Frequency (f/N)"],
             "rows": [
-                ["6.0 – 7.5", "6.75", "||||", "4", "4", "0.133"],
-                ["7.5 – 9.0", "8.25", "|||| |", "6", "10", "0.200"],
-                ["9.0 – 10.5", "9.75", "|||| ||", "7", "17", "0.233"],
-                ["10.5 – 12.0", "11.25", "|||| |", "6", "23", "0.200"],
+                ["6.0 – 7.5", "6.75", "|||", "3", "3", "0.100"],
+                ["7.5 – 9.0", "8.25", "<s>||||</s> |", "6", "9", "0.200"],
+                ["9.0 – 10.5", "9.75", "<s>||||</s> ||", "7", "16", "0.233"],
+                ["10.5 – 12.0", "11.25", "<s>||||</s> ||", "7", "23", "0.233"],
                 ["12.0 – 13.5", "12.75", "||||", "4", "27", "0.133"],
                 ["13.5 – 15.0", "14.25", "|||", "3", "30", "0.100"],
                 ["Total", "—", "—", "N = 30", "—", "1.000"]
@@ -160,9 +160,9 @@ topics["p1-t03"] = {
         "<b>AIM:</b> To compute Arithmetic Mean, Median, and Mode from grouped livestock production data using standard biometrical formulas.<br><br>"
         "<b>FORMULAS & CALCULATION RULES:</b>"
         "<ul>"
-        "<li><b>Arithmetic Mean (\\bar{X}):</b>"
-        "<br>&bull; Direct Method: <code>\\bar{X} = (&Sigma; f_i x_i) / N</code>"
-        "<br>&bull; Short-cut (Assumed Mean) Method: <code>\\bar{X} = A + [ (&Sigma; f_i d_i) / N ] &times; h</code>, where <code>d_i = (x_i - A) / h</code>.</li>"
+        "<li><b>Arithmetic Mean (X̄):</b>"
+        "<br>&bull; Direct Method: <code>X̄ = (&Sigma; f_i x_i) / N</code>"
+        "<br>&bull; Short-cut (Assumed Mean) Method: <code>X̄ = A + [ (&Sigma; f_i d_i) / N ] &times; h</code>, where <code>d_i = (x_i - A) / h</code>.</li>"
         "<li><b>Median (M_e):</b>"
         "<br>Find Median Class where cumulative frequency <code>cf &ge; N / 2</code>."
         "<br><code>Median = L + [ (N/2 - m) / f ] &times; h</code>"
@@ -180,7 +180,7 @@ topics["p1-t03"] = {
         "<ol>"
         "<li><b>Mean:</b> Let assumed mean <code>A = 32.5</code>, <code>h = 5</code>."
         "<br>&Sigma; f_i d_i = 5(-2) + 8(-1) + 15(0) + 8(+1) + 4(+2) = -10 - 8 + 0 + 8 + 8 = -2."
-        "<br><code>\\bar{X} = 32.5 + (-2 / 40) &times; 5 = 32.5 - 0.25 = 32.25</code> (i.e. 3,225 kg).</li>"
+        "<br><code>X̄ = 32.5 + (-2 / 40) &times; 5 = 32.5 - 0.25 = 32.25</code> (i.e. 3,225 kg).</li>"
         "<li><b>Median:</b> <code>N/2 = 40 / 2 = 20</code>. Preceding cf before 30–35 class is 13. Median class = 30–35."
         "<br><code>L = 30, m = 13, f = 15, h = 5</code>."
         "<br><code>Median = 30 + [ (20 - 13) / 15 ] &times; 5 = 30 + (7/15 &times; 5) = 30 + 2.33 = 32.33</code> (3,233 kg).</li>"
@@ -241,7 +241,7 @@ topics["p1-t03"] = {
 topics["p1-t04"] = {
     "summary": "Estimation of Range, Variance, Standard Deviation, Standard Error of Mean, and Coefficient of Variation for livestock phenotypic traits with full model calculation.",
     "desc": (
-        "<b>AIM:</b> To calculate Variance (s&sup2;), Standard Deviation (s), Standard Error of Mean (SE_\\bar{x}), and Coefficient of Variation (CV%) from sample livestock records.<br><br>"
+        "<b>AIM:</b> To calculate Variance (s&sup2;), Standard Deviation (s), Standard Error of Mean (SE_x̄), and Coefficient of Variation (CV%) from sample livestock records.<br><br>"
         "<b>FORMULAS & EQUATIONS:</b>"
         "<ul>"
         "<li><b>Sample Variance (s&sup2;):</b>"
@@ -249,8 +249,8 @@ topics["p1-t04"] = {
         "<li><b>Grouped Data Variance:</b>"
         "<br><code>s&sup2; = h&sup2; &times; [ { &Sigma; f d&sup2; - (&Sigma; f d)&sup2; / N } / (N - 1) ]</code></li>"
         "<li><b>Standard Deviation (s):</b> <code>s = &radic;(s&sup2;)</code></li>"
-        "<li><b>Standard Error of Mean (SE_\\bar{x}):</b> <code>SE_\\bar{x} = s / &radic;n</code></li>"
-        "<li><b>Coefficient of Variation (CV%):</b> <code>CV% = (s / \\bar{X}) &times; 100</code></li>"
+        "<li><b>Standard Error of Mean (SE_x̄):</b> <code>SE_x̄ = s / &radic;n</code></li>"
+        "<li><b>Coefficient of Variation (CV%):</b> <code>CV% = (s / X̄) &times; 100</code></li>"
         "</ul><br>"
         "<b>MODEL EXAM PROBLEM:</b><br>"
         "The body weights (kg) of 8 Beetal kids at 3 months of age were recorded as:<br>"
@@ -260,7 +260,7 @@ topics["p1-t04"] = {
         "<ol>"
         "<li><code>n = 8</code></li>"
         "<li><code>&Sigma; x = 12 + 15 + 14 + 11 + 16 + 13 + 15 + 18 = 114</code> kg.</li>"
-        "<li><code>Mean (\\bar{X}) = 114 / 8 = 14.25</code> kg.</li>"
+        "<li><code>Mean (X̄) = 114 / 8 = 14.25</code> kg.</li>"
         "<li><code>&Sigma; x&sup2; = 12&sup2; + 15&sup2; + 14&sup2; + 11&sup2; + 16&sup2; + 13&sup2; + 15&sup2; + 18&sup2; = 144 + 225 + 196 + 121 + 256 + 169 + 225 + 324 = 1660</code>.</li>"
         "<li><code>Correction Factor (CF) = (&Sigma; x)&sup2; / n = (114)&sup2; / 8 = 12996 / 8 = 1624.5</code>.</li>"
         "<li><code>Sum of Squares (SS) = &Sigma; x&sup2; - CF = 1660 - 1624.5 = 35.5</code>.</li>"
@@ -422,8 +422,8 @@ topics["p1-t06"] = {
         "<li><b>Regression Coefficient of Y on X (b_yx):</b><br>"
         "<code>b_yx = SP_xy / SS_x = r &times; (s_y / s_x)</code></li>"
         "<li><b>Regression Line Equation (Y on X):</b><br>"
-        "<code>(Y - \\bar{Y}) = b_yx &times; (X - \\bar{X})  &rarr;  Y = a + b_yx &times; X</code><br>"
-        "Where intercept <code>a = \\bar{Y} - b_yx &times; \\bar{X}</code>.</li>"
+        "<code>(Y - Ȳ) = b_yx &times; (X - X̄)  &rarr;  Y = a + b_yx &times; X</code><br>"
+        "Where intercept <code>a = Ȳ - b_yx &times; X̄</code>.</li>"
         "<li><b>Test of Significance for r (t-test):</b><br>"
         "<code>t = [ r &times; &radic;(n - 2) ] / &radic;(1 - r&sup2;)</code> with <code>df = n - 2</code>.</li>"
         "</ul><br>"
@@ -435,20 +435,20 @@ topics["p1-t06"] = {
         "<b>STEP-BY-STEP CALCULATION:</b>"
         "<ol>"
         "<li><code>n = 6</code></li>"
-        "<li><code>&Sigma;X = 555</code>, <code>\\bar{X} = 92.5</code> cm.</li>"
-        "<li><code>&Sigma;Y = 510</code>, <code>\\bar{Y} = 85.0</code> kg.</li>"
+        "<li><code>&Sigma;X = 555</code>, <code>X̄ = 92.5</code> cm.</li>"
+        "<li><code>&Sigma;Y = 510</code>, <code>Ȳ = 85.0</code> kg.</li>"
         "<li><code>&Sigma;X&sup2; = 80&sup2; + 85&sup2; + 90&sup2; + 95&sup2; + 100&sup2; + 105&sup2; = 51,775</code>.</li>"
         "<li><code>SS_x = 51,775 - (555)&sup2; / 6 = 51,775 - 51,337.5 = 437.5</code>.</li>"
-        "<li><code>&Sigma;Y&sup2; = 65&sup2; + 72&sup2; + 80&sup2; + 88&sup2; + 98&sup2; + 107&sup2; = 44,546</code>.</li>"
-        "<li><code>SS_y = 44,546 - (510)&sup2; / 6 = 44,546 - 43,350 = 1,196.0</code>.</li>"
+        "<li><code>&Sigma;Y&sup2; = 65&sup2; + 72&sup2; + 80&sup2; + 88&sup2; + 98&sup2; + 107&sup2; = 44,606</code>.</li>"
+        "<li><code>SS_y = 44,606 - (510)&sup2; / 6 = 44,606 - 43,350 = 1,256.0</code>.</li>"
         "<li><code>&Sigma;XY = (80&times;65) + (85&times;72) + (90&times;80) + (95&times;88) + (100&times;98) + (105&times;107) = 5,200 + 6,120 + 7,200 + 8,360 + 9,800 + 11,235 = 47,915</code>.</li>"
         "<li><code>SP_xy = 47,915 - (555 &times; 510) / 6 = 47,915 - 47,175 = 740.0</code>.</li>"
         "<li><b>Correlation Coefficient (r):</b><br>"
-        "<code>r = 740.0 / &radic;(437.5 &times; 1196.0) = 740.0 / &radic;523,250 = 740.0 / 723.36 = +0.9953</code> (Strong positive correlation).</li>"
+        "<code>r = 740.0 / &radic;(437.5 &times; 1256.0) = 740.0 / &radic;549,500 = 740.0 / 741.28 = +0.9983</code> (Strong positive correlation).</li>"
         "<li><b>Regression Coefficient (b_yx):</b><br>"
         "<code>b_yx = SP_xy / SS_x = 740.0 / 437.5 = 1.6914</code> kg/cm.</li>"
         "<li><b>Intercept (a):</b><br>"
-        "<code>a = \\bar{Y} - b_yx &times; \\bar{X} = 85.0 - (1.6914 &times; 92.5) = 85.0 - 156.455 = -71.455</code>.</li>"
+        "<code>a = Ȳ - b_yx &times; X̄ = 85.0 - (1.6914 &times; 92.5) = 85.0 - 156.455 = -71.455</code>.</li>"
         "<li><b>Regression Equation:</b> <code>Y = -71.455 + 1.6914 &times; X</code>.</li>"
         "<li><b>Prediction for X = 110 cm:</b><br>"
         "<code>Y = -71.455 + 1.6914(110) = -71.455 + 186.054 = 114.60 kg</code>.</li>"
@@ -458,7 +458,7 @@ topics["p1-t06"] = {
         "<li><b>Q: What is the range of values for r and can it be negative?</b><br>"
         "<b>A:</b> Correlation coefficient <code>r</code> ranges from <b>-1.0 to +1.0</b>. Negative <code>r</code> means an increase in X leads to a proportional decrease in Y.</li>"
         "<li><b>Q: What is the Coefficient of Determination (r&sup2;)?</b><br>"
-        "<b>A:</b> <code>r&sup2; = (0.9953)&sup2; = 0.9906 (99.06%)</code>; indicates that 99.06% of the total variation in body weight is directly explained by variation in heart girth!</li>"
+        "<b>A:</b> <code>r&sup2; = (0.9983)&sup2; = 0.9966 (99.66%)</code>; indicates that 99.66% of the total variation in body weight is directly explained by variation in heart girth!</li>"
         "</ol>"
     ),
     "eliteDesc": (
@@ -491,14 +491,14 @@ topics["p1-t06"] = {
                 ["4", "95", "88", "9025", "7744", "8360"],
                 ["5", "100", "98", "10000", "9604", "9800"],
                 ["6", "105", "107", "11025", "11449", "11235"],
-                ["Total (&Sigma;)", "555", "510", "51775", "44546", "47915"]
+                ["Total (&Sigma;)", "555", "510", "51775", "44606", "47915"]
             ]
         }
     ],
     "clinical": (
         "<b>VETERINARY FIELD APPLICATION:</b> "
         "In rural Indian veterinary practice, weighing balances for heavy cattle and buffaloes are unavailable. "
-        "Veterinarians utilize derived regression formulas (such as <b>Shaeffer's formula: Body Weight (lbs) = (Heart Girth &times; Length) / 300</b>) "
+        "Veterinarians utilize derived regression formulas (such as <b>Shaeffer's formula: Body Weight (lbs) = (Heart Girth&sup2; &times; Length) / 300</b>, in inches) "
         "to accurately estimate patient body weight for calculating correct therapeutic doses of general anesthetics, anthelmintics, and antibiotics."
     ),
     "tags": ["Biostatistics Lab", "Correlation", "Regression", "Pearson r", "Heart Girth", "Body Weight", "Prediction Equation"]
@@ -511,14 +511,14 @@ topics["p1-t07"] = {
         "<b>TEST STATISTIC FORMULAS:</b>"
         "<ul>"
         "<li><b>Case 1: Single Mean Z-test:</b><br>"
-        "<code>Z_cal = | \\bar{X} - &mu; | / (s / &radic;n)</code></li>"
+        "<code>Z_cal = | X̄ - &mu; | / (s / &radic;n)</code></li>"
         "<li><b>Case 2: Difference of Two Means Z-test:</b><br>"
-        "<code>Z_cal = | \\bar{X}_1 - \\bar{X}_2 | / &radic;[ (s_1&sup2; / n_1) + (s_2&sup2; / n_2) ]</code></li>"
+        "<code>Z_cal = | X̄_1 - X̄_2 | / &radic;[ (s_1&sup2; / n_1) + (s_2&sup2; / n_2) ]</code></li>"
         "<li><b>Case 3: Single Proportion Z-test:</b><br>"
         "<code>Z_cal = | p - P | / &radic;[ P(1 - P) / n ]</code></li>"
         "<li><b>Case 4: Difference of Two Proportions Z-test:</b><br>"
-        "<code>Z_cal = | p_1 - p_2 | / &radic;[ \\hat{P}(1 - \\hat{P}) &times; (1/n_1 + 1/n_2) ]</code><br>"
-        "Where pooled proportion <code>\\hat{P} = (x_1 + x_2) / (n_1 + n_2)</code>.</li>"
+        "<code>Z_cal = | p_1 - p_2 | / &radic;[ P̂(1 - P̂) &times; (1/n_1 + 1/n_2) ]</code><br>"
+        "Where pooled proportion <code>P̂ = (x_1 + x_2) / (n_1 + n_2)</code>.</li>"
         "<li><b>Decision Rule:</b>"
         "<br>&bull; If <code>|Z_cal| &gt; 1.96</code> &rarr; Reject H0 at <b>5% level of significance</b> (P &lt; 0.05, Significant)."
         "<br>&bull; If <code>|Z_cal| &gt; 2.58</code> &rarr; Reject H0 at <b>1% level of significance</b> (P &lt; 0.01, Highly Significant).</li>"
@@ -532,8 +532,8 @@ topics["p1-t07"] = {
         "<li><b>Hypotheses:</b>"
         "<br>Null Hypothesis H0: <code>&mu;_1 = &mu;_2</code> (Bypass-fat has no effect on milk yield)."
         "<br>Alternative Hypothesis H1: <code>&mu;_1 &ne; &mu;_2</code> (Two-tailed) or <code>&mu;_1 &gt; &mu;_2</code>.</li>"
-        "<li><code>n_1 = 50, \\bar{X}_1 = 11.2, s_1 = 1.8</code></li>"
-        "<li><code>n_2 = 50, \\bar{X}_2 = 10.1, s_2 = 2.0</code></li>"
+        "<li><code>n_1 = 50, X̄_1 = 11.2, s_1 = 1.8</code></li>"
+        "<li><code>n_2 = 50, X̄_2 = 10.1, s_2 = 2.0</code></li>"
         "<li><b>Standard Error of Difference:</b><br>"
         "<code>SE = &radic;[ (s_1&sup2; / n_1) + (s_2&sup2; / n_2) ] = &radic;[ (1.8&sup2; / 50) + (2.0&sup2; / 50) ] = &radic;[ (3.24 / 50) + (4.00 / 50) ] = &radic;[ 0.0648 + 0.0800 ] = &radic;0.1448 = 0.3805 kg</code>.</li>"
         "<li><b>Calculate Z:</b><br>"
@@ -597,11 +597,11 @@ topics["p1-t08"] = {
         "<b>CORE STATISTICAL FORMULAS:</b>"
         "<ul>"
         "<li><b>1. Independent Two-Sample t-test (Equal Variances):</b><br>"
-        "<code>t_cal = | \\bar{X}_1 - \\bar{X}_2 | / [ s_p &times; &radic;(1/n_1 + 1/n_2) ]</code><br>"
+        "<code>t_cal = | X̄_1 - X̄_2 | / [ s_p &times; &radic;(1/n_1 + 1/n_2) ]</code><br>"
         "Where Pooled Variance <code>s_p&sup2; = [ (n_1 - 1)s_1&sup2; + (n_2 - 1)s_2&sup2; ] / (n_1 + n_2 - 2)</code> with <code>df = n_1 + n_2 - 2</code>.</li>"
         "<li><b>2. Paired t-test (Before & After Trial on Same Animals):</b><br>"
-        "<code>t_cal = | \\bar{d} | / (s_d / &radic;n)</code><br>"
-        "Where <code>d_i = X_{after} - X_{before}</code>, <code>\\bar{d} = (&Sigma; d) / n</code>, and <code>s_d&sup2; = [ &Sigma;d&sup2; - (&Sigma;d)&sup2;/n ] / (n - 1)</code> with <code>df = n - 1</code>.</li>"
+        "<code>t_cal = | d̄ | / (s_d / &radic;n)</code><br>"
+        "Where <code>d_i = X_{after} - X_{before}</code>, <code>d̄ = (&Sigma; d) / n</code>, and <code>s_d&sup2; = [ &Sigma;d&sup2; - (&Sigma;d)&sup2;/n ] / (n - 1)</code> with <code>df = n - 1</code>.</li>"
         "</ul><br>"
         "<b>MODEL EXAM PROBLEM (PAIRED t-TEST):</b><br>"
         "A novel herbal anthelmintic was evaluated in 6 sheep naturally infected with <i>Haemonchus contortus</i>. "
@@ -619,11 +619,11 @@ topics["p1-t08"] = {
         "<br>Sheep 5: <code>25 -  8 = 17</code>"
         "<br>Sheep 6: <code>38 - 16 = 22</code></li>"
         "<li><code>n = 6</code>, <code>&Sigma; d = 18 + 23 + 24 + 16 + 17 + 22 = 120</code>.</li>"
-        "<li><code>Mean Difference (\\bar{d}) = 120 / 6 = 20.0</code>.</li>"
+        "<li><code>Mean Difference (d̄) = 120 / 6 = 20.0</code>.</li>"
         "<li><code>&Sigma; d&sup2; = 18&sup2; + 23&sup2; + 24&sup2; + 16&sup2; + 17&sup2; + 22&sup2; = 324 + 529 + 576 + 256 + 289 + 484 = 2,458</code>.</li>"
         "<li><code>SS_d = 2,458 - (120)&sup2; / 6 = 2,458 - 2,400 = 58.0</code>.</li>"
         "<li><code>s_d&sup2; = 58.0 / (6 - 1) = 58.0 / 5 = 11.6</code>; <code>s_d = &radic;11.6 = 3.406</code>.</li>"
-        "<li><code>SE_\\bar{d} = 3.406 / &radic;6 = 3.406 / 2.4495 = 1.3905</code>.</li>"
+        "<li><code>SE_d̄ = 3.406 / &radic;6 = 3.406 / 2.4495 = 1.3905</code>.</li>"
         "<li><b>Calculate t:</b><br>"
         "<code>t_cal = 20.0 / 1.3905 = 14.383</code>.</li>"
         "<li><b>Degrees of Freedom:</b> <code>df = 6 - 1 = 5</code>.</li>"

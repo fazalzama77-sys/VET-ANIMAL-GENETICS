@@ -356,7 +356,7 @@ const glossary = {
             "hardy-weinberg equilibrium",
             "panmixia",
             "genetic drift",
-            "bottle neck effect",
+            "bottleneck effect",
             "founder effect",
             "mutation pressure",
             "migration rate",
@@ -1064,7 +1064,7 @@ const glossary = {
             category: "Population Genetics",
             def: "Random fluctuations in allele frequencies from generation to generation occurring strictly due to chance sampling in small finite populations."
         },
-        "bottle neck effect": {
+        "bottleneck effect": {
             term: "Bottleneck Effect",
             category: "Population Genetics",
             def: "A sharp reduction in population size caused by environmental catastrophes or disease epidemics, causing drastic loss of genetic diversity."
@@ -1522,12 +1522,12 @@ const glossary = {
         "sublethal gene": {
             term: "Sublethal Gene",
             category: "Classical & Mendelian Genetics",
-            def: "A mutant gene causing the premature death of more than 50% but less than 100% of homozygous carriers before reaching reproductive maturity."
+            def: "A deleterious gene causing mortality of less than 50% of homozygous mutant carriers before reaching reproductive maturity (also termed subvital), with survival strongly influenced by environment."
         },
         "semi-lethal gene": {
             term: "Semi-Lethal Gene",
             category: "Classical & Mendelian Genetics",
-            def: "A mutant gene causing the mortality of less than 50% of homozygous individuals, with survival heavily dependent on supportive environmental conditions."
+            def: "A mutant gene causing premature death of more than 50% but less than 100% of homozygous carriers before reaching reproductive maturity, with occasional survival under favourable management."
         },
         "delayed lethal gene": {
             term: "Delayed Lethal Gene",
@@ -1642,7 +1642,7 @@ const glossary = {
         "robertsonian translocation": {
             term: "Robertsonian Translocation (Centric Fusion)",
             category: "Cytogenetics & Molecular Genetics",
-            def: "A structural chromosomal aberration where two acrocentric chromosomes fuse at their centromeres into a single large metacentric chromosome (e.g. bovine 1/29 translocation)."
+            def: "A structural chromosomal aberration where two acrocentric chromosomes fuse at their centromeres into a single bi-armed chromosome (metacentric or submetacentric; e.g. bovine rob(1;29) forms a large submetacentric)."
         },
         "reciprocal translocation": {
             term: "Reciprocal Translocation",
@@ -1982,7 +1982,7 @@ const glossary = {
         "grading up ratio": {
             term: "Grading Up Progression",
             category: "Animal Breeding & Selection Systems",
-            def: "The progressive geometric replacement of native germplasm by purebred exotic germplasm across consecutive generations: 50% in F1, 75% in F2, 87.5% in F3, and 93.75% in F4."
+            def: "The progressive geometric replacement of native nondescript germplasm by purebred sires across consecutive backcross generations: 50% in G1, 75% in G2, 87.5% in G3, and 93.75% in G4 (reaching ~99.2% by G7)."
         },
         "rotational crossbreeding": {
             term: "Rotational Crossbreeding (Criss-Crossing)",
@@ -2247,7 +2247,7 @@ const glossary = {
         "two-point cross": {
             term: "Two-Point Testcross",
             category: "Classical & Mendelian Genetics",
-            def: "A genetic testcross involving two linked gene loci to determine their recombination frequency and physical map distance."
+            def: "A genetic testcross involving two linked gene loci to determine their recombination frequency and genetic linkage map distance (in centiMorgans)."
         },
         "three-point cross": {
             term: "Three-Point Testcross",
@@ -2427,7 +2427,7 @@ const glossary = {
         "prepotency": {
             term: "Prepotency",
             category: "Population Genetics",
-            def: "The superior capacity of an inbred homozygous sire to stamp his own phenotypic characteristics uniformly onto all his progeny regardless of the dams' genotypes."
+            def: "The superior capacity of a homozygous sire (especially carrying dominant alleles) to stamp his own phenotypic characteristics uniformly onto all his progeny regardless of the dams' genotypes."
         },
         "microevolution": {
             term: "Microevolution",
@@ -2512,7 +2512,7 @@ const glossary = {
         "paternal half-sib analysis": {
             term: "Paternal Half-Sib ANOVA",
             category: "Quantitative Genetics & Inheritance",
-            def: "A hierarchical analysis of variance estimating sire component of variance (σ²_s = 0.25 V_A) to calculate narrow-sense heritability: h² = 4 σ²_s / (σ²_s + σ²_e)."
+            def: "A hierarchical analysis of variance estimating sire component of variance (σ²_s = 0.25 V_A) to calculate narrow-sense heritability: h² = 4σ²_s / (σ²_s + σ²_w) in a one-way sire model (or 4σ²_s / (σ²_s + σ²_d + σ²_w) when nested within dams)."
         },
         "mid-parent regression": {
             term: "Mid-Parent Regression",
@@ -2537,7 +2537,7 @@ const glossary = {
         "accuracy of breeding value": {
             term: "Accuracy of Selection (r_TI)",
             category: "Quantitative Genetics & Inheritance",
-            def: "The correlation between an animal's true breeding value (T) and its estimated breeding value or selection index (I): r_TI = √[n / (n + (4 - h²) / h²)]."
+            def: "The correlation between an animal's true breeding value (T) and its estimated breeding value or selection index (I); for a progeny test with n half-sib daughters, r_TI = √[n / (n + (4 - h²) / h²)]."
         },
         "selection differential standardized": {
             term: "Standardized Selection Differential (i)",
@@ -2717,7 +2717,7 @@ const glossary = {
         "coefficient of alienation": {
             term: "Coefficient of Alienation (k)",
             category: "Biostatistics & Experimental Design",
-            def: "A statistical index measuring the proportion of unexplained variation between two variables: k = √(1 - r²)."
+            def: "A statistical index equal to the square root of the proportion of unexplained variance (ratio of residual to total standard deviation): k = √(1 - r²), where k² = 1 - r² is the coefficient of non-determination."
         },
         "standard normal distribution": {
             term: "Standard Normal Distribution (Z-Distribution)",
@@ -2732,7 +2732,7 @@ const glossary = {
         "studentized range": {
             term: "Studentized Range (q-Statistic)",
             category: "Biostatistics & Experimental Design",
-            def: "The difference between the sample maximum and sample minimum observations divided by the pooled standard error, used in Tukey's HSD post-hoc test."
+            def: "The difference between the largest and smallest treatment means divided by the standard error of a mean, used in Tukey's HSD and Newman-Keuls post-hoc tests."
         },
         "wild type": {
             term: "Wild-Type Allele (+)",
@@ -2852,7 +2852,7 @@ const glossary = {
         "ribozyme": {
             term: "Ribozyme (Catalytic RNA)",
             category: "Cytogenetics & Molecular Genetics",
-            def: "An RNA molecule possessing enzymatic catalytic activity capable of cutting and splicing phosphodiester bonds, such as the peptidyl transferase center of 28S rRNA."
+            def: "An RNA molecule possessing enzymatic catalytic activity—capable of cleaving and splicing phosphodiester bonds (e.g. RNase P, self-splicing introns) or catalyzing peptide bond formation (peptidyl transferase center of 28S rRNA)."
         },
         "epigenetics": {
             term: "Epigenetics",
@@ -3235,9 +3235,9 @@ const glossary = {
             def: "A molecular biology technique that monitors the exponential amplification of targeted DNA or cDNA cycle-by-cycle using fluorescent reporter dyes or hydrolysis TaqMan probes."
         },
         "panmictic index f": {
-            term: "Wright's Panmictic Inbreeding Indices",
+            term: "Wright's Fixation Indices (F-Statistics)",
             category: "Population Genetics",
-            def: "The hierarchy of correlation coefficients (F_IS, F_ST, F_IT) quantifying the reduction in heterozygosity due to inbreeding within subpopulations and genetic divergence between breeds."
+            def: "The hierarchy of correlation coefficients (F_IS, F_ST, F_IT) quantifying the reduction in heterozygosity due to non-random mating within subpopulations and genetic differentiation between breeds."
         },
         "gene frequency drift": {
             term: "Gene Frequency Sampling Drift",
@@ -3277,7 +3277,7 @@ const glossary = {
         "gametic disequilibrium coefficient": {
             term: "Linkage Disequilibrium Parameter (D)",
             category: "Population Genetics",
-            def: "The mathematical covariance quantifying non-random gametic association between alleles at two loci: D = P_AB - (p_A · p_B), decaying across generations at rate (1 - c)."
+            def: "The mathematical covariance quantifying non-random gametic association between alleles at two loci: D = P_AB - (p_A · p_B), decaying by a fraction c (recombination frequency) each generation: D_t = D_0 (1 - c)^t."
         },
         "effective population size ratio": {
             term: "Ne / N Census Herd Ratio",
@@ -3292,7 +3292,7 @@ const glossary = {
         "breeding value accuracy": {
             term: "Accuracy of Breeding Value Prediction (r_TI)",
             category: "Quantitative Genetics & Inheritance",
-            def: "The statistical correlation between an animal's true unobservable additive breeding value (T) and its estimated breeding value (I): r_TI = √[n / (n + (4 - h²) / h²)]."
+            def: "The statistical correlation between an animal's true unobservable additive breeding value (T) and its estimated breeding value (I); for n paternal half-sib progeny records, r_TI = √[n / (n + (4 - h²) / h²)]."
         },
         "intra-class correlation repeatability": {
             term: "Intra-Class Correlation Repeatability (r)",
@@ -3902,7 +3902,7 @@ const glossary = {
         "copy number variation": {
             term: "Copy Number Variation (CNV)",
             category: "Cytogenetics & Molecular Genetics",
-            def: "Submicroscopic structural genomic polymorphisms (≥ 50 bp to megabases) where chromosomal segments are duplicated or deleted across individuals, influencing disease resistance, coat patterning (e.g. Tobiano/White spotting), and production traits."
+            def: "Submicroscopic structural genomic polymorphisms (≥ 50 bp to megabases) where chromosomal segments are duplicated or deleted across individuals, influencing disease resistance, coat patterning (e.g. porcine Dominant White KIT duplication, bovine colour-sidedness), and production traits."
         },
         "next-generation sequencing": {
             term: "Next-Generation Sequencing (NGS)",

@@ -33,12 +33,12 @@ questions = [
             "<b>B. Dominant Epistasis / Masking Epistasis (12 : 3 : 1):</b><br>"
             "<ul>"
             "<li><b>Mechanism:</b> A single dominant allele at the epistatic locus (<code>A_</code>) completely masks the phenotypic expression of the hypostatic locus (<code>B_</code> or <code>bb</code>). The hypostatic alleles are expressed only when the epistatic locus is homozygous recessive (<code>aa</code>).</li>"
-            "<li><b>Animal Example:</b> Dominant White plumage in White Leghorn poultry. Locus <i>C</i> produces colored plumage (<code>C_</code> pigmented, <code>cc</code> white). Locus <i>I</i> is a dominant inhibitor of melanin synthesis. Whenever dominant <code>I_</code> is present, plumage is pure white regardless of C genotype. Only <code>iiC_</code> chickens develop colored plumage, while <code>iicc</code> is white. Cross <code>IiCc &times; IiCc</code> yields: <b>12 White (9 I_C_ + 3 I_cc) : 3 Colored (iiC_) : 1 White (iicc)</b> = <b>12 White : 3 Colored : 1 White</b> (net 12 White : 3 Colored : 1 White).</li>"
+            "<li><b>Animal Example:</b> Coat color in dogs (<i>I</i> and <i>B</i> loci). Locus <i>B</i> produces black (<code>B_</code>) or brown (<code>bb</code>) pigment, while dominant <code>I_</code> masks pigment to produce white coat regardless of B genotype. Cross <code>IiBb &times; IiBb</code> yields: <b>12 White (9 I_B_ + 3 I_bb) : 3 Black (iiB_) : 1 Brown (iibb)</b>.</li>"
             "</ul><br>"
             "<b>C. Inhibitory Gene Interaction / Dominant & Recessive Epistasis (13 : 3):</b><br>"
             "<ul>"
-            "<li><b>Mechanism:</b> A dominant allele at one locus (<code>A_</code>) inhibits the expression of a dominant allele at another locus (<code>B_</code>), while the homozygous recessive of the second locus (<code>bb</code>) independently produces the same blank phenotype.</li>"
-            "<li><b>Outcome:</b> Classes <code>9 A_B_ + 3 A_bb + 1 aabb = 13</code> show the inhibitory/white phenotype, while only <code>3 aaB_</code> show the colored phenotype, generating a <b>13 : 3</b> ratio.</li>"
+            "<li><b>Mechanism:</b> A dominant allele at one locus (<code>I_</code>) inhibits pigment expression at a second locus (<code>C_</code>), while the homozygous recessive of the second locus (<code>cc</code>) independently produces the same white/unpigmented phenotype.</li>"
+            "<li><b>Animal Example &amp; Outcome:</b> Dominant White plumage in White Leghorn poultry (<code>IiCc &times; IiCc</code>). Classes <code>9 I_C_ + 3 I_cc + 1 iicc = 13 White</code>, while only <code>3 iiC_</code> express colored plumage, generating a <b>13 White : 3 Colored</b> ratio.</li>"
             "</ul><br>"
             "<b>D. Complementary Epistasis / Duplicate Recessive Epistasis (9 : 7):</b><br>"
             "<ul>"
@@ -127,14 +127,14 @@ questions = [
             "title": "Comprehensive Chromosomal Profiles of Farm Animals and Poultry",
             "headers": ["Species", "2n", "Autosome Morphology", "X Chromosome", "Y Chromosome", "Fundamental Arm Number (NF)"],
             "rows": [
-                ["Cattle (Bos taurus / Bos indicus)", "60", "All 58 autosomes are Acrocentric", "Large Sub-metacentric", "Small Metacentric (B. taurus) / Acrocentric (B. indicus)", "60 (excluding sex chromosomes)"],
+                ["Cattle (Bos taurus / Bos indicus)", "60", "All 58 autosomes are Acrocentric", "Large Sub-metacentric", "Small Metacentric (B. taurus) / Acrocentric (B. indicus)", "62 (XX / B. taurus XY); 61 (B. indicus XY) [NFa = 58]"],
                 ["River Buffalo (Bubalus bubalis)", "50", "5 pairs Sub-metacentric / Metacentric, 19 pairs Acrocentric", "Largest Acrocentric", "Small Acrocentric", "60"],
-                ["Swamp Buffalo (Bubalus carabanensis)", "48", "6 pairs Bi-armed, 17 pairs Acrocentric", "Largest Acrocentric", "Small Acrocentric", "60"],
-                ["Goat (Capra hircus)", "60", "All 58 autosomes are Acrocentric", "Large Acrocentric", "Minute Acrocentric / Dot-like", "60"],
+                ["Swamp Buffalo (Bubalus carabanensis)", "48", "5 pairs Bi-armed, 18 pairs Acrocentric", "Largest Acrocentric", "Small Acrocentric", "58 (NFa = 56)"],
+                ["Goat (Capra hircus)", "60", "All 58 autosomes are Acrocentric", "Large Acrocentric", "Minute Metacentric", "60"],
                 ["Sheep (Ovis aries)", "54", "3 pairs large Metacentric, 23 pairs Acrocentric", "Largest Acrocentric", "Small Metacentric", "60"],
                 ["Pig (Sus scrofa domesticus)", "38", "12 pairs Bi-armed (Meta/Submeta), 6 pairs Acrocentric", "Medium Metacentric", "Small Metacentric", "64"],
-                ["Horse (Equus caballus)", "64", "13 pairs Bi-armed, 18 pairs Acrocentric", "Large Sub-metacentric", "Small Acrocentric", "94"],
-                ["Domestic Fowl (Gallus domesticus)", "78", "10 pairs Macrochromosomes, 28 pairs Microchromosomes", "Z: 4th largest Metacentric", "W: Small Sub-metacentric (Female heterogametic ZW)", "~108"]
+                ["Horse (Equus caballus)", "64", "13 pairs Bi-armed, 18 pairs Acrocentric", "Large Sub-metacentric", "Small Acrocentric", "92 (XX) / 91 (XY) [NFa = 88]"],
+                ["Domestic Fowl (Gallus domesticus)", "78", "8 pairs Macrochromosomes + 30 pairs Microchromosomes", "Z: 5th largest Metacentric", "W: Small Sub-metacentric (Female heterogametic ZW)", "~108"]
             ]
         },
         "pyq": ["VCI Annual 2017", "IVRI 2020", "TANUVAS 2021", "GADVASU 2022", "LUVAS 2023"]

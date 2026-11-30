@@ -14,14 +14,14 @@ topics["p3-t01"] = {
         "<b>CORE QUANTITATIVE EQUATIONS:</b>"
         "<ul>"
         "<li><b>1. Selection Differential (S):</b><br>"
-        "<code>S = \\bar{X}_s - \\bar{X}_p</code><br>"
-        "Where <code>\\bar{X}_s</code> = Mean phenotypic performance of selected parents; <code>\\bar{X}_p</code> = Mean performance of the base parental population."
-        "<br>&bull; <i>Effective / Weighted Selection Differential:</i> <code>S_w = [ &Sigma; w_i &times; (X_i - \\bar{X}_p) ] / &Sigma; w_i</code> (weighted by number of offspring left by each parent).</li>"
+        "<code>S = X̄_s - X̄_p</code><br>"
+        "Where <code>X̄_s</code> = Mean phenotypic performance of selected parents; <code>X̄_p</code> = Mean performance of the base parental population."
+        "<br>&bull; <i>Effective / Weighted Selection Differential:</i> <code>S_w = [ &Sigma; w_i &times; (X_i - X̄_p) ] / &Sigma; w_i</code> (weighted by number of offspring left by each parent).</li>"
         "<li><b>2. Selection Intensity (i):</b><br>"
         "<code>i = S / &sigma;_P</code><br>"
         "Standardized selection differential; read directly from truncation selection tables for proportion <code>p</code> saved.</li>"
         "<li><b>3. Average Selection Differential of Parents:</b><br>"
-        "<code>\\bar{S} = (S_m + S_f) / 2</code> (where S_m = sire differential, S_f = dam differential).</li>"
+        "<code>S̄ = (S_m + S_f) / 2</code> (where S_m = sire differential, S_f = dam differential).</li>"
         "<li><b>4. Generation Interval (L):</b><br>"
         "Average age of parents when their offspring destined to become breeding replacements are born.<br>"
         "<code>L = (L_{ss} + L_{sd} + L_{ds} + L_{dd}) / 4</code><br>"
@@ -31,19 +31,19 @@ topics["p3-t01"] = {
         "In a herd of 200 Sahiwal cows, the average 305-day lactation milk yield is <b>2,400 kg with &sigma;_P = 400 kg</b>. "
         "Top 20 cows are selected as elite bull-mothers, averaging <b>3,200 kg</b> milk. "
         "The selected AI breeding bulls used have a transmitting superiority equivalent to dams yielding <b>3,600 kg</b> (sire differential S_m = 1,200 kg).<br>"
-        "1. Calculate the selection differential of dams (S_f) and overall selection differential (\\bar{S}).<br>"
+        "1. Calculate the selection differential of dams (S_f) and overall selection differential (S̄).<br>"
         "2. Calculate selection intensity in dams (i_f).<br>"
         "3. If average parental ages along the four pathways are: L_ss = 6 yrs, L_sd = 5.5 yrs, L_ds = 6.5 yrs, L_dd = 5 yrs, calculate average generation interval L.<br><br>"
         "<b>STEP-BY-STEP CALCULATION:</b>"
         "<ol>"
         "<li><b>Dam Selection Differential:</b><br>"
-        "<code>S_f = \\bar{X}_s - \\bar{X}_p = 3,200 - 2,400 = +800 kg</code>.</li>"
+        "<code>S_f = X̄_s - X̄_p = 3,200 - 2,400 = +800 kg</code>.</li>"
         "<li><b>Sire Selection Differential:</b> <code>S_m = +1,200 kg</code>.</li>"
         "<li><b>Overall Average Selection Differential:</b><br>"
-        "<code>\\bar{S} = (S_m + S_f) / 2 = (1,200 + 800) / 2 = 2,000 / 2 = 1,000 kg</code>.</li>"
+        "<code>S̄ = (S_m + S_f) / 2 = (1,200 + 800) / 2 = 2,000 / 2 = 1,000 kg</code>.</li>"
         "<li><b>Selection Intensity in Dams (i_f):</b><br>"
         "<code>i_f = S_f / &sigma;_P = 800 / 400 = 2.00 standard deviations</code>.<br>"
-        "(Corresponds to selecting top 10% of females).</li>"
+        "(Corresponds to selecting approx. top 5.7% under normal truncation; theoretical i for top 10% is 1.755).</li>"
         "<li><b>Average Generation Interval (L):</b><br>"
         "<code>L = (6.0 + 5.5 + 6.5 + 5.0) / 4 = 23.0 / 4 = 5.75 years</code>.</li>"
         "</ol><br>"
@@ -105,7 +105,7 @@ topics["p3-t02"] = {
         "<b>CORE GENETIC RESPONSE EQUATIONS:</b>"
         "<ul>"
         "<li><b>1. Expected Genetic Gain Per Generation (&Delta;G):</b><br>"
-        "<code>&Delta;G = h&sup2; &times; S = h&sup2; &times; (\\bar{X}_s - \\bar{X}_p)</code><br>"
+        "<code>&Delta;G = h&sup2; &times; S = h&sup2; &times; (X̄_s - X̄_p)</code><br>"
         "Alternatively: <code>&Delta;G = i &times; r_{TI} &times; &sigma;_A = i &times; h &times; &sigma;_A</code> (where r_{TI} = accuracy of selection).</li>"
         "<li><b>2. Annual Genetic Gain (&Delta;G_{yr}):</b><br>"
         "<code>&Delta;G_{yr} = &Delta;G / L = [ (h&sup2; &times; S_m) + (h&sup2; &times; S_f) ] / (L_m + L_f)</code><br>"
@@ -191,10 +191,10 @@ topics["p3-t03"] = {
         "Where <code>n</code> = number of records completed by the animal; <code>r</code> = repeatability of the trait.<br>"
         "As <code>n</code> increases, <code>b</code> increases asymptotically toward 1.0.</li>"
         "<li><b>Most Probable Producing Ability (MPPA):</b><br>"
-        "<code>MPPA = \\bar{H} + b &times; (\\bar{X} - \\bar{H})</code><br>"
-        "Where <code>\\bar{H}</code> = Herd average; <code>\\bar{X}</code> = Individual cow's average performance over <code>n</code> lactations.</li>"
+        "<code>MPPA = H̄ + b &times; (X̄ - H̄)</code><br>"
+        "Where <code>H̄</code> = Herd average; <code>X̄</code> = Individual cow's average performance over <code>n</code> lactations.</li>"
         "<li><b>Estimated Producing Ability (EPA / Realized Deviation):</b><br>"
-        "<code>EPA = b &times; (\\bar{X} - \\bar{H}) = MPPA - \\bar{H}</code>.</li>"
+        "<code>EPA = b &times; (X̄ - H̄) = MPPA - H̄</code>.</li>"
         "</ul><br>"
         "<b>MODEL EXAM PROBLEM:</b><br>"
         "In an organized Murrah buffalo herd, average 305-day milk yield is <b>2,200 kg</b>. Repeatability of milk yield is <b>r = 0.40</b>. "
@@ -205,13 +205,13 @@ topics["p3-t03"] = {
         "Calculate the MPPA for each cow and rank them for culling/retention in the herd.<br><br>"
         "<b>STEP-BY-STEP CALCULATION:</b>"
         "<ol>"
-        "<li><b>For Cow A (n = 1, \\bar{X} = 2,800 kg):</b><br>"
+        "<li><b>For Cow A (n = 1, X̄ = 2,800 kg):</b><br>"
         "<code>b_A = (1 &times; 0.40) / [ 1 + (0)(0.40) ] = 0.40 / 1.0 = 0.400</code>.<br>"
         "<code>MPPA_A = 2,200 + 0.400 &times; (2,800 - 2,200) = 2,200 + 0.400(600) = 2,200 + 240 = 2,440 kg</code>.</li>"
-        "<li><b>For Cow B (n = 3, \\bar{X} = 2,600 kg):</b><br>"
+        "<li><b>For Cow B (n = 3, X̄ = 2,600 kg):</b><br>"
         "<code>b_B = (3 &times; 0.40) / [ 1 + (3 - 1)(0.40) ] = 1.20 / [ 1 + 0.80 ] = 1.20 / 1.80 = 0.667</code>.<br>"
         "<code>MPPA_B = 2,200 + 0.667 &times; (2,600 - 2,200) = 2,200 + 0.667(400) = 2,200 + 266.8 = 2,466.8 kg</code>.</li>"
-        "<li><b>For Cow C (n = 5, \\bar{X} = 2,500 kg):</b><br>"
+        "<li><b>For Cow C (n = 5, X̄ = 2,500 kg):</b><br>"
         "<code>b_C = (5 &times; 0.40) / [ 1 + (5 - 1)(0.40) ] = 2.00 / [ 1 + 1.60 ] = 2.00 / 2.60 = 0.769</code>.<br>"
         "<code>MPPA_C = 2,200 + 0.769 &times; (2,500 - 2,200) = 2,200 + 0.769(300) = 2,200 + 230.7 = 2,430.7 kg</code>.</li>"
         "<li><b>Ranking:</b>"
@@ -314,7 +314,7 @@ topics["p3-t04"] = {
         "<b>VIVA-VOCE QUESTIONS & ANSWERS:</b>"
         "<ol>"
         "<li><b>Q: What are the three strict rules for tracing paths in an arrow diagram?</b><br>"
-        "<b>A:</b> (1) A path must go backward to a common ancestor and forward to the other parent (never forward then backward), (2) A path cannot pass through any individual more than once, and (3) A path cannot pass through any individual who is not an ancestor of both parents.</li>"
+        "<b>A:</b> (1) A path must go backward to a common ancestor and forward to the other parent (never forward then backward), (2) A path cannot pass through any individual more than once, and (3) Each path has exactly one common ancestor (the turning point that is an ancestor of both parents).</li>"
         "<li><b>Q: What is the relationship (R_XY) between full sibs vs half sibs?</b><br>"
         "<b>A:</b> Full sibs: <code>R = 0.50 (50%)</code>; Half sibs: <code>R = 0.25 (25%)</code>.</li>"
         "</ol>"
@@ -346,8 +346,8 @@ topics["p3-t04"] = {
                 ["Sire &times; Daughter", "Sire (S)", "S &larr; S &rarr; D", "n1=0, n2=1", "(1/2)^{0+1+1}", "0.2500 (25.0%)"],
                 ["Dam &times; Son", "Dam (D)", "S &larr; D &rarr; D", "n1=1, n2=0", "(1/2)^{1+0+1}", "0.2500 (25.0%)"],
                 ["Full Brother &times; Full Sister", "Sire (P) + Dam (M)", "B &larr; P &rarr; S  and  B &larr; M &rarr; S", "n1=1, n2=1 (2 paths)", "2 &times; (1/2)^{1+1+1}", "0.2500 (25.0%)"],
-                ["Half Brother &times; Half Sister", "Common Sire (S)", "B &larr; S &rarr; S", "n1=1, n2=1 (1 path)", "1 &times; (1/2)^{1+1+1}", "0.1250 (12.5%)"],
-                ["Grandparent &times; Grandchild", "Grandparent (G)", "S &larr; G &rarr; P &rarr; D", "n1=0, n2=2", "(1/2)^{0+2+1}", "0.1250 (12.5%)"],
+                ["Half Brother &times; Half Sister", "Common Sire (S)", "HS1 &larr; S &rarr; HS2", "n1=1, n2=1 (1 path)", "1 &times; (1/2)^{1+1+1}", "0.1250 (12.5%)"],
+                ["Grandparent &times; Grandchild", "Grandparent (G = S)", "G &rarr; P &rarr; D", "n1=0, n2=2", "(1/2)^{0+2+1}", "0.1250 (12.5%)"],
                 ["First Cousins", "Grandparents (G1, G2)", "S &larr; P1 &larr; G &rarr; P2 &rarr; D", "n1=2, n2=2 (2 paths)", "2 &times; (1/2)^{2+2+1}", "0.0625 (6.25%)"]
             ]
         }
@@ -369,12 +369,12 @@ topics["p3-t05"] = {
         "<b>CORE HETEROSIS EQUATIONS:</b>"
         "<ul>"
         "<li><b>1. Mid-Parent Heterosis (H):</b><br>"
-        "<code>H = \\bar{F}_1 - \\bar{MP} = \\bar{F}_1 - [ (\\bar{P}_1 + \\bar{P}_2) / 2 ]</code></li>"
+        "<code>H = F̄_1 - MP̄ = F̄_1 - [ (P̄_1 + P̄_2) / 2 ]</code></li>"
         "<li><b>2. Percentage Heterosis (H%):</b><br>"
-        "<code>H% = [ (\\bar{F}_1 - \\bar{MP}) / \\bar{MP} ] &times; 100</code></li>"
+        "<code>H% = [ (F̄_1 - MP̄) / MP̄ ] &times; 100</code></li>"
         "<li><b>3. Better-Parent Heterosis (Heterobeltiosis):</b><br>"
-        "<code>Heterobeltiosis% = [ (\\bar{F}_1 - \\bar{BP}) / \\bar{BP} ] &times; 100</code><br>"
-        "Where <code>\\bar{BP}</code> is the mean of the superior purebred parental breed.</li>"
+        "<code>Heterobeltiosis% = [ (F̄_1 - BP̄) / BP̄ ] &times; 100</code><br>"
+        "Where <code>BP̄</code> is the mean of the superior purebred parental breed.</li>"
         "<li><b>4. Retained Heterosis in Rotational Crosses (RH%):</b><br>"
         "<code>RH% = [ (2^n - 2) / (2^n - 1) ] &times; 100</code> (where n = number of breeds in rotation).</li>"
         "<li><b>5. Retained Heterosis in Composite / Synthetic Breeds (RH%):</b><br>"
@@ -388,9 +388,9 @@ topics["p3-t05"] = {
         "3. Did the F1 cross show heterobeltiosis?<br><br>"
         "<b>STEP-BY-STEP CALCULATION:</b>"
         "<ol>"
-        "<li><code>\\bar{P}_1 (HF) = 4,500 kg</code>; <code>\\bar{P}_2 (Gir) = 2,500 kg</code>.</li>"
+        "<li><code>P̄_1 (HF) = 4,500 kg</code>; <code>P̄_2 (Gir) = 2,500 kg</code>.</li>"
         "<li><code>Mid-Parent (MP) = (4,500 + 2,500) / 2 = 7,000 / 2 = 3,500 kg</code>.</li>"
-        "<li><code>Absolute Heterosis H = \\bar{F}_1 - MP = 3,850 - 3,500 = +350 kg</code>.</li>"
+        "<li><code>Absolute Heterosis H = F̄_1 - MP = 3,850 - 3,500 = +350 kg</code>.</li>"
         "<li><code>Percentage Heterosis H% = (350 / 3,500) &times; 100 = +10.0%</code>.</li>"
         "<li><b>Heterobeltiosis Check:</b><br>"
         "Better Parent <code>BP = 4,500 kg</code> (HF).<br>"
@@ -400,12 +400,12 @@ topics["p3-t05"] = {
         "</ol><br>"
         "<b>MODEL EXAM PROBLEM 2 (RETAINED HETEROSIS IN SYNTHETIC BREEDS):</b><br>"
         "Calculate the retained heterosis in:<br>"
-        "1. <b>Karan Fries</b> (50% HF + 50% Tharparkar).<br>"
-        "2. <b>Avishaan Sheep</b> (1/2 Malpura + 1/4 Garole + 1/4 Patanwadi).<br>"
+        "1. <b>Karan Fries</b> (stabilized 62.5% HF + 37.5% Tharparkar; or 5/8 HF + 3/8 Tharparkar).<br>"
+        "2. <b>Avishaan Sheep</b> (1/2 Patanwadi + 3/8 Malpura + 1/8 Garole, i.e., 50% : 37.5% : 12.5%).<br>"
         "<b>Solution:</b><br>"
         "<ol>"
-        "<li><b>Karan Fries:</b> <code>RH% = [ 1 - (0.50&sup2; + 0.50&sup2;) ] &times; 100 = [ 1 - (0.25 + 0.25) ] &times; 100 = [ 1 - 0.50 ] &times; 100 = 50.0%</code>.</li>"
-        "<li><b>Avishaan Sheep:</b> <code>RH% = [ 1 - (0.50&sup2; + 0.25&sup2; + 0.25&sup2;) ] &times; 100 = [ 1 - (0.25 + 0.0625 + 0.0625) ] &times; 100 = [ 1 - 0.375 ] &times; 100 = 62.5%</code>.</li>"
+        "<li><b>Karan Fries:</b> <code>RH% = [ 1 - (0.625&sup2; + 0.375&sup2;) ] &times; 100 = [ 1 - (0.390625 + 0.140625) ] &times; 100 = [ 1 - 0.53125 ] &times; 100 = 46.875% (46.88%)</code> (a 50:50 composite like Avikalin retains 50.0%).</li>"
+        "<li><b>Avishaan Sheep:</b> <code>RH% = [ 1 - (0.50&sup2; + 0.375&sup2; + 0.125&sup2;) ] &times; 100 = [ 1 - (0.25 + 0.140625 + 0.015625) ] &times; 100 = [ 1 - 0.40625 ] &times; 100 = 59.375% (59.4%)</code>.</li>"
         "</ol><br>"
         "<b>VIVA-VOCE QUESTIONS & ANSWERS:</b>"
         "<ol>"
@@ -441,8 +441,9 @@ topics["p3-t05"] = {
                 ["Two-Breed Terminal", "Breed A sire &times; Breed B dam", "100.0% (in F1 progeny)", "Yes (maintain both pure breeds)", "Commercial broiler and beef production"],
                 ["Two-Breed Rotation (Crisscrossing)", "Alternating Breeds A and B", "66.7% (2/3 of maximum)", "Yes (requires 2 pure breeds perpetually)", "Commercial swine and sheep production"],
                 ["Three-Breed Rotation", "Alternating Breeds A, B, and C", "85.7% (6/7 of maximum)", "Yes (requires 3 pure breeds)", "Commercial swine maternal lines"],
-                ["2-Breed Composite (50:50)", "Karan Fries (1/2 HF + 1/2 Tharparkar)", "50.0% (permanently fixed)", "No (mates composite to composite)", "Stabilized tropical dairy cattle"],
-                ["3-Breed Composite (50:25:25)", "Avishaan (1/2 Malpura + 1/4 Garole + 1/4 Patanwadi)", "62.5% (permanently fixed)", "No (self-contained composite flock)", "Prolific mutton sheep in Rajasthan"]
+                ["2-Breed Composite (50:50)", "Avikalin (1/2 Rambouillet + 1/2 Malpura)", "50.0% (permanently fixed)", "No (mates composite to composite)", "Dual-purpose carpet/apparel wool sheep"],
+                ["2-Breed Composite (5/8 : 3/8)", "Karan Fries (62.5% HF + 37.5% Tharparkar)", "46.88% (permanently fixed)", "No (mates composite to composite)", "Stabilized tropical dairy cattle"],
+                ["3-Breed Composite (50 : 37.5 : 12.5)", "Avishaan (1/2 Patanwadi + 3/8 Malpura + 1/8 Garole)", "59.38% (permanently fixed)", "No (self-contained composite flock)", "Prolific mutton sheep in Rajasthan"]
             ]
         }
     ],
@@ -463,13 +464,13 @@ topics["p3-t06"] = {
         "<b>AIM:</b> To calculate classical sire indices (Daughter Average, Intermediate/Mount Hope, and Contemporary Comparison) and solve simultaneous equations to construct a multi-trait Selection Index.<br><br>"
         "<b>CORE SIRE EVALUATION & SELECTION INDEX EQUATIONS:</b>"
         "<ul>"
-        "<li><b>1. Simple Daughter Average:</b> <code>I = \\bar{D}</code>.</li>"
+        "<li><b>1. Simple Daughter Average:</b> <code>I = D̄</code>.</li>"
         "<li><b>2. Intermediate Index (Hansson-Yapp / Mount Hope Index):</b><br>"
-        "<code>I = 2\\bar{D} - \\bar{M}</code> (where <code>\\bar{D}</code> = Daughter average; <code>\\bar{M}</code> = Dam average).</li>"
-        "<li><b>3. Rice's Index:</b> <code>I = 2\\bar{D} - \\bar{H}</code> (where <code>\\bar{H}</code> = Herd average).</li>"
+        "<code>I = 2D̄ - M̄</code> (where <code>D̄</code> = Daughter average; <code>M̄</code> = Dam average).</li>"
+        "<li><b>3. Gifford's Index:</b> <code>I = 2D̄ - H̄</code> (where <code>H̄</code> = Herd average; whereas Rice's Regression Index is <code>I = 0.5(2D̄ - M̄) + 0.5Ā</code>).</li>"
         "<li><b>4. Contemporary Comparison (Robertson and Rendel):</b><br>"
-        "<code>I = \\bar{A} + [ n / (n + 12) ] &times; (\\bar{D} - \\bar{C})</code><br>"
-        "Where <code>\\bar{A}</code> = Breed average; <code>n</code> = number of daughters; <code>\\bar{D}</code> = daughter average; <code>\\bar{C}</code> = contemporary average.</li>"
+        "<code>I = Ā + [ n / (n + 12) ] &times; (D̄ - C̄)</code><br>"
+        "Where <code>Ā</code> = Breed average; <code>n</code> = number of daughters; <code>D̄</code> = daughter average; <code>C̄</code> = contemporary average.</li>"
         "<li><b>5. Hazel's Multi-Trait Selection Index (1943):</b><br>"
         "Index: <code>I = b_1 X_1 + b_2 X_2 + ... + b_m X_m</code><br>"
         "Aggregate Economic Genotype: <code>H = a_1 G_1 + a_2 G_2 + ... + a_m G_m</code> (where a_i = relative economic values).<br>"
@@ -481,13 +482,13 @@ topics["p3-t06"] = {
         "</ul><br>"
         "<b>MODEL EXAM PROBLEM 1 (SIRE INDICES):</b><br>"
         "A dairy bull was mated to cows averaging <b>3,000 kg</b> milk. His 20 daughters produced an average of <b>3,400 kg</b> in a herd where contemporaries averaged <b>3,100 kg</b>. "
-        "Assume breed average <code>\\bar{A} = 3,000 kg</code>.<br>"
+        "Assume breed average <code>Ā = 3,000 kg</code>.<br>"
         "Calculate the sire's index using: (1) Daughter Average, (2) Mount Hope Index, (3) Contemporary Comparison.<br><br>"
         "<b>STEP-BY-STEP CALCULATION:</b>"
         "<ol>"
-        "<li><b>Daughter Average:</b> <code>I = \\bar{D} = 3,400 kg</code>.</li>"
+        "<li><b>Daughter Average:</b> <code>I = D̄ = 3,400 kg</code>.</li>"
         "<li><b>Mount Hope Index:</b><br>"
-        "<code>I = 2\\bar{D} - \\bar{M} = 2(3,400) - 3,000 = 6,800 - 3,000 = 3,800 kg</code>.</li>"
+        "<code>I = 2D̄ - M̄ = 2(3,400) - 3,000 = 6,800 - 3,000 = 3,800 kg</code>.</li>"
         "<li><b>Contemporary Comparison (CC):</b><br>"
         "<code>Weighting Factor = n / (n + 12) = 20 / (20 + 12) = 20 / 32 = 0.625</code>.<br>"
         "<code>Daughter - Contemporary = 3,400 - 3,100 = +300 kg</code>.<br>"
@@ -522,14 +523,14 @@ topics["p3-t06"] = {
         "<b>EXAMINER'S SCORING TIPS & SHORTCUTS</b><br>"
         "<ul>"
         "<li>Notice the sign of the economic weights: Milk yield has positive economic value (<code>a1 = +10</code>), while age at first calving has negative economic value (<code>a2 = -5</code>, because late calving costs money). Setting the right economic sign is vital!</li>"
-        "<li>Contemporary Comparison weighting factor constant: The constant <b>12</b> represents <code>(4 - h&sup2;) / h&sup2;</code> when heritability is approximately <code>0.25</code>! Showing this derivation proves 10/10 knowledge.</li>"
+        "<li>Contemporary Comparison weighting factor constant: The constant <b>12</b> represents <code>(4 - h&sup2;) / h&sup2;</code> when heritability is approximately <code>0.30</code> (for h&sup2; = 0.25, the constant is 15)! Showing this derivation proves 10/10 knowledge.</li>"
         "</ul>"
     ),
     "keyPoints": [
         "Simple Daughter Average: I = D̄; ignores dams' merit and herd environment.",
         "Mount Hope Index: I = 2D̄ - M̄; adjusts for dams' genetic contribution.",
         "Robertson and Rendel's Contemporary Comparison: I = Ā + [n/(n+12)] * (D̄ - C̄).",
-        "The constant 12 in CC equals (4 - h²) / h² for h² = 0.25.",
+        "The constant 12 in CC equals (4 - h²) / h² for h² ≈ 0.30 (15 for h² = 0.25).",
         "Hazel's Selection Index (1943) combines multiple traits weighted by economic values: I = Σ bi Xi.",
         "Aggregate economic genotype: H = Σ ai Gi.",
         "Matrix equation for selection index weights: [P] [b] = [G] [a].",
@@ -544,7 +545,8 @@ topics["p3-t06"] = {
             "rows": [
                 ["Daughter Average", "I = D̄", "No", "No", "Heavily biased by herd feeding and management level"],
                 ["Mount Hope (Intermediate)", "I = 2D̄ - M̄", "Yes (subtracts dam mean)", "No", "Biased upward by secular environmental progress over time"],
-                ["Rice's Index", "I = 2D̄ - H̄", "No (uses herd average)", "Partially", "Assumes dams represent the exact herd average"],
+                ["Gifford's Index", "I = 2D̄ - H̄", "No (uses herd average)", "Partially", "Assumes dams represent the exact herd average"],
+                ["Rice's Regression Index", "I = 0.5(2D̄ - M̄) + 0.5Ā", "Yes (subtracts dam mean)", "Regresses to breed avg", "Assumes dam and daughter environments are equal"],
                 ["Contemporary Comparison", "I = Ā + [n/(n+12)]*(D̄ - C̄)", "Partially", "Yes (compares with herdmates)", "Fails to adjust for genetic merit of contemporary mates"],
                 ["Animal Model BLUP", "y = Xβ + Zu + e", "Yes (complete pedigree)", "Yes (Generalized Least Squares)", "Gold standard; requires nationwide computerized database"]
             ]

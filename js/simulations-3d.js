@@ -154,10 +154,10 @@
             ctx.strokeStyle = P.teal; ctx.lineWidth = 2; ctx.stroke();
           }});
           addChromatid(gp[0] - 8, gp[1], 0, 0, 18, 0, gCols[idx][0], gCols[idx][1], idx === 1 || idx === 2);
-          if (!(nondisp && idx === 0)) {
+          if (!(nondisp && idx <= 1)) {
             addChromatid(gp[0] + 8, gp[1], 0, 0, 14, 0, gCols[idx][1], gCols[idx][0], false);
           }
-          if (nondisp && idx === 3) {
+          if (nondisp && idx >= 2) {
             addChromatid(gp[0] + 18, gp[1], 4, 0, 16, 0, P.blue, P.coral, true);
           }
         });

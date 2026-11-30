@@ -47,7 +47,7 @@ questions = [
             "<li><b>Parameter:</b> Any numerical descriptive measure computed from the <i>entire population</i>. It is a constant, fixed value, typically denoted by Greek letters."
             "<br><i>Examples:</i> Population Mean (<code>&mu;</code>), Population Standard Deviation (<code>&sigma;</code>), Population Variance (<code>&sigma;&sup2;</code>).</li>"
             "<li><b>Statistic:</b> Any numerical descriptive measure computed from a <i>sample</i> drawn from the population. It is a random variable that varies from sample to sample, denoted by Roman letters."
-            "<br><i>Examples:</i> Sample Mean (<code>\\bar{X}</code>), Sample Standard Deviation (<code>s</code>), Sample Variance (<code>s&sup2;</code>).</li>"
+            "<br><i>Examples:</i> Sample Mean (<code>X̄</code>), Sample Standard Deviation (<code>s</code>), Sample Variance (<code>s&sup2;</code>).</li>"
             "</ul>"
         ),
         "keyPoints": [
@@ -133,7 +133,7 @@ questions = [
         "topicId": "u1-t07",
         "answer": (
             "<b>Coefficient of Variation (CV%)</b> is the relative measure of dispersion expressing standard deviation as a percentage of the arithmetic mean:<br>"
-            "<code>CV% = (s / \\bar{X}) &times; 100</code><br><br>"
+            "<code>CV% = (s / X̄) &times; 100</code><br><br>"
             "<b>Why Preferred:</b>"
             "<ul>"
             "<li>CV is a <b>pure, unitless number</b> (dimensionless).</li>"
@@ -252,7 +252,7 @@ questions = [
             "that are free to vary after imposing necessary mathematical restrictions or constraints (such as sample mean or sample total).<br><br>"
             "<code>df = Total observations (n) - Number of independent constraints (k)</code><br><br>"
             "<i>Example:</i> In calculating sample variance <code>s&sup2;</code> from <code>n</code> observations, one constraint is imposed "
-            "because deviations must sum to zero (<code>&Sigma;(X - \\bar{X}) = 0</code>). Hence, <code>df = n - 1</code>."
+            "because deviations must sum to zero (<code>&Sigma;(X - X̄) = 0</code>). Hence, <code>df = n - 1</code>."
         ),
         "keyPoints": [
             "Number of independent values free to vary minus number of restrictions.",
@@ -328,9 +328,9 @@ questions = [
         "question": "Describe the properties, comparative merits, and demerits of Arithmetic Mean and Median in biological data.",
         "topicId": "u1-t05",
         "answer": (
-            "<b>I. ARITHMETIC MEAN (\\bar{X}):</b>"
+            "<b>I. ARITHMETIC MEAN (X̄):</b>"
             "<ul>"
-            "<li><b>Properties:</b> Rigidly defined; based on all observations; algebraic manipulations possible (<code>&Sigma;(X - \\bar{X}) = 0</code>; Combined Mean formula <code>\\bar{X}_{12} = (n_1 \\bar{X}_1 + n_2 \\bar{X}_2)/(n_1 + n_2)</code>).</li>"
+            "<li><b>Properties:</b> Rigidly defined; based on all observations; algebraic manipulations possible (<code>&Sigma;(X - X̄) = 0</code>; Combined Mean formula <code>X̄_{12} = (n_1 X̄_1 + n_2 X̄_2)/(n_1 + n_2)</code>).</li>"
             "<li><b>Merits:</b> Most stable and reliable average; forms the mathematical engine of advanced biometrics (ANOVA, regression, heritability).</li>"
             "<li><b>Demerits:</b> Severely distorted by extreme outliers; cannot be calculated for open-ended frequency classes.</li>"
             "</ul><br>"
@@ -351,7 +351,7 @@ questions = [
         "diagram": "",
         "table": {
             "title": "Comparison Between Arithmetic Mean and Median",
-            "headers": ["Criterion", "Arithmetic Mean (\\bar{X})", "Median (M_e)"],
+            "headers": ["Criterion", "Arithmetic Mean (X̄)", "Median (M_e)"],
             "rows": [
                 ["Mathematical Basis", "Algebraic centroid (&Sigma;X / n)", "Positional middle value (N/2)"],
                 ["Sensitivity to Outliers", "Extremely sensitive (distorted by extremes)", "Completely robust (unaffected by extremes)"],
@@ -370,13 +370,13 @@ questions = [
         "answer": (
             "<b>DEFINITIONS & FORMULAS:</b>"
             "<ul>"
-            "<li><b>Standard Deviation (s):</b> The positive square root of the arithmetic mean of squared deviations from the mean: <code>s = &radic;[ &Sigma;(X - \\bar{X})&sup2; / (n - 1) ]</code>. Measures biological variation among individual animals.</li>"
-            "<li><b>Standard Error of Mean (SE):</b> The standard deviation of the sampling distribution of sample means: <code>SE_\\bar{x} = s / &radic;n</code>. Measures the precision and reliability of the estimated sample mean.</li>"
+            "<li><b>Standard Deviation (s):</b> The positive square root of the arithmetic mean of squared deviations from the mean: <code>s = &radic;[ &Sigma;(X - X̄)&sup2; / (n - 1) ]</code>. Measures biological variation among individual animals.</li>"
+            "<li><b>Standard Error of Mean (SE):</b> The standard deviation of the sampling distribution of sample means: <code>SE_x̄ = s / &radic;n</code>. Measures the precision and reliability of the estimated sample mean.</li>"
             "</ul><br>"
             "<b>CLINICAL & SCIENTIFIC SIGNIFICANCE:</b>"
             "<ul>"
             "<li><b>When to report SD:</b> When describing biological diversity and reference ranges within a herd (e.g., 'Normal cow rectal temperature = 38.6 &plusmn; 0.5&deg;C').</li>"
-            "<li><b>When to report SE:</b> When publishing experimental trial comparisons and constructing 95% Confidence Intervals: <code>\\bar{X} &plusmn; 1.96 &times; SE</code> (e.g., 'Mean milk yield of bypass-fat group = 14.2 &plusmn; 0.4 kg').</li>"
+            "<li><b>When to report SE:</b> When publishing experimental trial comparisons and constructing 95% Confidence Intervals: <code>X̄ &plusmn; 1.96 &times; SE</code> (e.g., 'Mean milk yield of bypass-fat group = 14.2 &plusmn; 0.4 kg').</li>"
             "</ul>"
         ),
         "keyPoints": [
@@ -390,7 +390,7 @@ questions = [
             "headers": ["Feature / Parameter", "Standard Deviation (SD)", "Standard Error of Mean (SE)"],
             "rows": [
                 ["What it Measures", "Biological dispersion of individual animals around sample mean", "Sampling variability and precision of the sample mean"],
-                ["Formula", "s = &radic;[ &Sigma;(X - \\bar{X})&sup2; / (n - 1) ]", "SE_\\bar{x} = s / &radic;n"],
+                ["Formula", "s = &radic;[ &Sigma;(X - X̄)&sup2; / (n - 1) ]", "SE_x̄ = s / &radic;n"],
                 ["Effect of Increasing Sample Size (n)", "Remains stable (converges to population &sigma;)", "Decreases progressively toward zero (1/&radic;n rate)"],
                 ["Primary Reporting Purpose", "Clinical reference intervals (Mean &plusmn; 2 SD)", "Research trial treatment comparisons (Mean &plusmn; SE)"]
             ]
@@ -461,7 +461,7 @@ questions = [
             "<code>r = &plusmn; &radic;(b_yx &times; b_xy)</code>.</li>"
             "<li><b>Sign Consistency:</b> Both regression coefficients and the correlation coefficient must have the <b>identical algebraic sign</b> (all positive or all negative).</li>"
             "<li><b>Magnitude Restriction:</b> If one regression coefficient is greater than 1.0, the other must be less than 1.0 (since <code>b_yx &times; b_xy = r&sup2; &le; 1.0</code>).</li>"
-            "<li><b>Intersection Point:</b> The two regression lines always intersect at the point of their means: <code>(\\bar{X}, \\bar{Y})</code>.</li>"
+            "<li><b>Intersection Point:</b> The two regression lines always intersect at the point of their means: <code>(X̄, Ȳ)</code>.</li>"
             "</ol>"
         ),
         "keyPoints": [
@@ -492,10 +492,10 @@ questions = [
             "<b>FORMULAS & DEGREES OF FREEDOM:</b>"
             "<ul>"
             "<li>Individual difference: <code>d_i = X_{2i} - X_{1i}</code>.</li>"
-            "<li>Mean difference: <code>\\bar{d} = (&Sigma; d) / n</code>.</li>"
+            "<li>Mean difference: <code>d̄ = (&Sigma; d) / n</code>.</li>"
             "<li>Standard deviation of differences: <code>s_d = &radic;[ { &Sigma;d&sup2; - (&Sigma;d)&sup2;/n } / (n - 1) ]</code>.</li>"
-            "<li>Standard Error: <code>SE_\\bar{d} = s_d / &radic;n</code>.</li>"
-            "<li><b>Test Statistic:</b> <code>t_cal = | \\bar{d} | / (s_d / &radic;n)</code> with <b>df = n - 1</b> (where n = number of pairs).</li>"
+            "<li>Standard Error: <code>SE_d̄ = s_d / &radic;n</code>.</li>"
+            "<li><b>Test Statistic:</b> <code>t_cal = | d̄ | / (s_d / &radic;n)</code> with <b>df = n - 1</b> (where n = number of pairs).</li>"
             "</ul><br>"
             "<b>CLINICAL APPLICATION:</b>"
             "Testing anthelmintic efficacy by comparing fecal egg counts (EPG) in 10 sheep <i>before dosing</i> vs <i>14 days post-dosing</i>; "
@@ -577,7 +577,7 @@ questions = [
                 ["Layout & Blocking", "Zero blocking; treatments assigned at random", "Replications organized into distinct blocks"],
                 ["Degrees of Freedom for Error", "N - k = k(r - 1)", "(k - 1)(r - 1)"],
                 ["Precision & Efficiency", "Lower if units are heterogeneous", "Higher (isolates block variance from error)"],
-                ["Field Veterinary Application", "Laboratory broiler chick trials / Petrie dishes", "Dairy cattle feeding trials (blocked by parity/yield)"]
+                ["Field Veterinary Application", "Laboratory broiler chick trials / Petri dishes", "Dairy cattle feeding trials (blocked by parity/yield)"]
             ]
         },
         "pyq": ["RAJUVAS 2021", "TANUVAS 2023", "VCI Annual 2019"]
@@ -606,9 +606,9 @@ questions = [
             "<li><b>Quartile Deviation (Semi-Interquartile Range - QD):</b>"
             "<br>&bull; <i>Formula:</i> <code>QD = (Q_3 - Q_1) / 2</code> (where Q1 = 25th percentile, Q3 = 75th percentile)."
             "<br>&bull; <i>Merits:</i> Completely immune to extreme outliers; can be calculated for open-ended frequency distributions."
-            "<br>&bull; <i>Demerits:</i> Ignores the central 50% distribution of observations; incapable of further algebraic operations.</li>"
+            "<br>&bull; <i>Demerits:</i> Not based on all observations—ignores the extreme 50% of observations (lowest 25% below Q_1 and highest 25% above Q_3) as well as variations within the central 50%; incapable of further algebraic operations.</li>"
             "<li><b>Mean Deviation (MD):</b>"
-            "<br>&bull; <i>Formula:</i> <code>MD = &Sigma; |X - \\bar{X}| / n</code> (or about Median)."
+            "<br>&bull; <i>Formula:</i> <code>MD = &Sigma; |X - X̄| / n</code> (or about Median)."
             "<br>&bull; <i>Demerits:</i> Disregards mathematical algebraic signs (treating negative deviations as positive absolute values), rendering it mathematically non-rigorous.</li>"
             "<li><b>Variance (s&sup2;) & Standard Deviation (s):</b>"
             "<br>&bull; Introduced by Karl Pearson (1893); the gold standard of absolute dispersion."
@@ -617,7 +617,7 @@ questions = [
             "<br>&bull; <i>Merits:</i> Based on all observations; mathematically tractable; squared deviations overcome the sign problem without arbitrary absolute bars; forms the basis of ANOVA and heritability.</li>"
             "</ol><br>"
             "<b>II. RELATIVE MEASURES OF DISPERSION (COEFFICIENT OF VARIATION):</b><br>"
-            "<code>CV% = (s / \\bar{X}) &times; 100</code><br>"
+            "<code>CV% = (s / X̄) &times; 100</code><br>"
             "<ul>"
             "<li>Pure, unitless percentage enabling direct comparison between traits with different units (e.g. body weight in kg vs milk yield in liters).</li>"
             "<li><b>Flock Uniformity Benchmark:</b> In broiler chickens, <code>CV &le; 8%</code> signifies excellent flock uniformity; <code>CV &gt; 14%</code> indicates underlying disease or uneven feed distribution.</li>"
@@ -639,9 +639,9 @@ questions = [
             "rows": [
                 ["Range", "X_max - X_min", "Lowest (only 2 values)", "Extreme sensitivity", "Milk cooling tank temperature monitoring"],
                 ["Quartile Deviation", "(Q_3 - Q_1) / 2", "Moderate (positional)", "Completely immune", "Skewed somatic cell counts / parasite egg counts"],
-                ["Mean Deviation", "&Sigma;|X - \\bar{X}| / n", "Low (ignores signs)", "Moderate", "Economic reporting of livestock sales"],
-                ["Standard Deviation", "&radic;[ &Sigma;(X - \\bar{X})&sup2; / (n-1) ]", "Highest (algebraically sound)", "Sensitive to extremes", "Estimating heritability, Z-tests, t-tests, ANOVA"],
-                ["Coefficient of Variation", "(s / \\bar{X}) &times; 100", "Highest (dimensionless)", "Reflects SD sensitivity", "Broiler flock weight uniformity, trial precision"]
+                ["Mean Deviation", "&Sigma;|X - X̄| / n", "Low (ignores signs)", "Moderate", "Economic reporting of livestock sales"],
+                ["Standard Deviation", "&radic;[ &Sigma;(X - X̄)&sup2; / (n-1) ]", "Highest (algebraically sound)", "Sensitive to extremes", "Estimating heritability, Z-tests, t-tests, ANOVA"],
+                ["Coefficient of Variation", "(s / X̄) &times; 100", "Highest (dimensionless)", "Reflects SD sensitivity", "Broiler flock weight uniformity, trial precision"]
             ]
         },
         "pyq": ["IVRI 2019", "TANUVAS 2022", "VCI Annual 2021", "GADVASU 2023"]
@@ -725,14 +725,14 @@ questions = [
             "<b>I. TEST FOR A SINGLE MEAN:</b>"
             "<ul>"
             "<li><i>Hypothesis:</i> <code>H0: &mu; = &mu;_0</code> vs <code>H1: &mu; &ne; &mu;_0</code>.</li>"
-            "<li><i>Test Statistic:</i> <code>Z_cal = | \\bar{X} - &mu;_0 | / (s / &radic;n)</code>.</li>"
+            "<li><i>Test Statistic:</i> <code>Z_cal = | X̄ - &mu;_0 | / (s / &radic;n)</code>.</li>"
             "<li><i>Veterinary Example:</i> Testing whether a sample of 50 Sahiwal cows with mean lactation yield 2,650 kg differs significantly from the breed standard of 2,500 kg.</li>"
             "</ul><br>"
             "<b>II. TEST FOR DIFFERENCE OF TWO INDEPENDENT MEANS:</b>"
             "<ul>"
             "<li><i>Hypothesis:</i> <code>H0: &mu;_1 = &mu;_2</code> vs <code>H1: &mu;_1 &ne; &mu;_2</code>.</li>"
             "<li><i>Standard Error of Difference:</i> <code>SE = &radic;[ (s_1&sup2; / n_1) + (s_2&sup2; / n_2) ]</code>.</li>"
-            "<li><i>Test Statistic:</i> <code>Z_cal = | \\bar{X}_1 - \\bar{X}_2 | / &radic;[ (s_1&sup2; / n_1) + (s_2&sup2; / n_2) ]</code>.</li>"
+            "<li><i>Test Statistic:</i> <code>Z_cal = | X̄_1 - X̄_2 | / &radic;[ (s_1&sup2; / n_1) + (s_2&sup2; / n_2) ]</code>.</li>"
             "<li><i>Veterinary Example:</i> Comparing daily milk yield between bypass-fat fed buffaloes (n1=50) and control buffaloes (n2=50).</li>"
             "</ul><br>"
             "<b>III. TEST FOR A SINGLE PROPORTION:</b>"
@@ -745,8 +745,8 @@ questions = [
             "<b>IV. TEST FOR DIFFERENCE OF TWO PROPORTIONS:</b>"
             "<ul>"
             "<li><i>Hypothesis:</i> <code>H0: P_1 = P_2</code> vs <code>H1: P_1 &ne; P_2</code>.</li>"
-            "<li><i>Pooled Proportion:</i> <code>\\hat{P} = (x_1 + x_2) / (n_1 + n_2)</code>; <code>\\hat{Q} = 1 - \\hat{P}</code>.</li>"
-            "<li><i>Test Statistic:</i> <code>Z_cal = | p_1 - p_2 | / &radic;[ \\hat{P}\\hat{Q} &times; (1/n_1 + 1/n_2) ]</code>.</li>"
+            "<li><i>Pooled Proportion:</i> <code>P̂ = (x_1 + x_2) / (n_1 + n_2)</code>; <code>Q̂ = 1 - P̂</code>.</li>"
+            "<li><i>Test Statistic:</i> <code>Z_cal = | p_1 - p_2 | / &radic;[ P̂Q̂ &times; (1/n_1 + 1/n_2) ]</code>.</li>"
             "<li><i>Veterinary Example:</i> Comparing cure rates between two antibiotic formulations in bovine mastitis.</li>"
             "</ul><br>"
             "<b>DECISION RULES (TWO-TAILED TEST):</b>"
@@ -770,10 +770,10 @@ questions = [
             "title": "Master Formulas and Decision Criteria for Large Sample Z-Tests",
             "headers": ["Test Category", "Null Hypothesis (H0)", "Standard Error Formula (SE)", "Test Statistic (Z_cal)", "5% Critical Value"],
             "rows": [
-                ["Single Mean", "&mu; = &mu;_0", "s / &radic;n", "|\\bar{X} - &mu;_0| / SE", "1.96"],
-                ["Two Independent Means", "&mu;_1 = &mu;_2", "&radic;[ (s_1&sup2;/n_1) + (s_2&sup2;/n_2) ]", "|\\bar{X}_1 - \\bar{X}_2| / SE", "1.96"],
+                ["Single Mean", "&mu; = &mu;_0", "s / &radic;n", "|X̄ - &mu;_0| / SE", "1.96"],
+                ["Two Independent Means", "&mu;_1 = &mu;_2", "&radic;[ (s_1&sup2;/n_1) + (s_2&sup2;/n_2) ]", "|X̄_1 - X̄_2| / SE", "1.96"],
                 ["Single Proportion", "P = P_0", "&radic;[ P_0(1 - P_0) / n ]", "|p - P_0| / SE", "1.96"],
-                ["Two Proportions", "P_1 = P_2", "&radic;[ \\hat{P}\\hat{Q}(1/n_1 + 1/n_2) ]", "|p_1 - p_2| / SE", "1.96"]
+                ["Two Proportions", "P_1 = P_2", "&radic;[ P̂Q̂(1/n_1 + 1/n_2) ]", "|p_1 - p_2| / SE", "1.96"]
             ]
         },
         "pyq": ["IVRI 2020", "TANUVAS 2021", "WBUAFS 2022", "MAFSU 2023"]
@@ -880,7 +880,7 @@ questions = [
             "<b>III. CRITICAL DIFFERENCE (CD / LSD) FOR MEAN SEPARATION:</b><br>"
             "If the F-test indicates significant treatment differences (<code>P &lt; 0.05</code>), pair-wise comparison of treatment means is conducted using Critical Difference:<br><br>"
             "<code>CD = t_tab(df_{error}, &alpha;) &times; SE_d = t_tab &times; &radic;[ 2 &times; EMS / r ]</code><br><br>"
-            "<b>Decision:</b> If <code>| \\bar{Y}_A - \\bar{Y}_B | &gt; CD</code>, Treatment A and Treatment B are declared statistically significantly different at level &alpha;.<br><br>"
+            "<b>Decision:</b> If <code>| Ȳ_A - Ȳ_B | &gt; CD</code>, Treatment A and Treatment B are declared statistically significantly different at level &alpha;.<br><br>"
             "<b>VETERINARY APPLICATION:</b>"
             "Testing multiple broiler rations (e.g. 0%, 5%, 10%, 15% Azolla meal) on 6-week body weight gains (CRD), or evaluating milk yield under different concentrate feeds across dairy cows blocked by parity (RBD)."
         ),
