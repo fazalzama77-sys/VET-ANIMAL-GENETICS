@@ -86,6 +86,8 @@ var app = (function () {
     flask:     '<path d="M10 2v5.5L4.5 18A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.8-3L14 7.5V2"/><path d="M8.5 2h7M7 14.5h10"/>',
     scale:     '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h18"/>',
     brain:     '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v14"/>',
+    bolt:      '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    filePdf:   '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6M9 11h2"/>',
   };
 
   function icon(name, cls) {
@@ -260,11 +262,14 @@ var app = (function () {
     stopSpeech();              // never let a lesson keep reading after you leave it
     teardownHighlightPopup();  // remove floating selection toolbar if active
     closeWhyModal();
+    closeRevPdfModal();
+    if (name !== "revision") stopRevTimer();
     if (window.simEngine) simEngine.unmount(); // cleanly stop active simulation loops
 
     var map = {
       home: "home", theory: "theory", practical: "practical",
       unit: "unit", topic: "topic", why: "why", qa: "qa",
+      revision: "revision",
       quiz: "quiz", dashboard: "dashboard", library: "library", me: "me"
     };
     // Leaving the quiz entirely: stop the exam clock and drop the paper's
@@ -281,6 +286,7 @@ var app = (function () {
     var accentFor = {
       theory: "theory", unit: "theory", topic: "theory",
       practical: "practical", quiz: "quiz", why: "why",
+      revision: "theory",
       dashboard: "dashboard", qa: "theory"
     };
     var sec = accentFor[state.section] || "";
@@ -317,6 +323,7 @@ var app = (function () {
       topic: renderTopic,
       why: renderWhy,
       qa: renderQa,
+      revision: renderRevision,
       library: renderLibrary,
       me: renderMe,
       quiz: function () {
@@ -357,6 +364,16 @@ var app = (function () {
     else if (state.section === "practical") push("Practical", null, "practical");
     else if (state.section === "why") push("WHY", null, "why");
     else if (state.section === "qa") push("Q & A", null, "qa");
+    else if (state.section === "revision") {
+      var revList = window.rapidRevisionData || [];
+      var revUnit = state.params.a ? revList.find(function (u) { return u.id === state.params.a; }) : null;
+      if (revUnit) {
+        push("Rapid Revision", "#/revision", "bolt");
+        push("Unit " + revUnit.unitNo + " · " + revUnit.shortTitle, null, "filePdf");
+      } else {
+        push("Rapid Revision", null, "bolt");
+      }
+    }
     else if (state.section === "quiz") push("Quiz", null, "quiz");
     else if (state.section === "dashboard") push("Dashboard", null, "dashboard");
     else if (state.section === "library") push("Library", null, "library");
@@ -1116,6 +1133,9 @@ var app = (function () {
         homePaperCard("Practical Exam", "Biometrics, Cytogenetics &amp; Breeding", [1, 2, 3], pracRead, pracTopics, pracPct, "practical", "paper-badge--p2", "fill--teal") +
       '</div>' +
 
+      /* 6.5 Rapid Revision Sheets (Cards) */
+      homeRapidRevisionSection() +
+
       /* 7. Interactive WHY & Glossary Split */
       '<div class="home-intel-grid">' +
         '<div class="home-intel-card">' +
@@ -1157,6 +1177,7 @@ var app = (function () {
             '<a href="#/qa">Written Exam Q&amp;A</a>' +
             '<a href="#/quiz">Interactive Quizzes</a>' +
             '<a href="#/why">WHY Mechanisms</a>' +
+            '<a href="#/revision">Rapid Revision Sheets</a>' +
             '<a href="#/dashboard">Progress Dashboard</a>' +
             '<a href="#/library">My Library</a>' +
           '</div>' +
@@ -3701,6 +3722,646 @@ var app = (function () {
     copyTextToClipboard(fullText, "All notes copied to clipboard as Markdown!");
   }
 
+  /* ============================================================
+     RAPID REVISION SHEETS — Hub, Interactive Study Reader & PDF Modal
+     ============================================================ */
+  var revTimerInterval = null;
+  var revTimerSeconds = 30 * 60;
+  var revTimerRunning = false;
+
+  function stopRevTimer() {
+    if (revTimerInterval) {
+      clearInterval(revTimerInterval);
+      revTimerInterval = null;
+    }
+    revTimerRunning = false;
+  }
+
+  function formatRevClock(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function getRevDoneSet() {
+    var list = (store && typeof store.getRevDone === "function") ? store.getRevDone() : [];
+    var map = {};
+    list.forEach(function (id) { map[id] = true; });
+    return map;
+  }
+
+  function revProgressForUnit(unit, doneMap) {
+    var map = doneMap || getRevDoneSet();
+    var total = (unit && unit.blocks) ? unit.blocks.length : 0;
+    var done = 0;
+    if (unit && unit.blocks) {
+      unit.blocks.forEach(function (b) { if (map[b.id]) done++; });
+    }
+    return { done: done, total: total, pct: pct(done, total) };
+  }
+
+  function homeRapidRevisionSection() {
+    var units = window.rapidRevisionData || [];
+    if (!units.length) return "";
+    var doneMap = getRevDoneSet();
+
+    var cardsHtml = units.map(function (u) {
+      var pr = revProgressForUnit(u, doneMap);
+      return '<article class="home-rev-card rev-tone-' + esc(u.tone) + '">' +
+        '<div class="home-rev-top">' +
+          '<span class="rev-unit-badge">' + icon("bolt") + ' UNIT ' + u.unitNo + ' · ' + esc(u.paper) + '</span>' +
+          '<span class="chip">' + u.pdfPages + 'p PDF · ' + esc(u.pdfSize) + '</span>' +
+        '</div>' +
+        '<h3 class="home-rev-title">' + esc(u.title) + '</h3>' +
+        '<p class="home-rev-desc">' + esc(u.subtitle) + '</p>' +
+        '<div class="rev-progress-wrap">' +
+          '<div class="rev-progress-meta">' +
+            '<span>' + u.headsCount + ' syllabus heads · ' + pr.total + ' study cards</span>' +
+            '<span>' + pr.done + '/' + pr.total + ' swept (' + pr.pct + '%)</span>' +
+          '</div>' +
+          '<div class="bar"><div class="bar__fill" style="width:' + pr.pct + '%"></div></div>' +
+        '</div>' +
+        '<div class="home-rev-actions">' +
+          '<a class="btn btn--primary btn--sm" href="#/revision/' + esc(u.id) + '">' + icon("bolt") + ' Interactive Study →</a>' +
+          '<button type="button" class="btn btn--soft btn--sm" onclick="app.openRevPdfModal(\'' + esc(u.id) + '\')">' + icon("filePdf") + ' View PDF</button>' +
+          '<a class="btn btn--outline btn--sm" href="' + esc(u.pdfUrl) + '" download="' + esc(u.pdfName) + '" title="Download Large-Print PDF">' + icon("download") + ' Download PDF</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    return '<div class="home-rev-section">' +
+      '<div class="home-rev-header">' +
+        '<div>' +
+          '<h2 class="mt-12">Rapid Revision Sheets</h2>' +
+          '<p class="muted mt-2">High-yield 30-minute exam sweep cards &amp; Large-Print PDFs for Units 1–3 — read interactively inside the app or download PDFs.</p>' +
+        '</div>' +
+        '<a class="btn btn--soft btn--sm" href="#/revision">' + icon("bolt") + ' Open Revision Studio →</a>' +
+      '</div>' +
+      '<div class="home-rev-grid">' + cardsHtml + '</div>' +
+    '</div>';
+  }
+
+  function openRevPdfModal(unitId) {
+    var units = window.rapidRevisionData || [];
+    var u = units.find(function (item) { return item.id === unitId; });
+    if (!u) return;
+
+    var overlay = document.getElementById("revPdfModalOverlay");
+    if (!overlay) return;
+
+    var badge = document.getElementById("revPdfModalBadge");
+    var title = document.getElementById("revPdfModalTitle");
+    var meta = document.getElementById("revPdfModalMeta");
+    var dlBtn = document.getElementById("revPdfDownloadBtn");
+    var tabBtn = document.getElementById("revPdfOpenTabBtn");
+    var frame = document.getElementById("revPdfFrame");
+    var closeBtn = document.getElementById("revPdfModalClose");
+    var switchBtn = document.getElementById("revPdfSwitchReaderBtn");
+
+    if (badge) badge.textContent = "UNIT " + u.unitNo + " · " + u.paper.toUpperCase();
+    if (title) title.textContent = u.title + " — Rapid Revision";
+    if (meta) meta.textContent = "Large-Print PDF · " + u.pdfPages + " pages · " + u.pdfSize + " · " + u.headsCount + " syllabus heads";
+    if (dlBtn) {
+      dlBtn.href = u.pdfUrl;
+      dlBtn.setAttribute("download", u.pdfName);
+    }
+    if (tabBtn) tabBtn.href = u.pdfUrl;
+    if (frame) frame.src = u.pdfUrl + "#view=FitH";
+
+    if (closeBtn) closeBtn.onclick = closeRevPdfModal;
+    if (switchBtn) {
+      switchBtn.onclick = function () {
+        closeRevPdfModal();
+        go("#/revision/" + u.id);
+      };
+    }
+    overlay.onclick = function (e) {
+      if (e.target === overlay) closeRevPdfModal();
+    };
+
+    overlay.style.display = "flex";
+    void overlay.offsetWidth;
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeRevPdfModal() {
+    var overlay = document.getElementById("revPdfModalOverlay");
+    if (!overlay || overlay.style.display === "none") return;
+    overlay.classList.remove("open");
+    var frame = document.getElementById("revPdfFrame");
+    setTimeout(function () {
+      if (!overlay.classList.contains("open")) {
+        overlay.style.display = "none";
+        if (frame) frame.src = "about:blank";
+      }
+    }, 200);
+    document.body.style.overflow = "";
+  }
+
+  function renderRevision() {
+    var units = window.rapidRevisionData || [];
+    if (!units.length) {
+      view.innerHTML = emptyState("⚡", "Rapid Revision sheets unavailable", "Run tools/build_rapid_revision.py or check that data/data-rapid-revision.js is loaded.");
+      return;
+    }
+    var unitId = state.params.a;
+    var focusBlockId = state.params.b || null;
+    if (unitId) {
+      var target = units.find(function (u) { return u.id === unitId; });
+      if (target) {
+        renderRevisionSheet(target, focusBlockId);
+        return;
+      }
+    }
+    renderRevisionHub(units);
+  }
+
+  function renderRevisionHub(units) {
+    var doneMap = getRevDoneSet();
+    var totalBlocks = 0, totalDone = 0, totalPages = 0, totalHeads = 0;
+    units.forEach(function (u) {
+      var pr = revProgressForUnit(u, doneMap);
+      totalBlocks += pr.total;
+      totalDone += pr.done;
+      totalPages += u.pdfPages;
+      totalHeads += u.headsCount;
+    });
+
+    var cardsHtml = units.map(function (u) {
+      var pr = revProgressForUnit(u, doneMap);
+      var trapCount = u.blocks.filter(function (b) { return b.hasTrap; }).length;
+      var formulaCount = u.blocks.filter(function (b) { return b.hasFormula; }).length;
+      var highlightsHtml = (u.highlights || []).map(function (h) {
+        return '<li>' + icon("check") + ' <span>' + esc(h) + '</span></li>';
+      }).join("");
+
+      return '<article class="rev-hub-card rev-tone-' + esc(u.tone) + '">' +
+        '<div class="rev-hub-card-top">' +
+          '<span class="rev-unit-badge">' + icon("bolt") + ' UNIT ' + u.unitNo + ' · ' + esc(u.paper) + '</span>' +
+          '<span class="chip chip--accent">' + u.pdfPages + ' pages · ' + esc(u.pdfSize) + '</span>' +
+        '</div>' +
+        '<h2 class="rev-hub-title">' + esc(u.title) + '</h2>' +
+        '<p class="rev-hub-desc">' + esc(u.subtitle) + '</p>' +
+        '<div class="rev-hub-tags">' +
+          '<span class="chip">' + u.headsCount + ' syllabus heads</span>' +
+          '<span class="chip">' + pr.total + ' interactive cards</span>' +
+          '<span class="chip">' + trapCount + ' traps</span>' +
+          '<span class="chip">' + formulaCount + ' formula blocks</span>' +
+        '</div>' +
+        '<ul class="rev-hub-highlights">' + highlightsHtml + '</ul>' +
+        '<div class="rev-progress-wrap">' +
+          '<div class="rev-progress-meta">' +
+            '<span>Sweep Progress</span>' +
+            '<span>' + pr.done + ' / ' + pr.total + ' cards (' + pr.pct + '%)</span>' +
+          '</div>' +
+          '<div class="bar"><div class="bar__fill" style="width:' + pr.pct + '%"></div></div>' +
+        '</div>' +
+        '<div class="rev-hub-actions">' +
+          '<a class="btn btn--primary" href="#/revision/' + esc(u.id) + '">' + icon("bolt") + ' Interactive Study Mode →</a>' +
+          '<button type="button" class="btn btn--soft" onclick="app.openRevPdfModal(\'' + esc(u.id) + '\')">' + icon("filePdf") + ' View Large-Print PDF</button>' +
+          '<a class="btn btn--outline" href="' + esc(u.pdfUrl) + '" download="' + esc(u.pdfName) + '">' + icon("download") + ' Download PDF</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    view.innerHTML =
+      '<div class="pagehead">' +
+        '<span class="eyebrow">30-Minute Exam Sweep · VCI MSVE 2016</span>' +
+        '<h1>' + icon("bolt") + ' Rapid Revision Sheets</h1>' +
+        '<p class="lede">Every theory unit distilled into high-yield exam cards and Large-Print PDF sheets. ' +
+        'Study interactively inside the app with active-recall blur mode, trap filters, and a 30-minute sweep timer — or view and download the Large-Print PDFs anytime.</p>' +
+        '<div class="row row--wrap mt-4">' +
+          '<span class="chip chip--accent">' + icon("check") + ' ' + totalDone + ' / ' + totalBlocks + ' cards swept (' + pct(totalDone, totalBlocks) + '%)</span>' +
+          '<span class="chip">' + icon("filePdf") + ' 3 Large-Print PDFs (' + totalPages + ' pages)</span>' +
+          '<span class="chip">' + icon("sparkle") + ' ' + totalHeads + ' syllabus heads covered</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rev-hub-grid">' + cardsHtml + '</div>' +
+      '<div class="card rev-guide-card mt-8">' +
+        '<div class="rev-guide-head">' +
+          '<h3>' + icon("lightbulb") + ' How to Use Rapid Revision for Maximum Marks</h3>' +
+          '<span class="chip chip--accent">Exam Strategy</span>' +
+        '</div>' +
+        '<div class="rev-guide-grid">' +
+          '<div class="rev-guide-item">' +
+            '<b>1. 30-Min Timed Sweep</b>' +
+            '<p>Open a unit in Interactive Study Mode and start the built-in 30:00 countdown timer. Tick off each card as you sweep it from memory.</p>' +
+          '</div>' +
+          '<div class="rev-guide-item">' +
+            '<b>2. Active Recall Blur Mode</b>' +
+            '<p>Turn on <b>Active Recall</b> in the toolbar to blur formulas, examiner traps, and comparison tables — tap any blurred block to test yourself and reveal.</p>' +
+          '</div>' +
+          '<div class="rev-guide-item">' +
+            '<b>3. Colour-Coded Exam Signals</b>' +
+            '<p>Red callouts mark frequent examiner traps, amber boxes hold mnemonics, green boxes hold verbatim gold-standard quotes, and purple explain the <i>why</i>.</p>' +
+          '</div>' +
+          '<div class="rev-guide-item">' +
+            '<b>4. Large-Print PDF Anytime</b>' +
+            '<p>Prefer reading or printing a PDF on your tablet or phone? Tap <b>View Large-Print PDF</b> or <b>Download PDF</b> on any unit card.</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderRevisionSheet(unit, focusBlockId) {
+    var units = window.rapidRevisionData || [];
+    var uIndex = units.findIndex(function (u) { return u.id === unit.id; });
+    var prevUnit = uIndex > 0 ? units[uIndex - 1] : null;
+    var nextUnit = (uIndex !== -1 && uIndex < units.length - 1) ? units[uIndex + 1] : null;
+
+    var prefs = (store && typeof store.getRevPrefs === "function") ? store.getRevPrefs() : { size: "standard", layout: "grid" };
+    var currentFilter = "all";
+    var currentPage = "all";
+    var currentSearch = "";
+    var recallActive = false;
+    var allCollapsed = false;
+    var collapsedMap = {};
+
+    // Collect distinct pages for quick page navigation
+    var pageOrder = [];
+    var pageLabelMap = {};
+    unit.blocks.forEach(function (b) {
+      if (!pageLabelMap[b.page]) {
+        pageLabelMap[b.page] = b.section || ("Page " + b.page);
+        pageOrder.push(b.page);
+      }
+    });
+
+    function blockMatches(b, doneMap) {
+      if (currentPage !== "all" && String(b.page) !== String(currentPage)) return false;
+      if (currentFilter === "high" && !b.isHighYield) return false;
+      if (currentFilter === "trap" && !b.hasTrap) return false;
+      if (currentFilter === "formula" && !b.hasFormula) return false;
+      if (currentFilter === "last10" && !b.isLast10Min) return false;
+      if (currentFilter === "todo" && doneMap[b.id]) return false;
+      var q = currentSearch.trim().toLowerCase();
+      if (q) {
+        var hay = (b.title + " " + b.section + " " + b.snippet).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    }
+
+    function updateProgressBar() {
+      var doneMap = getRevDoneSet();
+      var pr = revProgressForUnit(unit, doneMap);
+      var lbl = el("#revUnitProgressLabel");
+      var fill = el("#revUnitProgressFill");
+      var resetBtn = el("#revResetProgressBtn");
+      if (lbl) lbl.textContent = pr.done + " / " + pr.total + " cards swept (" + pr.pct + "%)";
+      if (fill) fill.style.width = pr.pct + "%";
+      if (resetBtn) resetBtn.style.display = pr.done > 0 ? "" : "none";
+    }
+
+    function applyGridPrefs() {
+      var grid = el("#revGrid");
+      if (!grid) return;
+      grid.classList.remove("rev-size-compact", "rev-size-standard", "rev-size-large", "rev-layout-grid", "rev-layout-focus", "is-recall-active");
+      grid.classList.add("rev-size-" + (prefs.size || "standard"));
+      grid.classList.add("rev-layout-" + (prefs.layout || "grid"));
+      if (recallActive) grid.classList.add("is-recall-active");
+    }
+
+    function paintBlocks() {
+      var grid = el("#revGrid");
+      if (!grid) return;
+      var doneMap = getRevDoneSet();
+      var list = unit.blocks.filter(function (b) { return blockMatches(b, doneMap); });
+      var countEl = el("#revVisibleCount");
+      if (countEl) countEl.textContent = "Showing " + list.length + " of " + unit.blocks.length + " cards";
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty" style="grid-column: 1 / -1;"><div class="empty__icon">' + icon("search") + '</div><h3>No revision cards match this filter</h3><p>Try clearing the search box or switching back to <b>All Cards</b>.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(function (b) {
+        var isDone = !!doneMap[b.id];
+        var isCol = !!collapsedMap[b.id];
+        var spanWide = (b.isMap || b.isLast10Min) ? " is-wide" : "";
+        var tags = [];
+        if (b.isHighYield) tags.push('<span class="chip chip--danger chip--sm">High-Yield</span>');
+        if (b.hasTrap) tags.push('<span class="chip chip--warn chip--sm">Trap</span>');
+        if (b.hasFormula) tags.push('<span class="chip chip--info chip--sm">Formulas</span>');
+        if (b.hasGold) tags.push('<span class="chip chip--ok chip--sm">Gold Quote</span>');
+        if (b.hasMnem) tags.push('<span class="chip chip--subtle chip--sm">Mnemonic</span>');
+        if (b.hasWhy) tags.push('<span class="chip chip--accent chip--sm">WHY</span>');
+
+        return '<article id="rev-blk-' + esc(b.id) + '" class="rev-card rev-tone-' + esc(b.tone) + spanWide + (isDone ? " is-swept" : "") + (isCol ? " is-collapsed" : "") + '" data-blk-id="' + esc(b.id) + '">' +
+          '<header class="rev-card-head">' +
+            '<div class="rev-card-title-row">' +
+              '<span class="rev-blk-badge">' + esc(b.badge) + '</span>' +
+              '<h3 class="rev-blk-title">' + esc(b.title) + '</h3>' +
+            '</div>' +
+            '<div class="rev-card-controls">' +
+              '<span class="chip chip--subtle chip--sm">P' + b.page + '</span>' +
+              '<button type="button" class="rev-sweep-btn' + (isDone ? " is-done" : "") + '" data-sweep-id="' + esc(b.id) + '" title="Mark card as swept">' +
+                icon("check") + ' <span>' + (isDone ? "Swept" : "Mark") + '</span>' +
+              '</button>' +
+              '<button type="button" class="rev-collapse-btn" data-collapse-id="' + esc(b.id) + '" title="' + (isCol ? "Expand card" : "Collapse card") + '" aria-expanded="' + (!isCol) + '">' +
+                icon("chevron") +
+              '</button>' +
+            '</div>' +
+          '</header>' +
+          '<div class="rev-card-body rev-sheet">' + b.bodyHtml + '</div>' +
+          '<footer class="rev-card-foot">' +
+            '<div class="rev-card-tags">' + tags.join("") + '</div>' +
+            '<span class="rev-card-sec">' + esc(b.section) + '</span>' +
+          '</footer>' +
+        '</article>';
+      }).join("");
+
+      applyGridPrefs();
+    }
+
+    var prInit = revProgressForUnit(unit);
+    var filterDefs = [
+      { id: "all", label: "All (" + unit.blocks.length + ")" },
+      { id: "high", label: "★ High-Yield" },
+      { id: "trap", label: "⚠ Traps" },
+      { id: "formula", label: "ƒx Formulas" },
+      { id: "last10", label: "⚡ Last-10-Min" },
+      { id: "todo", label: "☐ Unswept" }
+    ];
+
+    var pagePillsHtml = '<button type="button" class="rev-page-pill is-active" data-page="all">All 6 Pages</button>' +
+      pageOrder.map(function (pg) {
+        return '<button type="button" class="rev-page-pill" data-page="' + pg + '">P' + pg + ' · ' + esc(shorten(pageLabelMap[pg], 22)) + '</button>';
+      }).join("");
+
+    view.innerHTML =
+      '<div class="rev-reader-top">' +
+        '<div class="rev-reader-nav">' +
+          '<a class="btn btn--ghost btn--sm" href="#/revision">' + icon("back") + ' All Rapid Revision Sheets</a>' +
+          '<div class="rev-reader-quicklinks">' +
+            '<a class="btn btn--subtle btn--sm" href="#/unit/' + esc(unit.id) + '">' + icon("book") + ' Full Theory Unit</a>' +
+            '<a class="btn btn--subtle btn--sm" href="#/quiz/unit/' + esc(unit.id) + '">' + icon("quiz") + ' Unit Quiz</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rev-reader-hero rev-tone-' + esc(unit.tone) + '">' +
+          '<div class="rev-reader-hero-main">' +
+            '<div class="row row--wrap gap-2">' +
+              '<span class="rev-unit-badge">' + icon("bolt") + ' UNIT ' + unit.unitNo + ' · ' + esc(unit.paper) + '</span>' +
+              '<span class="chip">' + esc(unit.paperMarks) + '</span>' +
+              '<span class="chip">' + unit.headsCount + ' syllabus heads</span>' +
+            '</div>' +
+            '<h1 class="rev-reader-title">' + esc(unit.title) + '</h1>' +
+            '<p class="rev-reader-sub">' + esc(unit.subtitle) + '</p>' +
+          '</div>' +
+          '<div class="rev-reader-hero-actions">' +
+            '<button type="button" class="btn btn--soft" id="revOpenPdfBtn">' + icon("filePdf") + ' View PDF (' + unit.pdfPages + 'p)</button>' +
+            '<a class="btn btn--primary" href="' + esc(unit.pdfUrl) + '" download="' + esc(unit.pdfName) + '">' + icon("download") + ' Download PDF (' + esc(unit.pdfSize) + ')</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rev-progress-card">' +
+          '<div class="rev-progress-meta">' +
+            '<span><b>Unit Sweep Tracker</b> · <span id="revVisibleCount">Showing ' + unit.blocks.length + ' of ' + unit.blocks.length + ' cards</span></span>' +
+            '<div class="row gap-2">' +
+              '<span id="revUnitProgressLabel">' + prInit.done + ' / ' + prInit.total + ' cards swept (' + prInit.pct + '%)</span>' +
+              '<button type="button" class="btn btn--ghost btn--sm" id="revResetProgressBtn" style="' + (prInit.done > 0 ? "" : "display:none;") + '">Reset</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bar bar--lg"><div class="bar__fill" id="revUnitProgressFill" style="width:' + prInit.pct + '%"></div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="rev-toolbar">' +
+        '<div class="rev-toolbar-row">' +
+          '<div class="rev-search-box">' +
+            '<span class="rev-search-ico">' + icon("search") + '</span>' +
+            '<input type="text" id="revSearchInput" class="rev-search-input" placeholder="Filter formulas, breeds, tests, topics..." autocomplete="off">' +
+          '</div>' +
+          '<div class="rev-study-tools">' +
+            '<button type="button" class="rev-tool-btn" id="revRecallBtn" title="Blur formulas, highlights &amp; callout answers to test yourself">' +
+              icon("eyeOff") + ' <span>Active Recall</span>' +
+            '</button>' +
+            '<div class="rev-timer-pill" title="30-minute target sweep timer">' +
+              '<button type="button" class="rev-timer-toggle" id="revTimerBtn">' + icon("clock") + ' <span id="revTimerDisplay">' + formatRevClock(revTimerSeconds) + '</span></button>' +
+              '<button type="button" class="rev-timer-reset" id="revTimerReset" title="Reset 30:00 timer">↺</button>' +
+            '</div>' +
+            '<div class="rev-seg-group" role="group" aria-label="Font size">' +
+              '<button type="button" class="rev-seg-btn' + (prefs.size === "compact" ? " is-active" : "") + '" data-rev-size="compact" title="Compact density">S</button>' +
+              '<button type="button" class="rev-seg-btn' + (prefs.size === "standard" || !prefs.size ? " is-active" : "") + '" data-rev-size="standard" title="Standard reading">M</button>' +
+              '<button type="button" class="rev-seg-btn' + (prefs.size === "large" ? " is-active" : "") + '" data-rev-size="large" title="Large print comfort">L</button>' +
+            '</div>' +
+            '<button type="button" class="rev-tool-btn" id="revLayoutBtn" title="Switch between 2-column grid and 1-column focus view">' +
+              '<span>' + (prefs.layout === "focus" ? "1-Col Focus" : "2-Col Grid") + '</span>' +
+            '</button>' +
+            '<button type="button" class="rev-tool-btn" id="revCollapseAllBtn" title="Collapse or expand all cards">' +
+              '<span>Collapse All</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rev-filter-row">' +
+          '<div class="rev-filter-pills" id="revFilterPills">' +
+            filterDefs.map(function (f, i) {
+              return '<button type="button" class="why-pill' + (i === 0 ? " is-active" : "") + '" data-rev-filter="' + f.id + '">' + esc(f.label) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="rev-page-strip" id="revPageStrip">' + pagePillsHtml + '</div>' +
+      '</div>' +
+
+      '<div id="revRecallBanner" class="rev-recall-banner" style="display:none;">' +
+        '<span>' + icon("eyeOff") + ' <b>Active Recall Mode On:</b> Formulas, callout bodies, and table values are blurred. Tap or hover any blurred item to peek!</span>' +
+        '<button type="button" class="btn btn--ghost btn--sm" id="revRevealAllBtn">Reveal All</button>' +
+      '</div>' +
+
+      '<div id="revGrid" class="rev-cards-grid"></div>' +
+
+      '<div class="rev-unit-pager">' +
+        (prevUnit
+          ? '<a class="btn btn--soft" href="#/revision/' + esc(prevUnit.id) + '">' + icon("back") + ' Unit ' + prevUnit.unitNo + ': ' + esc(prevUnit.shortTitle) + '</a>'
+          : '<span></span>') +
+        (nextUnit
+          ? '<a class="btn btn--primary push" href="#/revision/' + esc(nextUnit.id) + '">Next: Unit ' + nextUnit.unitNo + ' — ' + esc(nextUnit.shortTitle) + ' →</a>'
+          : '<a class="btn btn--soft push" href="#/revision">All Rapid Revision Sheets →</a>') +
+      '</div>';
+
+    // Wire events
+    var openPdfBtn = el("#revOpenPdfBtn");
+    if (openPdfBtn) openPdfBtn.addEventListener("click", function () { openRevPdfModal(unit.id); });
+
+    var resetBtn = el("#revResetProgressBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (store && typeof store.clearRevDone === "function") store.clearRevDone(unit.id + "-");
+        updateProgressBar();
+        paintBlocks();
+        toast("Sweep checklist reset for Unit " + unit.unitNo);
+      });
+    }
+
+    var searchInput = el("#revSearchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", function (e) {
+        currentSearch = e.target.value;
+        paintBlocks();
+      });
+    }
+
+    els("#revFilterPills [data-rev-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        els("#revFilterPills [data-rev-filter]").forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        currentFilter = btn.getAttribute("data-rev-filter") || "all";
+        paintBlocks();
+      });
+    });
+
+    els("#revPageStrip [data-page]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        els("#revPageStrip [data-page]").forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        currentPage = btn.getAttribute("data-page") || "all";
+        paintBlocks();
+      });
+    });
+
+    var recallBtn = el("#revRecallBtn");
+    var recallBanner = el("#revRecallBanner");
+    if (recallBtn) {
+      recallBtn.addEventListener("click", function () {
+        recallActive = !recallActive;
+        recallBtn.classList.toggle("is-active", recallActive);
+        if (recallBanner) recallBanner.style.display = recallActive ? "flex" : "none";
+        applyGridPrefs();
+        if (recallActive) toast("Active Recall ON — tap blurred formulas/answers to peek");
+      });
+    }
+
+    var revealAllBtn = el("#revRevealAllBtn");
+    if (revealAllBtn) {
+      revealAllBtn.addEventListener("click", function () {
+        els("#revGrid .is-recall-target, #revGrid .fx, #revGrid .call, #revGrid .hl, #revGrid .u, #revGrid table.t td:not(:first-child)")
+          .forEach(function (node) { node.classList.add("is-revealed"); });
+      });
+    }
+
+    // Timer wiring
+    var timerBtn = el("#revTimerBtn");
+    var timerDisplay = el("#revTimerDisplay");
+    var timerReset = el("#revTimerReset");
+    function syncTimerUI() {
+      if (timerDisplay) timerDisplay.textContent = formatRevClock(revTimerSeconds);
+      if (timerBtn) timerBtn.classList.toggle("is-running", revTimerRunning);
+    }
+    if (timerBtn) {
+      timerBtn.addEventListener("click", function () {
+        if (revTimerRunning) {
+          stopRevTimer();
+          syncTimerUI();
+        } else {
+          if (revTimerSeconds <= 0) revTimerSeconds = 30 * 60;
+          revTimerRunning = true;
+          syncTimerUI();
+          revTimerInterval = setInterval(function () {
+            if (revTimerSeconds > 0) {
+              revTimerSeconds--;
+              var disp = el("#revTimerDisplay");
+              if (disp) disp.textContent = formatRevClock(revTimerSeconds);
+            } else {
+              stopRevTimer();
+              syncTimerUI();
+              toast("30-minute sweep complete!");
+            }
+          }, 1000);
+        }
+      });
+    }
+    if (timerReset) {
+      timerReset.addEventListener("click", function () {
+        stopRevTimer();
+        revTimerSeconds = 30 * 60;
+        syncTimerUI();
+      });
+    }
+    syncTimerUI();
+
+    // Font size
+    els("[data-rev-size]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        els("[data-rev-size]").forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        prefs.size = btn.getAttribute("data-rev-size") || "standard";
+        if (store && typeof store.setRevPrefs === "function") store.setRevPrefs(prefs);
+        applyGridPrefs();
+      });
+    });
+
+    // Layout toggle
+    var layoutBtn = el("#revLayoutBtn");
+    if (layoutBtn) {
+      layoutBtn.addEventListener("click", function () {
+        prefs.layout = (prefs.layout === "focus") ? "grid" : "focus";
+        layoutBtn.querySelector("span").textContent = (prefs.layout === "focus" ? "1-Col Focus" : "2-Col Grid");
+        if (store && typeof store.setRevPrefs === "function") store.setRevPrefs(prefs);
+        applyGridPrefs();
+      });
+    }
+
+    // Collapse all
+    var collapseAllBtn = el("#revCollapseAllBtn");
+    if (collapseAllBtn) {
+      collapseAllBtn.addEventListener("click", function () {
+        allCollapsed = !allCollapsed;
+        unit.blocks.forEach(function (b) { collapsedMap[b.id] = allCollapsed; });
+        collapseAllBtn.querySelector("span").textContent = allCollapsed ? "Expand All" : "Collapse All";
+        paintBlocks();
+      });
+    }
+
+    // Grid delegation for sweep toggle, card collapse, and active recall tap-to-reveal
+    var gridEl = el("#revGrid");
+    if (gridEl) {
+      gridEl.addEventListener("click", function (e) {
+        var sweepBtn = e.target.closest("[data-sweep-id]");
+        if (sweepBtn) {
+          var sid = sweepBtn.getAttribute("data-sweep-id");
+          var nowDone = (store && typeof store.toggleRevDone === "function") ? store.toggleRevDone(sid) : false;
+          sweepBtn.classList.toggle("is-done", nowDone);
+          var span = sweepBtn.querySelector("span");
+          if (span) span.textContent = nowDone ? "Swept" : "Mark";
+          var card = sweepBtn.closest(".rev-card");
+          if (card) card.classList.toggle("is-swept", nowDone);
+          updateProgressBar();
+          return;
+        }
+
+        var colBtn = e.target.closest("[data-collapse-id]");
+        if (colBtn) {
+          var cid = colBtn.getAttribute("data-collapse-id");
+          collapsedMap[cid] = !collapsedMap[cid];
+          var card2 = colBtn.closest(".rev-card");
+          if (card2) card2.classList.toggle("is-collapsed", !!collapsedMap[cid]);
+          colBtn.setAttribute("aria-expanded", String(!collapsedMap[cid]));
+          return;
+        }
+
+        if (recallActive) {
+          var target = e.target.closest(".fx, .call, .hl, .u, table.t td:not(:first-child)");
+          if (target) {
+            target.classList.toggle("is-revealed");
+          }
+        }
+      });
+    }
+
+    paintBlocks();
+
+    if (focusBlockId) {
+      setTimeout(function () {
+        var blkEl = document.getElementById("rev-blk-" + focusBlockId);
+        if (blkEl) {
+          blkEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          blkEl.classList.add("is-highlighted");
+          setTimeout(function () { blkEl.classList.remove("is-highlighted"); }, 2200);
+        }
+      }, 120);
+    }
+  }
+
   function renderLibrary() {
     var tab = state.params.a || "bookmarks";
 
@@ -4893,8 +5554,8 @@ var app = (function () {
     var sec = state.section;
     var slotFor = {
       home: "home", theory: "theory", unit: "theory", topic: "theory",
-      practical: "practical", why: "why", qa: "qa", quiz: "quiz",
-      dashboard: "dashboard", library: "library", me: "me"
+      practical: "practical", why: "why", qa: "qa", revision: "revision",
+      quiz: "quiz", dashboard: "dashboard", library: "library", me: "me"
     };
     // A topic/unit in the practical stream should light the Practical slot
     if ((sec === "unit" || sec === "topic") && state.params.a) {
@@ -4977,7 +5638,22 @@ var app = (function () {
       });
     });
 
-    [["Dashboard", "#/dashboard"], ["Quiz", "#/quiz"], ["Library", "#/library"], ["Settings", "#/me"], ["Glossary", "#/library/glossary"]]
+    (window.rapidRevisionData || []).forEach(function (u) {
+      searchIndex.push({
+        title: "Rapid Revision · Unit " + u.unitNo + " — " + u.title,
+        sub: "Rapid Revision PDF & Interactive Sheet · " + u.paper,
+        kind: "Revision", href: "#/revision/" + u.id
+      });
+      (u.blocks || []).forEach(function (b) {
+        searchIndex.push({
+          title: b.title,
+          sub: "Rapid Revision · Unit " + u.unitNo + " (Page " + b.page + ")",
+          kind: "Revision", href: "#/revision/" + u.id + "/" + b.id
+        });
+      });
+    });
+
+    [["Rapid Revision", "#/revision"], ["Dashboard", "#/dashboard"], ["Quiz", "#/quiz"], ["Library", "#/library"], ["Settings", "#/me"], ["Glossary", "#/library/glossary"]]
       .forEach(function (p) { searchIndex.push({ title: p[0], sub: "Go to section", kind: "Page", href: p[1] }); });
 
     return searchIndex;
@@ -5110,6 +5786,7 @@ var app = (function () {
         closeOnboarding(true);
         closeSyncModal();
         closePasteModal();
+        closeRevPdfModal();
       }
       else if (e.key === "/" && document.activeElement.tagName !== "INPUT" &&
                document.activeElement.tagName !== "TEXTAREA") { e.preventDefault(); openSearch(); }
@@ -5290,6 +5967,8 @@ var app = (function () {
     shuffleGlossaryTerm: shuffleGlossaryTerm,
     openWhy: openWhyModal,
     closeWhy: closeWhyModal,
+    openRevPdfModal: openRevPdfModal,
+    closeRevPdfModal: closeRevPdfModal,
     openSyncModal: openSyncModal,
     saveModalPinAndClose: saveModalPinAndClose,
     closeSyncModal: closeSyncModal,

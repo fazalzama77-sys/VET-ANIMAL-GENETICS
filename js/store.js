@@ -28,6 +28,8 @@ var store = (function () {
     onboarded:  PREFIX + "onboarded",   // "1"
     lastTopic:  PREFIX + "last-topic",  // topicId — powers "Resume studying"
     qaDone:     PREFIX + "qa-done",     // [ "qaId", ... ]
+    revDone:    PREFIX + "rev-done",    // [ "unit-1-b01", ... ]
+    revPrefs:   PREFIX + "rev-prefs",   // { size, layout, recall }
     notifySrs:  PREFIX + "notify-srs",  // boolean: whether daily SRS notification is enabled
     notifyTime: PREFIX + "notify-time", // preferred reminder time "HH:MM"
     navPos:     PREFIX + "nav-pos",     // "bottom" | "top" | "left" | "right"
@@ -402,6 +404,26 @@ var store = (function () {
     return i === -1;
   }
 
+  /* ---------- rapid revision swept blocks ---------- */
+  function getRevDone() { return read(KEYS.revDone, []); }
+  function toggleRevDone(id) {
+    var a = getRevDone(), i = a.indexOf(id);
+    if (i === -1) a.push(id); else a.splice(i, 1);
+    write(KEYS.revDone, a);
+    logActivity();
+    return i === -1;
+  }
+  function clearRevDone(unitPrefix) {
+    if (!unitPrefix) { write(KEYS.revDone, []); return; }
+    var a = getRevDone().filter(function (id) { return id.indexOf(unitPrefix) !== 0; });
+    write(KEYS.revDone, a);
+  }
+  function getRevPrefs() {
+    var p = read(KEYS.revPrefs, null);
+    return (p && typeof p === "object") ? p : { size: "standard", layout: "grid" };
+  }
+  function setRevPrefs(p) { write(KEYS.revPrefs, p || {}); }
+
   /* ---------- nav position (Desktop) ---------- */
   function getNavPos() { return read(KEYS.navPos, "left"); }
   function setNavPos(pos) {
@@ -549,6 +571,7 @@ var store = (function () {
       srs: getSrs(),
       activity: getActivity(),
       qaDone: getQaDone(),
+      revDone: getRevDone(),
       lastTopic: getLastTopic()
     };
   }
@@ -775,7 +798,25 @@ var store = (function () {
       }
     }
 
-    // 9. Last topic studied
+    // 9. Rapid Revision swept blocks
+    if (Array.isArray(remote.revDone)) {
+      var localRev = getRevDone();
+      var revSet = {};
+      localRev.forEach(function (id) { revSet[id] = true; });
+      var revDirty = false;
+      remote.revDone.forEach(function (id) {
+        if (!revSet[id]) {
+          revSet[id] = true;
+          revDirty = true;
+        }
+      });
+      if (revDirty) {
+        write(KEYS.revDone, Object.keys(revSet));
+        changed = true;
+      }
+    }
+
+    // 10. Last topic studied
     if (remote.lastTopic && !getLastTopic()) {
       write(KEYS.lastTopic, remote.lastTopic);
     }
@@ -809,6 +850,8 @@ var store = (function () {
     getLastTopic: getLastTopic, setLastTopic: setLastTopic,
     isOnboarded: isOnboarded, setOnboarded: setOnboarded, resetOnboarding: resetOnboarding,
     getQaDone: getQaDone, toggleQaDone: toggleQaDone,
+    getRevDone: getRevDone, toggleRevDone: toggleRevDone, clearRevDone: clearRevDone,
+    getRevPrefs: getRevPrefs, setRevPrefs: setRevPrefs,
     getNavPos: getNavPos, setNavPos: setNavPos, applyNavPos: applyNavPos,
     isSidebarCollapsed: isSidebarCollapsed, setSidebarCollapsed: setSidebarCollapsed,
     toggleSidebarCollapsed: toggleSidebarCollapsed, applySidebarState: applySidebarState,

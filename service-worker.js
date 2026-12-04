@@ -1,5 +1,5 @@
 /* Animal Genetics and Breeding Studio offline support. */
-var BUILD_HASH = "ab8e46ff765b2087402e0e1d2d8a759827ce9680c23cc4087f8ff3bca49167fc";
+var BUILD_HASH = "957f20a869bca0569938a92124b0753833a1397f6f1a75bae51f21ef1a91feda";
 var CACHE_PREFIX = "vgen:" + self.registration.scope + ":";
 var CACHE_NAME = CACHE_PREFIX + BUILD_HASH;
 var SCOPE_URL = new URL(self.registration.scope);
@@ -27,6 +27,7 @@ var PRECACHE = [
   "data/data-why.JS",
   "data/data-qa.JS",
   "data/data-quiz.JS",
+  "data/data-rapid-revision.js",
   "data/events-data.js",
   "data/data-sims-unit1.js",
   "data/data-sims-unit2.js",
@@ -47,7 +48,11 @@ var PRECACHE = [
 
   "images/icon-192.png",
   "images/icon-512.png",
-  "images/icon-maskable-512.png"
+  "images/icon-maskable-512.png",
+
+  "revision/pdf/AGB-Unit1-Biostatistics-LARGE.pdf",
+  "revision/pdf/AGB-Unit2-Genetics-LARGE.pdf",
+  "revision/pdf/AGB-Unit3-Breeding-LARGE.pdf"
 ];
 
 function versionedUrl(url) {

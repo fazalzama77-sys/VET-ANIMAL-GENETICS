@@ -152,7 +152,39 @@ const searchEngine = {
             });
         }
 
-        // 6. Index Glossary Dictionary (660 terms)
+        // 6. Index Rapid Revision Sheets & Cards
+        if (typeof window.rapidRevisionData !== 'undefined' && Array.isArray(window.rapidRevisionData)) {
+            window.rapidRevisionData.forEach(unit => {
+                searchEngine.index.push({
+                    type: 'revision',
+                    id: 'rev-' + unit.id,
+                    title: `Rapid Revision · Unit ${unit.unitNo}: ${unit.title}`,
+                    subtitle: `${unit.paper} · ${unit.pdfPages}p Large-Print PDF & ${unit.blocksCount} Cards`,
+                    description: unit.subtitle || '',
+                    badge: 'Rapid Rev',
+                    icon: 'fa-bolt',
+                    color: 'var(--ivri-blue)',
+                    url: `#/revision/${unit.id}`
+                });
+                if (Array.isArray(unit.blocks)) {
+                    unit.blocks.forEach(blk => {
+                        searchEngine.index.push({
+                            type: 'revision',
+                            id: 'rev-' + blk.id,
+                            title: blk.title,
+                            subtitle: `Rapid Revision · Unit ${unit.unitNo} (Page ${blk.page})`,
+                            description: (blk.snippet || '').substring(0, 240),
+                            badge: 'Rapid Rev',
+                            icon: 'fa-bolt',
+                            color: 'var(--ivri-purple)',
+                            url: `#/revision/${unit.id}/${blk.id}`
+                        });
+                    });
+                }
+            });
+        }
+
+        // 7. Index Glossary Dictionary (660 terms)
         if (typeof glossary !== 'undefined' && typeof glossary.getAll === 'function') {
             glossary.getAll().forEach(item => {
                 searchEngine.index.push({
