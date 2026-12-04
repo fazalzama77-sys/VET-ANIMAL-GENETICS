@@ -32,7 +32,7 @@ UNITS = [
         "pdfUrl": "revision/pdf/AGB-Unit1-Biostatistics-LARGE.pdf",
         "pdfName": "AGB-Unit1-Biostatistics-LARGE.pdf",
         "pdfPages": 16,
-        "pdfSize": "685 KB",
+        "pdfSize": "700 KB",
         "tone": "blue",
         "highlights": [
             "Chi-square test, df & Yates correction",
@@ -54,7 +54,7 @@ UNITS = [
         "pdfUrl": "revision/pdf/AGB-Unit2-Genetics-LARGE.pdf",
         "pdfName": "AGB-Unit2-Genetics-LARGE.pdf",
         "pdfPages": 18,
-        "pdfSize": "739 KB",
+        "pdfSize": "771 KB",
         "tone": "teal",
         "highlights": [
             "Modified Mendelian epistasis ratios",
@@ -76,7 +76,7 @@ UNITS = [
         "pdfUrl": "revision/pdf/AGB-Unit3-Breeding-LARGE.pdf",
         "pdfName": "AGB-Unit3-Breeding-LARGE.pdf",
         "pdfPages": 18,
-        "pdfSize": "718 KB",
+        "pdfSize": "769 KB",
         "tone": "purple",
         "highlights": [
             "Selection response (ΔG) & 8 factors",
@@ -229,6 +229,8 @@ def split_block(unit_id, idx, page_no, runner, cls_list, block_html):
     has_gold = 'class="call gold"' in inner
     has_why = 'class="call why"' in inner
     has_mnem = 'class="call mnem"' in inner
+    has_fixed = ('tag-fixed' in inner) or ('fixed-line' in inner)
+    has_added = ('tag-new' in inner) or ('added-line' in inner)
 
     plain_text = re.sub(r"<[^>]+>", " ", inner)
     plain_text = html_lib.unescape(re.sub(r"\s+", " ", plain_text).strip())
@@ -249,6 +251,8 @@ def split_block(unit_id, idx, page_no, runner, cls_list, block_html):
         "hasGold": has_gold,
         "hasWhy": has_why,
         "hasMnem": has_mnem,
+        "hasFixed": has_fixed,
+        "hasAdded": has_added,
         "snippet": plain_text[:200],
         "bodyHtml": inner,
     }

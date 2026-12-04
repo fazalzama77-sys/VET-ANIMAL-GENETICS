@@ -238,6 +238,24 @@ table.t.tight td,table.t.tight th{padding:1.6px 3px;font-size:7.7pt;}
 .hl{background:#fff3b0;padding:0 1px;border-radius:2px;font-weight:600;}
 .u{border-bottom:1.4px solid var(--amber);padding-bottom:.5px;font-weight:700;}
 
+/* ---------- AUDIT HALLMARKS: ERROR FIXED & NEWLY ADDED ---------- */
+.tag-fixed,.tag-new{
+  display:inline-block;padding:.5px 4.5px;border-radius:3px;font-size:6.6pt;font-weight:800;
+  letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;margin-right:3px;
+  font-family:"JetBrains Mono",monospace;
+}
+.tag-fixed{background:var(--coral);color:#fff;}
+.tag-new{background:var(--teal);color:#fff;}
+.fixed-line{
+  background:var(--coral-light);border-left:2.6px solid var(--coral);
+  padding:2.5px 5px;border-radius:0 4px 4px 0;margin:2px 0;font-size:7.8pt;
+}
+.added-line{
+  background:var(--teal-light);border-left:2.6px solid var(--teal);
+  padding:2.5px 5px;border-radius:0 4px 4px 0;margin:2px 0;font-size:7.8pt;
+}
+.prev-note{color:var(--coral);font-size:7.2pt;font-weight:600;}
+
 /* ---------- PRINT ---------- */
 @page{size:A4 portrait;margin:0;}
 @media print{
@@ -288,6 +306,9 @@ table.t th{font-size:10.5pt !important;}
 .fx,.fx *{font-size:11.0pt !important;}
 .fx .lbl,.call .ct{font-size:10.0pt !important;}
 .chip,.node small,.map .m span{font-size:9.5pt !important;}
+.tag-fixed,.tag-new{font-size:8.5pt !important;padding:1.5px 6px !important;}
+.prev-note{font-size:9.5pt !important;}
+.fixed-line,.added-line{padding:5px 8px !important;margin:4px 0 !important;}
 .mark{font-size:14.0pt !important;width:36px !important;height:36px !important;}
 .rf3{column-count:2 !important;}
 .flow{flex-wrap:wrap;row-gap:4px;}
@@ -502,6 +523,7 @@ table.t td,table.t th{padding:3px 5px !important;}
         <span class="fx purple"><span class="lbl">Grouped variance</span> s² = [ Σfx² − (Σfx)²/Σf ] / (Σf − 1)</span>
         <span class="fx purple"><span class="lbl">Standard error of mean</span> SE(x̄) = s / √n</span>
         <span class="fx purple"><span class="lbl">Normal-curve relation</span> QD : MD : SD = 0.6745 : 0.7979 : 1 ≈ 10 : 12 : 15</span>
+        <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>Grouped MD &amp; Pooled SD:</b> Grouped <b>MD = Σf|x − A| / Σf</b>. Combined/pooled variance of two groups: <b>s<sub>12</sub>² = [n₁(s₁² + d₁²) + n₂(s₂² + d₂²)] / (n₁ + n₂)</b>, where d₁ = x̄₁ − x̄₁₂, d₂ = x̄₂ − x̄₁₂.</div>
         <p style="margin:2px 0 0;font-size:7.8pt;"><b>Why (n − 1)?</b> Divisor <b>n − 1 = degrees of freedom</b>; it makes s² an <b>unbiased estimator</b> of σ². Population variance uses N.<br><b>SD properties:</b> independent of <b>change of origin</b> but <b>not of scale</b>; minimum when deviations taken from mean; SD of combined series can be pooled.</p>
       </div>
     </div>
@@ -530,7 +552,7 @@ table.t td,table.t th{padding:3px 5px !important;}
           <p style="margin:0 0 2px;font-size:7.9pt;"><b>Moments</b> describe the shape of a frequency distribution — arithmetic means of powers of deviations.</p>
           <span class="fx amber"><span class="lbl">Central moments</span> μ<sub>r</sub> = Σf(x − x̄)<sup>r</sup> / N</span>
           <p style="margin:1px 0 2px;font-size:7.8pt;"><b>μ₁ = 0</b> always · <b>μ₂ = variance (σ²)</b> · <b>μ₃ → skewness</b> · <b>μ₄ → kurtosis</b>. Raw moments μ′<sub>r</sub> are taken about an arbitrary point A; convert with μ₂ = μ′₂ − μ′₁², μ₃ = μ′₃ − 3μ′₂μ′₁ + 2μ′₁³.</p>
-          <span class="fx amber"><span class="lbl">β₁ (skewness)</span> β₁ = μ₃² / μ₂³ ;  γ₁ = √β₁ = μ₃/σ³</span>
+          <span class="fx amber"><span class="lbl">β₁ (skewness)</span> β₁ = μ₃² / μ₂³ ;  <span class="tag-fixed">ERROR FIXED</span> γ₁ = ±√β₁ = μ₃/σ³ <span class="prev-note">(Previously: γ₁ = √β₁; needs ± sign for negative skew)</span></span>
           <span class="fx amber"><span class="lbl">β₂ (kurtosis)</span> β₂ = μ₄ / μ₂² ;  γ₂ = β₂ − 3</span>
         </div>
         <div class="col" style="flex:1.15;">
@@ -709,8 +731,9 @@ table.t td,table.t th{padding:3px 5px !important;}
       <div class="bh"><span class="n">17</span> REGRESSION</div>
       <div class="bb">
         <p style="margin:0 0 2px;font-size:7.9pt;"><b>Regression</b> (Sir Francis Galton) = the average functional relationship used to <b>predict</b> the dependent variable from the independent one. Lines are fitted by the <b>method of least squares</b> (minimising Σ of squared deviations).</p>
-        <span class="fx teal"><span class="lbl">Y on X</span> (Y − Ȳ) = b<sub>yx</sub>(X − X̄) ;  b<sub>yx</sub> = Σxy/Σx² = r·(σ<sub>y</sub>/σ<sub>x</sub>)</span>
-        <span class="fx teal"><span class="lbl">X on Y</span> (X − X̄) = b<sub>xy</sub>(Y − Ȳ) ;  b<sub>xy</sub> = Σxy/Σy² = r·(σ<sub>x</sub>/σ<sub>y</sub>)</span>
+        <div class="fixed-line"><span class="tag-fixed">ERROR FIXED</span> Here lowercase <b>x = (X − X̄)</b> and <b>y = (Y − Ȳ)</b> are <b>deviations from means</b> — never plug raw X, Y into Σxy/Σx²! <span class="prev-note">(Previously: x, y undefined next to uppercase X, Y)</span></div>
+        <span class="fx teal"><span class="lbl">Y on X</span> (Y − Ȳ) = b<sub>yx</sub>(X − X̄) ;  b<sub>yx</sub> = Σxy/Σx² = Σ(X−X̄)(Y−Ȳ)/Σ(X−X̄)² = r·(σ<sub>y</sub>/σ<sub>x</sub>)</span>
+        <span class="fx teal"><span class="lbl">X on Y</span> (X − X̄) = b<sub>xy</sub>(Y − Ȳ) ;  b<sub>xy</sub> = Σxy/Σy² = Σ(X−X̄)(Y−Ȳ)/Σ(Y−Ȳ)² = r·(σ<sub>x</sub>/σ<sub>y</sub>)</span>
         <span class="fx teal"><span class="lbl">Bridge to r</span> r = ± √(b<sub>yx</sub> · b<sub>xy</sub>)  → r is the <b>GM of the two b's</b></span>
         <ul class="dash tealx" style="font-size:7.8pt;">
           <li>Both regression coefficients carry the <b>same sign as r</b>; both cannot exceed 1 numerically at the same time; their product ≤ 1.</li>
@@ -812,8 +835,8 @@ table.t td,table.t th{padding:3px 5px !important;}
         </div>
         <div class="lvl">
           <div class="box" style="flex:0 0 30%;">Sample size?</div>
-          <div class="box"><b>n &gt; 30 &amp; σ known →</b> <span class="chip">Z-TEST</span></div>
-          <div class="box"><b>n &lt; 30 &amp; σ unknown →</b> <span class="chip t">t-TEST</span></div>
+          <div class="box"><span class="tag-fixed">ERROR FIXED</span> <b>n ≥ 30 (or σ known) →</b> <span class="chip">Z-TEST</span> <small>(use s if σ unknown)</small></div>
+          <div class="box"><b>n &lt; 30 &amp; σ unknown →</b> <span class="chip t">t-TEST</span> <span class="prev-note">(Previously: n &gt; 30 missed n = 30)</span></div>
         </div>
         <div class="lvl">
           <div class="box" style="flex:0 0 30%;">How many groups?</div>
@@ -943,7 +966,7 @@ table.t td,table.t th{padding:3px 5px !important;}
       <div class="bb">
         <p style="margin:0 0 2px;font-size:7.8pt;"><b>ANOVA (R.A. Fisher)</b> = technique of <b>splitting the total variation</b> of a data set into components attributable to <b>assignable causes (treatments, blocks)</b> and to <b>chance (error)</b>, and testing them by the <b>variance-ratio (F) test</b>. Used when <b>3 or more means</b> are compared — a t-test on every pair would inflate the Type I error.</p>
         <span class="fx sage"><span class="lbl">CF</span> Correction Factor = (Grand Total)² / N</span>
-        <span class="fx sage"><span class="lbl">TSS</span> Σx² − CF &nbsp;&nbsp; <span class="lbl">SST</span> Σ(T<sub>i</sub>²/r) − CF &nbsp;&nbsp; <span class="lbl">SSB</span> Σ(B<sub>j</sub>²/t) − CF</span>
+        <span class="fx sage"><span class="lbl">TSS</span> Σx² − CF &nbsp;&nbsp; <span class="lbl">SST</span> Σ(T<sub>i</sub>²/r) − CF <small>(or Σ(T<sub>i</sub>²/r<sub>i</sub>)−CF if unequal CRD)</small> &nbsp;&nbsp; <span class="lbl">SSB</span> Σ(B<sub>j</sub>²/t) − CF</span>
         <span class="fx sage"><span class="lbl">SSE</span> TSS − SST (− SSB in RBD) &nbsp;&nbsp; <span class="lbl">MS</span> = SS/df &nbsp;&nbsp; <span class="lbl">F</span> = MST / MSE</span>
         <table class="t sage tight" style="margin-top:2px;">
           <tr><th>Source</th><th>df — CRD</th><th>df — RBD</th><th>SS</th><th>MS</th><th>F</th></tr>
@@ -954,7 +977,7 @@ table.t td,table.t th{padding:3px 5px !important;}
         </table>
         <span class="fx sage"><span class="lbl">CD / LSD</span> CD = t<sub>(α, error df)</sub> × √(2 × MSE / r)</span>
         <span class="fx sage"><span class="lbl">CV of experiment</span> CV% = (√MSE / Grand mean) × 100</span>
-        <p style="margin:2px 0 0;font-size:7.8pt;"><b>Assumptions of ANOVA:</b> ① effects are <b>additive</b> ② errors are <b>independent</b> ③ errors are <b>normally distributed</b> with mean 0 ④ <b>homogeneity of variances</b> (homoscedasticity).<br><b>F-test:</b> F = larger variance / smaller variance (S₁²/S₂²), <b>always right-tailed</b>, df = (n₁−1, n₂−1); F ≥ 1; also used to test <b>equality of two population variances</b> before a two-sample t-test. <b>F = t² when df₁ = 1.</b></p>
+        <p style="margin:2px 0 0;font-size:7.8pt;"><b>Assumptions of ANOVA:</b> ① effects are <b>additive</b> ② errors are <b>independent</b> ③ errors are <b>normally distributed</b> with mean 0 ④ <b>homogeneity of variances</b> (homoscedasticity).<br><b>F-test:</b> <span class="tag-fixed">ERROR FIXED</span> For comparing <b>two sample variances</b>, place larger variance on top: F = S₁²/S₂² ≥ 1 (right-tailed, df = n₁−1, n₂−1); in <b>ANOVA</b>, F = MST/MSE (can be &lt; 1 if MST &lt; MSE). <b>F = t² when df₁ = 1.</b> <span class="prev-note">(Previously implied F ≥ 1 generally)</span></p>
       </div>
     </div>
   </div>
@@ -965,7 +988,8 @@ table.t td,table.t th{padding:3px 5px !important;}
       <div class="bb">
         <p style="margin:0 0 2px;font-size:7.8pt;"><b>Computer languages: Low level</b> — <b>machine language</b> (binary, the only language the CPU understands) and <b>assembly</b> (mnemonics; needs an <b>ASSEMBLER</b>). <b>High level</b> — English-like, machine-independent: FORTRAN, COBOL, C, C++, Java, Python, R; need a <b>COMPILER</b> (whole program at once, faster) or an <b>INTERPRETER</b> (line by line, easier to debug). <b>4GL</b> — SQL.</p>
         <p style="margin:0 0 2px;font-size:7.8pt;"><b>DBMS:</b> software to <b>create, store, retrieve, update and manage</b> data. Hierarchy: <b>bit → byte → field → record → file → database</b>. <b>Advantages:</b> controls <b>data redundancy</b>; ensures <b>consistency, integrity, security, sharing</b>; backup &amp; recovery. <b>Models:</b> hierarchical, network, <b>relational (RDBMS — tables of rows &amp; columns; primary &amp; foreign key; SQL)</b>, object-oriented. <b>Examples:</b> MS-Access, Oracle, MySQL. Vet use: herd, breeding, AI and disease-surveillance records.</p>
-        <p style="margin:0;font-size:7.8pt;"><b>MS-OFFICE:</b> <b>MS-Word</b> — word processing, <b>.docx</b> · <b>MS-Excel</b> — <b>spreadsheet</b>: data entry, calculation, charts, statistics, <b>.xlsx</b> · <b>MS-PowerPoint</b> — presentation slides, <b>.pptx</b> · <b>MS-Access</b> — <b>database</b> (RDBMS), <b>.accdb</b>.</p>
+        <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>Computer Basics &amp; Hardware (Practical):</b> <b>Input</b> (keyboard, mouse, scanner) → <b>CPU</b> (<b>ALU</b> arithmetic/logic + <b>CU</b> control unit + registers) → <b>Memory</b> (<b>RAM</b> volatile primary vs <b>ROM</b> non-volatile firmware + cache) → <b>Storage</b> (HDD/SSD) → <b>Output</b> (monitor, printer). <b>OS</b> (Windows, Linux) manages hardware &amp; software.</div>
+        <p style="margin:0;font-size:7.8pt;"><b>MS-OFFICE:</b> <b>MS-Word</b> — word processing, clinical/thesis reports, mail merge, <b>.docx</b> · <b>MS-Excel</b> — <b>spreadsheet</b>: data entry, calculation, charts, statistics, <b>.xlsx</b> · <b>MS-PowerPoint</b> — seminar slides, animations, visual charts, <b>.pptx</b> · <b>MS-Access</b> — <b>relational DBMS</b> (tables, queries, forms, reports for herd/clinic records), <b>.accdb</b>. <span class="tag-new">NEWLY ADDED</span></p>
       </div>
     </div>
 
@@ -994,7 +1018,7 @@ table.t td,table.t th{padding:3px 5px !important;}
         <div class="col" style="flex:1.5;">
           <div class="rf3">
             <p><b>Father of statistics</b> — R.A. Fisher (ANOVA, design)</p>
-            <p><b>Father of biostatistics</b> — Karl Pearson (χ², r)</p>
+            <p><span class="tag-fixed">ERROR FIXED</span> <b>Biostatistics pioneers</b> — <b>R.A. Fisher</b> (modern biostatistics/ANOVA), <b>Galton</b> (coined Biometry), <b>Karl Pearson</b> (χ², r) <span class="prev-note">(Prev: Pearson alone as Father of biostatistics)</span></p>
             <p><b>t-test</b> — W.S. Gosset ("Student")</p>
             <p><b>Regression</b> — Sir Francis Galton</p>
             <p><b>Σ(x − x̄)</b> = 0; <b>Σ(x − x̄)²</b> = min</p>
@@ -1012,7 +1036,7 @@ table.t td,table.t th{padding:3px 5px !important;}
             <p><b>r = ±√(b<sub>yx</sub>·b<sub>xy</sub>)</b></p>
             <p><b>Lines meet at</b> (x̄, ȳ)</p>
             <p><b>r = 0</b> → lines perpendicular</p>
-            <p><b>χ² df</b> = (r−1)(c−1)</p>
+            <p><span class="tag-fixed">ERROR FIXED</span> <b>χ² df</b> = <b>n − 1</b> (goodness of fit) or <b>(r−1)(c−1)</b> (independence) <span class="prev-note">(Prev: listed only (r−1)(c−1))</span></p>
             <p><b>χ² 5%, df 1</b> = 3.84</p>
             <p><b>Yates' correction</b> — 2×2 table</p>
             <p><b>Paired t df</b> = n − 1</p>

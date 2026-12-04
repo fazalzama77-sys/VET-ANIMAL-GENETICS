@@ -3892,6 +3892,8 @@ var app = (function () {
       var pr = revProgressForUnit(u, doneMap);
       var trapCount = u.blocks.filter(function (b) { return b.hasTrap; }).length;
       var formulaCount = u.blocks.filter(function (b) { return b.hasFormula; }).length;
+      var fixedCount = u.blocks.filter(function (b) { return b.hasFixed; }).length;
+      var addedCount = u.blocks.filter(function (b) { return b.hasAdded; }).length;
       var highlightsHtml = (u.highlights || []).map(function (h) {
         return '<li>' + icon("check") + ' <span>' + esc(h) + '</span></li>';
       }).join("");
@@ -3906,6 +3908,8 @@ var app = (function () {
         '<div class="rev-hub-tags">' +
           '<span class="chip">' + u.headsCount + ' syllabus heads</span>' +
           '<span class="chip">' + pr.total + ' interactive cards</span>' +
+          (fixedCount ? '<span class="chip chip--danger">' + fixedCount + ' error-fixed cards</span>' : '') +
+          (addedCount ? '<span class="chip chip--ok">' + addedCount + ' newly-added cards</span>' : '') +
           '<span class="chip">' + trapCount + ' traps</span>' +
           '<span class="chip">' + formulaCount + ' formula blocks</span>' +
         '</div>' +
@@ -3991,6 +3995,8 @@ var app = (function () {
     function blockMatches(b, doneMap) {
       if (currentPage !== "all" && String(b.page) !== String(currentPage)) return false;
       if (currentFilter === "high" && !b.isHighYield) return false;
+      if (currentFilter === "fixed" && !b.hasFixed) return false;
+      if (currentFilter === "added" && !b.hasAdded) return false;
       if (currentFilter === "trap" && !b.hasTrap) return false;
       if (currentFilter === "formula" && !b.hasFormula) return false;
       if (currentFilter === "last10" && !b.isLast10Min) return false;
@@ -4041,6 +4047,8 @@ var app = (function () {
         var isCol = !!collapsedMap[b.id];
         var spanWide = (b.isMap || b.isLast10Min) ? " is-wide" : "";
         var tags = [];
+        if (b.hasFixed) tags.push('<span class="chip chip--danger chip--sm">Error Fixed</span>');
+        if (b.hasAdded) tags.push('<span class="chip chip--ok chip--sm">Newly Added</span>');
         if (b.isHighYield) tags.push('<span class="chip chip--danger chip--sm">High-Yield</span>');
         if (b.hasTrap) tags.push('<span class="chip chip--warn chip--sm">Trap</span>');
         if (b.hasFormula) tags.push('<span class="chip chip--info chip--sm">Formulas</span>');
@@ -4076,8 +4084,12 @@ var app = (function () {
     }
 
     var prInit = revProgressForUnit(unit);
+    var fixedTotal = unit.blocks.filter(function (b) { return b.hasFixed; }).length;
+    var addedTotal = unit.blocks.filter(function (b) { return b.hasAdded; }).length;
     var filterDefs = [
       { id: "all", label: "All (" + unit.blocks.length + ")" },
+      { id: "fixed", label: "✔ Error Fixed (" + fixedTotal + ")" },
+      { id: "added", label: "✦ Newly Added (" + addedTotal + ")" },
       { id: "high", label: "★ High-Yield" },
       { id: "trap", label: "⚠ Traps" },
       { id: "formula", label: "ƒx Formulas" },

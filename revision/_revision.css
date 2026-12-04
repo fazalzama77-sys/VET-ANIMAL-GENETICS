@@ -231,6 +231,24 @@ table.t.tight td,table.t.tight th{padding:1.6px 3px;font-size:7.7pt;}
 .hl{background:#fff3b0;padding:0 1px;border-radius:2px;font-weight:600;}
 .u{border-bottom:1.4px solid var(--amber);padding-bottom:.5px;font-weight:700;}
 
+/* ---------- AUDIT HALLMARKS: ERROR FIXED & NEWLY ADDED ---------- */
+.tag-fixed,.tag-new{
+  display:inline-block;padding:.5px 4.5px;border-radius:3px;font-size:6.6pt;font-weight:800;
+  letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;margin-right:3px;
+  font-family:"JetBrains Mono",monospace;
+}
+.tag-fixed{background:var(--coral);color:#fff;}
+.tag-new{background:var(--teal);color:#fff;}
+.fixed-line{
+  background:var(--coral-light);border-left:2.6px solid var(--coral);
+  padding:2.5px 5px;border-radius:0 4px 4px 0;margin:2px 0;font-size:7.85pt;
+}
+.added-line{
+  background:var(--teal-light);border-left:2.6px solid var(--teal);
+  padding:2.5px 5px;border-radius:0 4px 4px 0;margin:2px 0;font-size:7.85pt;
+}
+.prev-note{color:var(--coral);font-size:7.2pt;font-weight:600;}
+
 /* ---------- PRINT ---------- */
 @page{size:A4 portrait;margin:0;}
 @media print{

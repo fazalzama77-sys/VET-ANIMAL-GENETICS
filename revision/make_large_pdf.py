@@ -58,6 +58,9 @@ table.t th{font-size:10.5pt !important;}
 .fx,.fx *{font-size:11pt !important;}
 .fx .lbl,.call .ct{font-size:10pt !important;}
 .chip,.node small,.map .m span{font-size:9.5pt !important;}
+.tag-fixed,.tag-new{font-size:8.5pt !important;padding:1.5px 6px !important;}
+.prev-note{font-size:9.5pt !important;}
+.fixed-line,.added-line{padding:5px 8px !important;margin:4px 0 !important;}
 .mark{font-size:14pt !important;width:36px !important;height:36px !important;}
 .rf3{column-count:2 !important;}
 .flow{flex-wrap:wrap;row-gap:4px;}

@@ -7984,6 +7984,44 @@
 .rev-sheet .hl { background: var(--hl-yellow); color: var(--hl-yellow-ink); padding: 0 3px; border-radius: 3px; font-weight: 600; }
 .rev-sheet .u { border-bottom: 2px solid var(--amber); padding-bottom: 1px; font-weight: 700; }
 
+/* ---------- Audit Hallmarks: Error Fixed & Newly Added ---------- */
+.rev-sheet .tag-fixed,
+.rev-sheet .tag-new {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  margin-right: 5px;
+  color: var(--text-invert);
+}
+.rev-sheet .tag-fixed { background: var(--ivri-coral); }
+.rev-sheet .tag-new   { background: var(--ivri-teal); }
+
+.rev-sheet .fixed-line {
+  background: var(--danger-soft);
+  border-left: 3px solid var(--ivri-coral);
+  padding: 6px 10px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  margin: 6px 0;
+}
+.rev-sheet .added-line {
+  background: var(--ivri-teal-light);
+  border-left: 3px solid var(--ivri-teal);
+  padding: 6px 10px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  margin: 6px 0;
+}
+.rev-sheet .prev-note {
+  color: var(--ivri-coral);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
 /* ---------- Active Recall Blur Mode ---------- */
 .is-recall-active .rev-sheet .fx,
 .is-recall-active .rev-sheet .call,

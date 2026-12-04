@@ -238,6 +238,24 @@ table.t.tight td,table.t.tight th{padding:1.6px 3px;font-size:7.7pt;}
 .hl{background:#fff3b0;padding:0 1px;border-radius:2px;font-weight:600;}
 .u{border-bottom:1.4px solid var(--amber);padding-bottom:.5px;font-weight:700;}
 
+/* ---------- AUDIT HALLMARKS: ERROR FIXED & NEWLY ADDED ---------- */
+.tag-fixed,.tag-new{
+  display:inline-block;padding:.5px 4.5px;border-radius:3px;font-size:6.6pt;font-weight:800;
+  letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;margin-right:3px;
+  font-family:"JetBrains Mono",monospace;
+}
+.tag-fixed{background:var(--coral);color:#fff;}
+.tag-new{background:var(--teal);color:#fff;}
+.fixed-line{
+  background:var(--coral-light);border-left:2.6px solid var(--coral);
+  padding:2.5px 5px;border-radius:0 4px 4px 0;margin:2px 0;font-size:7.8pt;
+}
+.added-line{
+  background:var(--teal-light);border-left:2.6px solid var(--teal);
+  padding:2.5px 5px;border-radius:0 4px 4px 0;margin:2px 0;font-size:7.8pt;
+}
+.prev-note{color:var(--coral);font-size:7.2pt;font-weight:600;}
+
 /* ---------- PRINT ---------- */
 @page{size:A4 portrait;margin:0;}
 @media print{
@@ -288,6 +306,9 @@ table.t th{font-size:10.5pt !important;}
 .fx,.fx *{font-size:11.0pt !important;}
 .fx .lbl,.call .ct{font-size:10.0pt !important;}
 .chip,.node small,.map .m span{font-size:9.5pt !important;}
+.tag-fixed,.tag-new{font-size:8.5pt !important;padding:1.5px 6px !important;}
+.prev-note{font-size:9.5pt !important;}
+.fixed-line,.added-line{padding:5px 8px !important;margin:4px 0 !important;}
 .mark{font-size:14.0pt !important;width:36px !important;height:36px !important;}
 .rf3{column-count:2 !important;}
 .flow{flex-wrap:wrap;row-gap:4px;}
@@ -401,7 +422,7 @@ table.t td,table.t th{padding:3px 5px !important;}
           <p><b>1983</b> — <b>Kary Mullis</b>: <b>PCR</b></p>
           <p><b>1996</b> — <b>Dolly</b>, first cloned mammal (somatic cell NT, Wilmut)</p>
           <p><b>2003 / 2009</b> — Human genome / <b>bovine genome</b> sequenced</p>
-          <p>Indian: <b>Fisher, Wright &amp; Haldane</b> = founders of <b>population genetics</b>; <b>Lush</b> = <b>Father of Animal Breeding</b></p>
+          <p><span class="tag-fixed">ERROR FIXED</span> <b>Fisher, Wright &amp; Haldane</b> (British/American) = founders of <b>population genetics</b>; <b>Lush</b> = <b>Father of Animal Breeding</b> <span class="prev-note">(Previously printed: "Indian: Fisher, Wright...")</span></p>
         </div>
       </div>
     </div>
@@ -442,7 +463,7 @@ table.t td,table.t th{padding:3px 5px !important;}
             <tr><td>Camel</td><td>74</td><td><b>Mule</b> (♂ass × ♀horse)</td><td><b>63</b> — sterile</td><td><b>Dog</b></td><td><b>78</b></td></tr>
             <tr><td>Rabbit</td><td>44</td><td>Hinny (♂horse × ♀ass)</td><td>63</td><td><b>Cat</b></td><td><b>38</b></td></tr>
           </table>
-          <div class="call trap"><span class="ct">Trap</span><b>Cattle 60 and goat 60</b> — but cattle autosomes are <b>all acrocentric</b> while goat/sheep have some metacentrics. <b>Mule 63 (odd number)</b> → homologues cannot pair at meiosis → <b>sterile</b>. Cattle × buffalo do not produce viable offspring (60 vs 50).</div>
+          <div class="call trap"><span class="ct">Trap</span><span class="tag-fixed">ERROR FIXED</span> <b>Cattle 60 and goat 60 — BOTH have ALL 58 autosomes ACROCENTRIC!</b> Only <b>SHEEP (2n = 54)</b> has 3 pairs of metacentric autosomes (+ 23 pairs acrocentric). <span class="prev-note">(Previously printed: "goat/sheep have some metacentrics")</span> <b>Mule 63 (odd number)</b> → homologues cannot pair at meiosis → <b>sterile</b>. Cattle × buffalo do not produce viable offspring (60 vs 50).</div>
         </div>
         <div class="col" style="flex:1.35;">
           <p style="margin:0 0 2px;font-size:7.8pt;"><b>Karyotype</b> = the complete set of metaphase chromosomes of a somatic cell arranged in descending order of size, in pairs, by centromere position. Its diagrammatic representation = <b>idiogram</b>. Total gene content = <b>genome</b>.</p>
@@ -453,7 +474,7 @@ table.t td,table.t th{padding:3px 5px !important;}
             <tr><td><b>Acrocentric</b></td><td>Near one end (tiny short arm)</td><td><b>J / rod</b></td></tr>
             <tr><td><b>Telocentric</b></td><td>Terminal (no short arm)</td><td><b>I / rod</b></td></tr>
           </table>
-          <p style="margin:2px 0 0;font-size:7.8pt;"><b>Cattle karyotype (60,XX / 60,XY):</b> <b>29 pairs of acrocentric autosomes</b> + sex pair; <b>X is submetacentric (largest)</b>, <b>Y is submetacentric/small</b>. Buffalo (50): 5 pairs submetacentric + 19 pairs acrocentric + XY. <b>Poultry:</b> chromosomes are of two kinds — a few large <b>macrochromosomes</b> and many tiny <b>microchromosomes</b>; sex chromosomes are <b>Z and W</b> (<b>male ZZ, female ZW</b>).<br><b>Arm nomenclature:</b> <b>p</b> = short arm (petit), <b>q</b> = long arm; primary constriction = centromere, secondary constriction = <b>NOR</b> (nucleolar organiser region), <b>satellite</b> beyond it, <b>telomere</b> at the tip.</p>
+          <p style="margin:2px 0 0;font-size:7.8pt;"><b>Cattle karyotype (60,XX / 60,XY):</b> <b>29 pairs of acrocentric autosomes</b> + sex pair; <b>X is large submetacentric</b>. <span class="tag-new">NEWLY ADDED</span> <b><i>Bos taurus</i> Y = small submetacentric</b> vs <b><i>Bos indicus</i> (Zebu) Y = small ACROCENTRIC</b>; Goat X = acrocentric, Y = minute metacentric. Buffalo (50): 5 pairs submetacentric + 19 pairs acrocentric + XY. <b>Poultry:</b> chromosomes are of two kinds — a few large <b>macrochromosomes</b> and many tiny <b>microchromosomes</b>; sex chromosomes are <b>Z and W</b> (<b>male ZZ, female ZW</b>).<br><b>Arm nomenclature:</b> <b>p</b> = short arm (petit), <b>q</b> = long arm; primary constriction = centromere, secondary constriction = <b>NOR</b> (nucleolar organiser region), <b>satellite</b> beyond it, <b>telomere</b> at the tip (<span class="tag-new">NEWLY ADDED</span> <b>TTAGGG</b> repeats + telomerase). <b>Euchromatin</b> (active, early-S) vs <b>Heterochromatin</b> (condensed, silent, late-S).</p>
         </div>
       </div>
     </div>
@@ -500,13 +521,13 @@ table.t td,table.t th{padding:3px 5px !important;}
           <tr><th style="width:15%;">F₂ Ratio</th><th style="width:34%;">Phenomenon</th><th>Classic livestock / poultry example</th></tr>
           <tr><td><b>1 : 2 : 1</b></td><td><b>Incomplete dominance</b> (F₁ intermediate)</td><td><b>Andalusian fowl</b> Black × White → <b>Blue</b>; Palomino horse; Shorthorn</td></tr>
           <tr><td><b>1 : 2 : 1</b></td><td><b>Codominance</b> (both alleles fully expressed)</td><td><b>Roan Shorthorn cattle</b> (red + white hairs both seen); AB blood group; haemoglobin AS</td></tr>
-          <tr><td><b>2 : 1</b></td><td><b>Dominant lethal</b> — homozygote dies</td><td><b>Yellow mice</b> (A<sup>Y</sup>); <b>Dexter cattle</b> → "bulldog" calf; Creeper fowl</td></tr>
+          <tr><td><b>2 : 1</b></td><td><span class="tag-fixed">ERROR FIXED</span> <b>Dominant visible trait with RECESSIVE lethality</b> — only homozygote (AA) dies; Aa survives <span class="prev-note">(Prev: "Dominant lethal")</span></td><td><b>Yellow mice</b> (A<sup>Y</sup>); <b>Dexter cattle</b> → "bulldog" calf; Creeper fowl</td></tr>
           <tr><td><b>9 : 7</b></td><td><b>Complementary (duplicate recessive) genes</b> — both dominants needed</td><td>Purple flower in sweet pea; <b>white plumage</b> in some fowl crosses</td></tr>
           <tr><td><b>9 : 3 : 4</b></td><td><b>Recessive epistasis</b> (supplementary)</td><td><b>Coat colour in mice/dogs</b> — cc masks agouti/black</td></tr>
           <tr><td><b>12 : 3 : 1</b></td><td><b>Dominant epistasis</b></td><td>Coat colour in dogs (I locus); summer squash</td></tr>
           <tr><td><b>13 : 3</b></td><td><b>Inhibitory / dominant suppressor gene</b></td><td><b>White Leghorn</b> — dominant <b>I</b> inhibits colour (C_)</td></tr>
           <tr><td><b>15 : 1</b></td><td><b>Duplicate dominant genes</b></td><td><b>Feathered shanks</b> in fowl; seed colour in wheat</td></tr>
-          <tr><td><b>9 : 6 : 1</b></td><td><b>Duplicate genes with cumulative effect</b></td><td>Fruit shape; some plumage patterns</td></tr>
+          <tr><td><b>9 : 6 : 1</b></td><td><b>Duplicate genes with cumulative effect</b></td><td><span class="tag-new">NEWLY ADDED</span> <b>Duroc-Jersey swine coat colour</b> (9 Red R_S_ : 6 Sandy R_ss/rrS_ : 1 White rrss); fruit shape</td></tr>
           <tr><td><b>9 : 3 : 3 : 1</b><br>with <b>new phenotypes</b></td><td><b>Comb shape in fowl</b> — two gene pairs interacting</td><td><b>Walnut (R_P_) 9 : Rose (R_pp) 3 : Pea (rrP_) 3 : Single (rrpp) 1</b></td></tr>
         </table>
         <div class="call trap"><span class="ct">The key distinction</span><b>Dominance</b> = interaction between <b>alleles of the SAME locus</b>. <b>Epistasis</b> = interaction between <b>genes of DIFFERENT loci</b>, where one gene (<b>epistatic</b>) masks the expression of another (<b>hypostatic</b>). All modified ratios still total <b>16</b> — only the grouping changes.</div>
@@ -524,6 +545,7 @@ table.t td,table.t th{padding:3px 5px !important;}
           <li><b>Expressivity</b> — the <b>DEGREE or intensity</b> to which the phenotype is expressed in an individual that does show it. Variable expressivity: white spotting in Holsteins, polydactyly, roan intensity. An <b>individual/graded</b> concept.</li>
           <li><b>Why they vary:</b> modifier genes, genetic background, sex, age, nutrition, temperature and other environmental effects.</li>
         </ul>
+        <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>Phenocopy:</b> an <b>environmentally induced</b> phenotype mimicking a known genetic mutation — <b>NOT inherited</b> (e.g. thalidomide limb defects, vit-A deficiency cleft palate/microphthalmia).</div>
         <div class="call mnem"><span class="ct">Remember</span><b>Penetrance = "HOW MANY" (yes/no, %).  Expressivity = "HOW MUCH" (mild → severe).</b> Both together explain why a known carrier may look completely normal.</div>
       </div>
     </div>
@@ -548,7 +570,7 @@ table.t td,table.t th{padding:3px 5px !important;}
         <p style="margin:0 0 2px;font-size:7.8pt;">A <b>lethal gene</b> kills the individual carrying it in the appropriate genotype, usually before reproductive age.</p>
         <table class="t sage tight">
           <tr><th style="width:34%;">Type</th><th>Effect</th></tr>
-          <tr><td><b>Dominant lethal</b></td><td>Homozygote dies; heterozygote shows a marker phenotype → <b>2 : 1 ratio</b>. Ex: <b>Dexter bulldog calf</b>, yellow mouse, Creeper fowl.</td></tr>
+          <tr><td><span class="tag-fixed">ERROR FIXED</span> <b>Dominant trait / Recessive lethality</b></td><td>Visible trait is dominant (Aa viable), lethality is recessive (AA dies) → <b>2 : 1 ratio</b>: <b>Dexter bulldog calf, yellow mouse A<sup>Y</sup>, Creeper fowl</b>. <i>True dominant lethal</i> kills even Aa in 1 gen unless late-onset. <span class="prev-note">(Prev: called "Dominant lethal")</span></td></tr>
           <tr><td><b>Recessive lethal</b></td><td>Only homozygous recessive dies; carriers normal → <b>hidden in the population</b>. Ex: <b>bovine achondroplasia, amputated, muscular hypertrophy, BLAD, CVM, DUMPS</b> in Holstein.</td></tr>
           <tr><td><b>Sub-lethal / semi-lethal</b></td><td>Kills some carriers; survival &lt; 100%.</td></tr>
           <tr><td><b>Conditional lethal</b></td><td>Lethal only in a particular environment.</td></tr>
@@ -791,6 +813,7 @@ table.t td,table.t th{padding:3px 5px !important;}
           <div class="node"><b>DNA pol I + Ligase</b><small>removes primer, seals nicks</small></div>
         </div>
         <p style="margin:2px 0 0;font-size:7.8pt;"><b>Central dogma:</b> DNA —(<b>transcription</b>)→ mRNA —(<b>translation</b>)→ protein. <b>Genetic code:</b> triplet, <b>64 codons</b>, <b>degenerate</b>, non-overlapping, comma-less, <b>universal</b>; <b>start AUG</b>, <b>stop UAA, UAG, UGA</b>. Reverse transcription in retroviruses.</p>
+        <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>DNA forms &amp; packaging:</b> <b>B-DNA</b> (10 bp/turn, right-handed) vs <b>A-DNA</b> (11 bp, dehydrated) vs <b>Z-DNA</b> (12 bp, left-handed). <b>Nucleosome:</b> ~146 bp DNA wrapped around histone octamer (2× H2A, H2B, H3, H4) + H1 linker. <b>RNA types:</b> mRNA (5′-cap, poly-A), tRNA (cloverleaf, anticodon, 3′-CCA), rRNA (ribozyme), snRNA (splicing). <b>Transcription:</b> RNA pol II + TATA box (eukaryotes) / σ-factor (prokaryotes); splicing removes introns. <b>Translation:</b> initiation (AUG) → elongation (A-P-E sites) → termination; <b>wobble</b> at 3rd codon base. <b>Operons:</b> <b>lac</b> (inducible) vs <b>trp</b> (repressible).</div>
       </div>
     </div>
 
@@ -823,6 +846,7 @@ table.t td,table.t th{padding:3px 5px !important;}
           <span class="fx purple"><span class="lbl">Gene (allele) freq.</span> p = D + ½H &nbsp;;&nbsp; q = R + ½H &nbsp;;&nbsp; p + q = 1</span>
           <span class="fx purple"><span class="lbl">By gene counting</span> p = (2×AA + Aa) / 2N</span>
           <span class="fx purple"><span class="lbl">HARDY–WEINBERG</span> p² (AA) + 2pq (Aa) + q² (aa) = 1</span>
+          <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>Multi-allelic:</b> (p + q + r)² = p² + q² + r² + 2pq + 2pr + 2qr = 1. <b>Sex-linked HWE:</b> females p², 2pq, q²; hemizygous males p, q.</div>
           <p style="margin:1px 0 2px;font-size:7.8pt;"><b>Statement (Hardy &amp; Weinberg, 1908, independently):</b> "In a <b>large, random-mating population</b> free from mutation, migration, selection and drift, the <b>gene and genotypic frequencies remain CONSTANT generation after generation</b>." Such a population is in <b>genetic equilibrium</b>.</p>
           <p style="margin:0 0 0;font-size:7.8pt;"><b>SIX CONDITIONS:</b> ① <b>Large</b> population (infinitely large) ② <b>Random mating</b> (panmixis) ③ <b>No mutation</b> ④ <b>No migration</b> (no gene flow) ⑤ <b>No selection</b> — all genotypes equally fertile &amp; viable ⑥ <b>No genetic drift</b>; plus normal meiosis, diploid, sexual, non-overlapping generations.</p>
         </div>
@@ -850,8 +874,9 @@ table.t td,table.t th{padding:3px 5px !important;}
             <tr><td><b>MUTATION</b></td><td class="mono">Δq = up − vq<br>at equilibrium <b>q = u/(u+v)</b></td><td><b>Systematic</b>; direction &amp; amount predictable. Very slow (10⁻⁵–10⁻⁶), so <b>negligible in a breeder's lifetime</b>, but the <b>only original source of new alleles</b>.</td></tr>
             <tr><td><b>MIGRATION</b><br>(gene flow)</td><td class="mono">q₁ = m(q<sub>m</sub> − q₀) + q₀<br><b>Δq = m(q<sub>m</sub> − q₀)</b></td><td><b>Systematic</b>. m = proportion of immigrants. Exactly what <b>GRADING UP and exotic semen</b> do — a rapid, controllable way to change gene frequency; erodes indigenous genes if unregulated.</td></tr>
             <tr><td><b>SELECTION</b></td><td class="mono">Δq = −spq² / (1 − sq²)<br>fitness w = 1 − s</td><td><b>Systematic and the breeder's main tool.</b> s = selection coefficient (0 = no selection, 1 = lethal). Natural vs <b>artificial</b> selection. Against a <b>recessive</b>, progress is <b>fast at high q but extremely slow at low q</b> (alleles hide in heterozygotes). Selection against a <b>dominant</b> can eliminate it in one generation.</td></tr>
-            <tr><td><b>GENETIC DRIFT</b><br>(Sewall Wright effect)</td><td class="mono">σ²<sub>q</sub> = pq / 2N</td><td><b>DISPERSIVE</b> — <b>magnitude predictable but direction random</b>. Random change in gene frequency due to <b>sampling of gametes in a SMALL population</b>. Leads to <b>random fixation (q=1) or loss (q=0)</b>, ↑ homozygosity, ↓ variability, differentiation between herds. Includes the <b>FOUNDER EFFECT</b> (new herd started from few animals) and <b>BOTTLENECK</b> (population crash). <b>Critical for small closed herds, zoos and endangered breeds.</b></td></tr>
+            <tr><td><b>GENETIC DRIFT</b><br>(Sewall Wright effect)</td><td class="mono"><span class="tag-fixed">ERROR FIXED</span> σ²<sub>Δq</sub> = pq / (2N<sub>e</sub>)<br><span class="prev-note">(Prev: σ²_q = pq/2N)</span></td><td><b>DISPERSIVE</b> — <b>magnitude predictable but direction random</b>. Random change in gene frequency due to <b>sampling of gametes in a SMALL population</b>. Leads to <b>random fixation (q=1) or loss (q=0)</b>, ↑ homozygosity, ↓ variability, differentiation between herds. Includes the <b>FOUNDER EFFECT</b> (new herd started from few animals) and <b>BOTTLENECK</b> (population crash). <b>Critical for small closed herds, zoos and endangered breeds.</b></td></tr>
           </table>
+          <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>Joint Equilibria:</b> <b>Mutation–Selection balance:</b> recessive <b>q̂ = √(μ/s)</b>; partial dominant <b>q̂ = μ/(hs)</b>. <b>Overdominance (heterozygote advantage):</b> stable equilibrium <b>q̂ = s₁ / (s₁ + s₂)</b>.</div>
         </div>
         <div class="col" style="flex:1;">
           <div class="call gold"><span class="ct">The one-line classification they want</span><b>SYSTEMATIC forces</b> — <b>mutation, migration, selection</b>: both the <b>amount and the direction</b> of change are predictable. <b>DISPERSIVE force</b> — <b>random genetic drift</b>: only the <b>amount</b> (variance) is predictable, the <b>direction is random</b>. Together with <b>inbreeding</b> (which alters genotypic, not gene, frequency) these are the complete set of forces acting on a gene pool.</div>
@@ -891,6 +916,7 @@ table.t td,table.t th{padding:3px 5px !important;}
         <span class="fx"><span class="lbl">Population mean</span> M = a(p − q) + 2pqd</span>
         <span class="fx"><span class="lbl">Average effect of gene substitution</span> α = a + d(q − p)</span>
         <span class="fx"><span class="lbl">Breeding value</span> BV = sum of the average effects of the genes an animal carries<br>AA = 2qα · Aa = (q − p)α · aa = −2pα</span>
+        <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>Individual allele average effects:</b> α₁ = qα, α₂ = −pα (gene substitution α = α₁ − α₂). <b>Dominance deviation (D):</b> D(AA) = −2q²d, D(Aa) = 2pqd, D(aa) = −2p²d.</div>
         <p style="margin:1px 0 0;font-size:7.8pt;"><b>Why BV matters:</b> a parent passes on <b>genes, not genotypes</b> — dominance and epistatic combinations are broken up at meiosis. So only the <b>additive</b> part is transmitted. <b>BV = twice the mean deviation of an animal's progeny</b> from the herd mean; the estimated BV is what we now call the <b>EBV</b>, and it is the value on which <b>all modern selection (BLUP, genomic selection) is based</b>. <b>Transmitting ability = ½ BV.</b></p>
       </div>
     </div>
@@ -916,6 +942,7 @@ table.t td,table.t th{padding:3px 5px !important;}
             <div class="box"><b>V<sub>I</sub></b> epistatic (interaction <b>between</b> loci) — also non-fixable</div>
             <div class="box"><b>V<sub>GE</sub></b> genotype × environment interaction</div>
           </div>
+          <div class="added-line"><span class="tag-new">NEWLY ADDED</span> <b>Observational vs Causal (Half-Sib ANOVA):</b> Between-sire variance <b>σ²<sub>S</sub> = ¼V<sub>A</sub></b> (basis of h² = 4t); within-sire <b>σ²<sub>W</sub> = ¾V<sub>A</sub> + V<sub>D</sub> + V<sub>I</sub> + V<sub>E</sub></b>.</div>
         </div>
         <p style="margin:0 0 2px;font-size:7.8pt;"><b>G × E INTERACTION</b> = the <b>ranking or relative performance of genotypes changes from one environment to another</b>; i.e. the difference between two genotypes is not the same in all environments. Detected when <b>reaction norms cross</b>, or when the <b>genetic correlation of the same trait measured in two environments is well below 1</b> (r<sub>A</sub> &lt; 0.8 is taken as important G×E).</p>
         <div class="call why"><span class="ct">The classic Indian example — use it</span><b>Holstein-Friesian</b> cattle rank first for milk yield in a <b>temperate, well-managed</b> environment but may rank <b>below Sahiwal or crossbreds</b> under <b>tropical heat, poor feeding and high disease challenge</b>. Hence: <b>select animals in the environment in which their progeny will actually be kept</b>; imported semen from temperate progeny tests may not perform here. Also seen in poultry strains under cage vs deep-litter, and in G×E for sheep in hill vs plain systems. Reducing G×E: separate breeding programmes per production system, or select for <b>robustness/adaptability</b>.</div>
@@ -953,12 +980,13 @@ table.t td,table.t th{padding:3px 5px !important;}
     <div class="blk amber">
       <div class="bh"><span class="n">25</span> REPEATABILITY · CORRELATIONS · LAST-10-MINUTES SWEEP</div>
       <div class="bb">
-        <p style="margin:0 0 2px;font-size:7.8pt;"><b>REPEATABILITY (r)</b> = the <b>correlation between REPEATED RECORDS of the SAME trait on the SAME individual</b> (successive lactations, successive clips, successive litters). It measures the fraction of variance due to <b>permanent differences</b> (genetic + permanent environmental). Estimated as the <b>intraclass correlation</b> from an ANOVA of repeated records. <b>Uses:</b> ① sets the <b>upper limit of h²</b> ② decides <b>how many records are worth taking</b> ③ allows <b>early culling</b> on first-lactation records ④ used to compute <b>MPPA</b>. Values: milk yield ≈ 0.4–0.5, fat % ≈ 0.6, litter size ≈ 0.15.</p>
+        <p style="margin:0 0 2px;font-size:7.8pt;"><b>REPEATABILITY (r)</b> = the <b>correlation between REPEATED RECORDS of the SAME trait on the SAME individual</b> (successive lactations, successive clips, successive litters). It measures the fraction of variance due to <b>permanent differences</b> (genetic + permanent environmental). Estimated as the <b>intraclass correlation</b> from an ANOVA of repeated records. <b>Uses:</b> ① sets the <b>upper limit of h²</b> ② decides <b>how many records are worth taking</b> ③ allows <b>early culling</b> on first-lactation records ④ used to compute <b>MPPA</b>. <span class="tag-new">NEWLY ADDED</span> Taking <b>n</b> records reduces temporary environmental variance by <b>1 / [1 + (n−1)r]</b> factor. Values: milk yield ≈ 0.4–0.5, fat % ≈ 0.6, litter size ≈ 0.15.</p>
         <span class="fx amber"><span class="lbl">MPPA</span> MPPA = P̄ + [ nr / (1 + (n−1)r) ] × (P̄<sub>i</sub> − P̄)</span>
-        <p style="margin:1px 0 2px;font-size:7.8pt;"><b>GENETIC CORRELATION (r<sub>A</sub>)</b> = correlation between the <b>breeding values</b> of two different traits; caused by <b>PLEIOTROPY</b> (mainly) and by <b>linkage</b> (temporary). <b>PHENOTYPIC (r<sub>P</sub>)</b> and <b>ENVIRONMENTAL (r<sub>E</sub>)</b> correlations complete the set.</p>
+        <p style="margin:1px 0 2px;font-size:7.8pt;"><b>GENETIC CORRELATION (r<sub>A</sub>)</b> = correlation between the <b>breeding values</b> of two different traits; caused by <b>PLEIOTROPY</b> (mainly) and by <b>linkage</b> (temporary). <b>PHENOTYPIC (r<sub>P</sub>)</b> and <b>ENVIRONMENTAL (r<sub>E</sub>)</b> correlations complete the set. <span class="tag-new">NEWLY ADDED</span> <b>Half-sib estimate:</b> r<sub>A</sub> = Cov<sub>S</sub>(X,Y) / √[σ²<sub>S</sub>(X)·σ²<sub>S</sub>(Y)].</p>
         <span class="fx amber"><span class="lbl">Relation</span> r<sub>P</sub> = r<sub>A</sub>·h₁·h₂ + r<sub>E</sub>·e₁·e₂</span>
         <span class="fx amber"><span class="lbl">Correlated response</span> CR<sub>Y</sub> = i · h<sub>X</sub> · h<sub>Y</sub> · r<sub>A</sub> · σ<sub>PY</sub></span>
-        <p style="margin:1px 0 2px;font-size:7.8pt;"><b>Uses of r<sub>A</sub>:</b> predicts the <b>correlated response</b> in a second trait · allows <b>indirect selection</b> when the target trait is hard/late/sex-limited to measure · essential for building a <b>selection index</b> · warns of <b>antagonistic pairs</b>. <b>Classic negative (antagonistic) r<sub>A</sub>: milk yield vs fat %, milk yield vs fertility, growth rate vs feed efficiency in poultry, egg number vs egg size.</b> Positive: body weight and growth rate; milk yield and SNF yield.</p>
+        <div class="fixed-line"><span class="tag-fixed">ERROR FIXED</span> <b>Classic negative (antagonistic) r<sub>A</sub>:</b> <b>milk yield vs fat %</b>, <b>milk yield vs fertility</b>, <b>broiler growth rate vs reproductive fitness / leg soundness</b>, <b>egg number vs egg size</b>. Note: growth rate vs <b>FCR</b> (feed/gain) is negative (favourable!), while growth rate vs <b>feed efficiency</b> (gain/feed) is <b>POSITIVE</b>! <span class="prev-note">(Previously mislisted "growth rate vs feed efficiency" as negative/antagonistic)</span></div>
+        <p style="margin:1px 0 2px;font-size:7.8pt;"><b>Uses of r<sub>A</sub>:</b> predicts the <b>correlated response</b> in a second trait · allows <b>indirect selection</b> when the target trait is hard/late/sex-limited to measure · essential for building a <b>selection index</b> · warns of <b>antagonistic pairs</b>. Positive: body weight and growth rate; milk yield and SNF yield.</p>
         <div class="rf" style="font-size:7.5pt;border-top:1px dashed var(--line);padding-top:2px;margin-top:2px;">
           <p><b>Father of Genetics</b> — Mendel; <b>coined "genetics"</b> — Bateson; <b>coined "gene"</b> — Johannsen</p>
           <p><b>Cattle 2n = 60</b>; <b>buffalo 50</b>; <b>chicken 78</b>; <b>mule 63, sterile</b></p>
