@@ -4378,9 +4378,10 @@ var app = (function () {
   function questionBookmarkButton(kind, key, prompt) {
     var item = { id: kind + ":" + key, kind: kind, prompt: prompt };
     var saved = store.getQuestionBookmarks().some(function (entry) { return entry.id === item.id; });
-    return '<button type="button" class="btn btn--sm btn--ghost" aria-pressed="' + saved +
+    return '<button type="button" class="btn btn--sm btn--outline question-bookmark-button" aria-pressed="' + saved +
       '" data-question-bookmark="' + esc(JSON.stringify(item)) + '">' +
-      (saved ? "Bookmarked" : "Bookmark") + '</button>';
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>' +
+      '<span>' + (saved ? "Bookmarked" : "Bookmark") + '</span></button>';
   }
 
   function handleQuestionBookmark(event) {
@@ -4395,7 +4396,7 @@ var app = (function () {
     if (state.section === "library") renderLibrary();
     else {
       button.setAttribute("aria-pressed", String(saved));
-      button.textContent = saved ? "Bookmarked" : "Bookmark";
+      button.querySelector("span").textContent = saved ? "Bookmarked" : "Bookmark";
     }
     toast(saved ? "Saved to Library → Questions" : "Question bookmark removed");
   }

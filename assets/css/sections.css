@@ -8145,3 +8145,38 @@
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
+
+/* Quiz question heading and its Library bookmark */
+.question-bookmark-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .65rem 1rem;
+  margin-block: 1rem;
+}
+.question-bookmark-heading > h2 {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+}
+.question-bookmark-heading > .question-bookmark-button {
+  margin-inline-start: auto;
+}
+.btn.question-bookmark-button {
+  flex: none;
+  min-height: 36px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.btn.question-bookmark-button:hover,
+.btn.question-bookmark-button[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+.question-bookmark-button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.question-bookmark-button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
