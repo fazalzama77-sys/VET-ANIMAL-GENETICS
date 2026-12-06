@@ -3398,6 +3398,7 @@ var app = (function () {
               '<button class="btn btn--sm ' + (isDone ? 'btn--ghost' : 'btn--primary') + ' qa-btn-toggle" data-qa="' + esc(q.id) + '">' +
                 (isDone ? icon("check") + " Marked as Revised" : icon("checkCircle") + " Mark as Revised") +
               '</button>' +
+              questionBookmarkButton("qa", unitId + ":" + q.id, q.question) +
               '<button class="btn btn--sm btn--ghost qa-btn-copy" data-copy-qa="' + esc(q.id) + '">' +
                 icon("copy") + ' Copy Model Answer' +
               '</button>' +
@@ -4374,6 +4375,31 @@ var app = (function () {
     }
   }
 
+  function questionBookmarkButton(kind, key, prompt) {
+    var item = { id: kind + ":" + key, kind: kind, prompt: prompt };
+    var saved = store.getQuestionBookmarks().some(function (entry) { return entry.id === item.id; });
+    return '<button type="button" class="btn btn--sm btn--ghost" aria-pressed="' + saved +
+      '" data-question-bookmark="' + esc(JSON.stringify(item)) + '">' +
+      (saved ? "Bookmarked" : "Bookmark") + '</button>';
+  }
+
+  function handleQuestionBookmark(event) {
+    var button = event.target.closest("[data-question-bookmark]");
+    if (!button) return;
+    var saved = store.toggleQuestionBookmark(JSON.parse(button.getAttribute("data-question-bookmark")));
+    if (saved === null) {
+      toast("Could not update the question bookmark.");
+      return;
+    }
+
+    if (state.section === "library") renderLibrary();
+    else {
+      button.setAttribute("aria-pressed", String(saved));
+      button.textContent = saved ? "Bookmarked" : "Bookmark";
+    }
+    toast(saved ? "Saved to Library → Questions" : "Question bookmark removed");
+  }
+
   function renderLibrary() {
     var tab = state.params.a || "bookmarks";
 
@@ -4383,7 +4409,7 @@ var app = (function () {
         '<h1>' + icon("library") + ' Library</h1>' +
       '</div>' +
       '<div class="tabs">' +
-        [['bookmarks', 'Bookmarks', 'star'], ['notes', 'Notes', 'note'], ['highlights', 'Highlights', 'pen'], ['glossary', 'Glossary (660)', 'book']].map(function (item) {
+        [['bookmarks', 'Bookmarks', 'star'], ['questions', 'Questions', 'quiz'], ['notes', 'Notes', 'note'], ['highlights', 'Highlights', 'pen'], ['glossary', 'Glossary (660)', 'book']].map(function (item) {
           return '<a class="tab' + (item[0] === tab ? " is-active" : "") + '" href="#/library/' + item[0] + '">' +
             icon(item[2]) + ' ' + item[1] + '</a>';
         }).join("") +
@@ -4391,6 +4417,18 @@ var app = (function () {
       '<div id="libbody"></div>';
 
     var body = el("#libbody");
+
+    if (tab === "questions") {
+      var questions = store.getQuestionBookmarks();
+      body.innerHTML = questions.length ? questions.map(function (item) {
+        return '<article class="card mb-3">' +
+          '<p class="small muted">' + (item.kind === "qa" ? "Written Q&A" : "Quiz question") + '</p>' +
+          '<p>' + esc(item.prompt) + '</p>' +
+          '<button type="button" class="btn btn--sm btn--ghost" data-question-bookmark="' +
+          esc(JSON.stringify(item)) + '">Remove bookmark</button></article>';
+      }).join("") : emptyState("⭐", "No saved questions", "Tap Bookmark on a quiz or written Q&A question to save it here.");
+      return;
+    }
 
     if (tab === "bookmarks") {
       var bm = store.getBookmarks();
@@ -5727,6 +5765,7 @@ var app = (function () {
      BOOT
      ============================================================ */
   function init() {
+    document.addEventListener("click", handleQuestionBookmark);
     view = el("#view");
     if (document.readyState === "complete") startAppUpdates();
     else window.addEventListener("load", startAppUpdates, { once: true });
@@ -5955,6 +5994,7 @@ var app = (function () {
 
   /* ---------- public ---------- */
   return {
+    questionBookmarkButton: questionBookmarkButton,
     init: init, go: go, icon: icon, esc: esc, toast: toast,
     ringHtml: ringHtml, statCard: statCard, renderTable: renderTable,
     unitProgress: unitProgress, questionCount: questionCount,

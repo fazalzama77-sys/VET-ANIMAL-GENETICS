@@ -1089,12 +1089,13 @@ var quizApp = (function () {
             subBadge +
             '<span class="chip chip--subtle">' + (DIFF_STARS[q.diff] || "⭐") + ' ' + (DIFF_LABEL[q.diff] || "Foundational") + '</span>' +
             (q.exam ? '<span class="chip chip--warn">🔥 Exam Top</span>' : '') +
-            '<button type="button" class="flagbtn-stage' + (run.flags[run.i] ? ' is-on' : '') + '" id="flagbtn" title="Bookmark to review before finishing">' +
+            '<button type="button" class="flagbtn-stage' + (run.flags[run.i] ? ' is-on' : '') + '" id="flagbtn" title="Flag for review before finishing">' +
               '🚩 <span>' + (run.flags[run.i] ? 'Flagged for Review' : 'Flag Question') + '</span>' +
             '</button>' +
           '</div>' +
 
           '<h2 class="quizcard-stage__q mt-4">' + app.esc(q.q) + '</h2>' +
+          app.questionBookmarkButton("quiz", q.unitId + ":" + q.format + ":" + q.q, q.q) +
 
           body +
 
