@@ -8,15 +8,16 @@ Strictly exam-specific: Aim, Principle, Formulae, Solved Model Problems, Inferen
 topics = {}
 
 topics["p2-t01"] = {
-    "summary": "Practical exercises on Monohybrid and Dihybrid crosses in livestock, demonstrating segregation, independent assortment, test-cross ratios, and Chi-Square verification.",
+    "summary": "Practical exercises on Monohybrid, Dihybrid, and Multiple Allele crosses in livestock and companion animals, demonstrating segregation, independent assortment, dominance series, and test-cross ratios.",
     "desc": (
-        "<b>AIM:</b> To solve monohybrid and dihybrid cross problems in livestock, formulate Punnett squares, determine genotypic and phenotypic ratios, and verify results using Chi-Square.<br><br>"
-        "<b>CORE MENDELIAN RATIOS:</b>"
+        "<b>AIM:</b> To solve monohybrid, dihybrid, and multiple-allele cross problems in livestock and domestic animals, formulate Punnett squares, determine genotypic and phenotypic ratios, and verify results using Chi-Square.<br><br>"
+        "<b>CORE MENDELIAN &amp; MULTIPLE ALLELE RATIOS:</b>"
         "<ul>"
         "<li><b>Monohybrid F2 Ratio:</b> Phenotypic = <code>3 : 1</code>; Genotypic = <code>1 : 2 : 1</code>.</li>"
         "<li><b>Monohybrid Test Cross (Backcross to Recessive):</b> <code>1 : 1</code>.</li>"
         "<li><b>Dihybrid F2 Ratio:</b> Phenotypic = <code>9 : 3 : 3 : 1</code>; Genotypic = <code>1:2:1:2:4:2:1:2:1</code>.</li>"
         "<li><b>Dihybrid Test Cross:</b> <code>1 : 1 : 1 : 1</code>.</li>"
+        "<li><b>Multiple Alleles (n alleles at one locus):</b> Total possible genotypes = <code>n(n + 1) / 2</code> (comprising <code>n</code> homozygotes and <code>n(n - 1) / 2</code> heterozygotes).</li>"
         "</ul><br>"
         "<b>MODEL EXAM PROBLEM 1 (MONOHYBRID LIVESTOCK CROSS):</b><br>"
         "In cattle, the polled condition (P) is dominant over the horned condition (p). A homozygous polled bull (PP) is mated to horned cows (pp).<br>"
@@ -44,10 +45,22 @@ topics["p2-t01"] = {
         "In a dihybrid F2 (9:3:3:1), the phenotypic proportions are:<br>"
         "<code>9/16 Black Polled (B_P_) : 3/16 Black Horned (B_pp) : 3/16 Red Polled (bbP_) : 1/16 Red Horned (bbpp)</code>.<br>"
         "<b>Answer:</b> Probability of Red Polled (bbP_) = <b>3/16 (18.75%)</b>.<br><br>"
+        "<b>MODEL EXAM PROBLEM 3 (MULTIPLE ALLELES — RABBIT COAT COLOR &amp; BLOOD GROUP INHERITANCE):</b><br>"
+        "<b>Part A (Dominance Hierarchy in Rabbit Coat Color):</b> At the <i>C</i> locus in rabbits, four alleles follow the dominance hierarchy <code>C (Full color / Agouti) &gt; c<sup>ch</sup> (Chinchilla) &gt; c<sup>h</sup> (Himalayan) &gt; c (Albino)</code> (total genotypes = <code>4(5)/2 = 10</code>). "
+        "Cross a Full-color rabbit carrying Himalayan (<code>C c<sup>h</sup></code>) with a Chinchilla rabbit carrying Albino (<code>c<sup>ch</sup> c</code>).<br>"
+        "<ol>"
+        "<li>Gametes: Parent 1 (<code>C c<sup>h</sup></code>) produces <code>1/2 C</code>, <code>1/2 c<sup>h</sup></code>; Parent 2 (<code>c<sup>ch</sup> c</code>) produces <code>1/2 c<sup>ch</sup></code>, <code>1/2 c</code>.</li>"
+        "<li>Progeny Genotypes: <code>1/4 C c<sup>ch</sup></code> (Full color), <code>1/4 C c</code> (Full color), <code>1/4 c<sup>ch</sup> c<sup>h</sup></code> (Chinchilla), <code>1/4 c<sup>h</sup> c</code> (Himalayan).</li>"
+        "<li><b>Phenotypic Ratio:</b> <b>2 Full color : 1 Chinchilla : 1 Himalayan</b> (50% : 25% : 25%).</li>"
+        "</ol>"
+        "<b>Part B (Codominant Multiple Alleles — ABO Blood Group Cross):</b> With three alleles (<code>I<sup>A</sup> = I<sup>B</sup> &gt; i</code>; <code>3(4)/2 = 6</code> genotypes, 4 phenotypes), crossing a heterozygous Group A individual (<code>I<sup>A</sup> i</code>) with a heterozygous Group B individual (<code>I<sup>B</sup> i</code>) yields:<br>"
+        "<code>1/4 I<sup>A</sup>I<sup>B</sup> (AB) : 1/4 I<sup>A</sup>i (A) : 1/4 I<sup>B</sup>i (B) : 1/4 ii (O)</code> &rarr; <b>1 : 1 : 1 : 1 ratio</b>.<br><br>"
         "<b>VIVA-VOCE QUESTIONS & ANSWERS:</b>"
         "<ol>"
         "<li><b>Q: What is a Test Cross and why is it performed in livestock?</b><br>"
         "<b>A:</b> A cross of an individual of dominant phenotype with a homozygous recessive individual. It is used to determine whether a dominant animal (e.g., polled bull) is homozygous (PP) or heterozygous carrier (Pp).</li>"
+        "<li><b>Q: How many genotypes are possible at the bovine B blood group system if 40 alleles are present at the locus?</b><br>"
+        "<b>A:</b> Using <code>n(n + 1) / 2</code>: <code>40(41) / 2 = 820</code> distinct genotypes (40 homozygotes and 780 heterozygotes).</li>"
         "<li><b>Q: How many test-cross progeny without a single horned calf are needed to prove a bull homozygous polled with > 99% confidence?</b><br>"
         "<b>A:</b> <code>(1/2)^n &lt; 0.01  &rarr;  n &ge; 7</code> calves (7 consecutive polled calves from horned dams prove homozygosity at P &gt; 0.99).</li>"
         "</ol>"
@@ -62,10 +75,10 @@ topics["p2-t01"] = {
     "keyPoints": [
         "Monohybrid cross tracks one trait; F2 phenotypic ratio is 3:1, genotypic is 1:2:1.",
         "Dihybrid cross tracks two independent traits; F2 phenotypic ratio is 9:3:3:1.",
-        "Test cross mates an unknown dominant phenotype with homozygous recessive.",
-        "Monohybrid test cross gives a 1:1 ratio; dihybrid test cross gives 1:1:1:1.",
-        "Polled (P) is dominant over horned (p) in cattle and sheep.",
-        "Black coat color (B) is dominant over red coat color (b) in cattle.",
+        "Test cross mates an unknown dominant phenotype with homozygous recessive (1:1 monohybrid, 1:1:1:1 dihybrid).",
+        "For n multiple alleles at an autosomal locus, total genotypes = n(n + 1)/2.",
+        "Rabbit coat color multiple allelic series: C (Full) > c^ch (Chinchilla) > c^h (Himalayan) > c (Albino) yields 10 genotypes.",
+        "Polled (P) is dominant over horned (p) in cattle and sheep; Black (B) is dominant over red (b) in cattle.",
         "Number of distinct gametes produced is 2^n (n = heterozygous loci).",
         "Number of F2 genotypes is 3^n; number of F2 phenotypes is 2^n under complete dominance.",
         "Forked-line method calculates dihybrid probabilities by multiplying monohybrid fractions.",
@@ -80,6 +93,16 @@ topics["p2-t01"] = {
                 ["Bp (1/4)", "BBPp (Black Polled)", "BBpp (Black Horned)", "BbPp (Black Polled)", "Bbpp (Black Horned)"],
                 ["bP (1/4)", "BbPP (Black Polled)", "BbPp (Black Polled)", "bbPP (Red Polled)", "bbPp (Red Polled)"],
                 ["bp (1/4)", "BbPp (Black Polled)", "Bbpp (Black Horned)", "bbPp (Red Polled)", "bbpp (Red Horned)"]
+            ]
+        },
+        {
+            "title": "Multiple Allelic Series in Rabbit Coat Color (C > c^ch > c^h > c — 10 Genotypes)",
+            "headers": ["Phenotype", "Possible Genotypes", "Count of Genotypes", "Dominance Note"],
+            "rows": [
+                ["Full Color (Agouti)", "CC, Cc^ch, Cc^h, Cc", "4", "C is completely dominant over all other alleles"],
+                ["Chinchilla", "c^ch c^ch, c^ch c^h, c^ch c", "3", "c^ch is dominant over Himalayan and Albino"],
+                ["Himalayan", "c^h c^h, c^h c", "2", "Temperature-sensitive extremities pigment; dominant over c"],
+                ["Albino", "cc", "1", "Fully recessive; zero tyrosinase pigment"]
             ]
         }
     ],
@@ -595,7 +618,29 @@ topics["p2-t07"] = {
         "Calculate the new gene frequency and &Delta;q.<br>"
         "<b>Solution:</b><br>"
         "<code>&Delta;q = m(q_m - q_0) = 0.20 &times; (0.30 - 0.80) = 0.20 &times; (-0.50) = -0.10</code>.<br>"
-        "<code>q_1 = q_0 + &Delta;q = 0.80 - 0.10 = 0.70</code>."
+        "<code>q_1 = q_0 + &Delta;q = 0.80 - 0.10 = 0.70</code>.<br><br>"
+        "<b>MODEL EXAM PROBLEM 3 (RECURRENT MUTATION &amp; EQUILIBRIUM):</b><br>"
+        "In a cattle locus, the forward mutation rate (<code>A &rarr; a</code>) is <code>u = 4 &times; 10<sup>-5</sup></code> per generation and the reverse mutation rate (<code>a &rarr; A</code>) is <code>v = 1 &times; 10<sup>-5</sup></code>. "
+        "If the current frequency of allele <i>a</i> is <code>q = 0.20</code> (<code>p = 0.80</code>), calculate &Delta;q in one generation and the mutational equilibrium frequency <code>q̂</code>.<br>"
+        "<ol>"
+        "<li><code>&Delta;q = u &times; p - v &times; q = (4 &times; 10<sup>-5</sup>)(0.80) - (1 &times; 10<sup>-5</sup>)(0.20) = 3.2 &times; 10<sup>-5</sup> - 0.2 &times; 10<sup>-5</sup> = +3.0 &times; 10<sup>-5</sup></code> per generation (negligibly slow change).</li>"
+        "<li><b>Equilibrium Frequency:</b> <code>q̂ = u / (u + v) = (4 &times; 10<sup>-5</sup>) / (4 &times; 10<sup>-5</sup> + 1 &times; 10<sup>-5</sup>) = 4 / 5 = 0.80</code>.</li>"
+        "</ol><br>"
+        "<b>MODEL EXAM PROBLEM 4 (RANDOM GENETIC DRIFT VARIANCE):</b><br>"
+        "An isolated conservation sheep flock maintains <code>N_m = 5</code> breeding rams and <code>N_f = 20</code> breeding ewes, with initial allele frequencies <code>p = 0.60, q = 0.40</code>. "
+        "Calculate the effective population size (<code>N_e</code>), drift variance (<code>&sigma;&sup2;_{&Delta;q}</code>), and standard deviation of gene frequency change per generation.<br>"
+        "<ol>"
+        "<li><code>N_e = (4 &times; N_m &times; N_f) / (N_m + N_f) = (4 &times; 5 &times; 20) / (5 + 20) = 400 / 25 = 16</code>.</li>"
+        "<li><code>&sigma;&sup2;_{&Delta;q} = (p &times; q) / (2 N_e) = (0.60 &times; 0.40) / (2 &times; 16) = 0.24 / 32 = 0.0075</code>.</li>"
+        "<li><code>&sigma;_{&Delta;q} = &radic;0.0075 = 0.0866</code> per generation (large random drift fluctuation due to small <code>N_e</code>).</li>"
+        "</ol><br>"
+        "<b>VIVA-VOCE QUESTIONS &amp; ANSWERS:</b>"
+        "<ol>"
+        "<li><b>Q: Why is mutation pressure considered a weak force compared to selection and migration?</b><br>"
+        "<b>A:</b> Spontaneous mutation rates are extremely low (<code>10<sup>-5</sup> to 10<sup>-6</sup></code> per locus per generation), producing negligible per-generation &Delta;q compared to artificial selection or migration.</li>"
+        "<li><b>Q: Why does genetic drift depend on Effective Population Size (N_e) rather than total census count (N)?</b><br>"
+        "<b>A:</b> Because unequal sex ratios (e.g., few breeding sires) restrict the actual breeding gene pool, accelerating random sampling error proportional to <code>1 / (2 N_e)</code>.</li>"
+        "</ol>"
     ),
     "eliteDesc": (
         "<b>EXAMINER'S SCORING TIPS & SHORTCUTS</b><br>"
@@ -640,71 +685,116 @@ topics["p2-t07"] = {
 }
 
 topics["p2-t08"] = {
-    "summary": "Estimation of Heritability (h²) via Paternal Half-Sib analysis, Repeatability (r) via intraclass correlation, Breeding Value (EBV), and Genetic Correlation.",
+    "summary": "Computation of Population Mean, Average Effect of Gene and Gene Substitution, Breeding Value (EBV), Heritability (h²), Repeatability (r), and Genetic & Phenotypic Correlations.",
     "desc": (
-        "<b>AIM:</b> To estimate Heritability (h&sup2;) from Paternal Half-Sib Analysis of Variance, Repeatability (r) across multiple lactations, and predict Estimated Breeding Value (EBV).<br><br>"
+        "<b>AIM:</b> To compute Population Mean, Average Effect of Gene and Gene Substitution, and Breeding Value (EBV), and to estimate Heritability (h&sup2;), Repeatability (r), Genetic Correlation (r_G), and Phenotypic Correlation (r_P).<br><br>"
         "<b>CORE QUANTITATIVE GENETICS FORMULAS:</b>"
         "<ul>"
-        "<li><b>1. Paternal Half-Sib Heritability (One-Way ANOVA):</b><br>"
+        "<li><b>1. Population Mean, Average Effect &amp; Gene Substitution (Single Locus: A_1, A_2 with frequencies p, q):</b><br>"
+        "Midpoint <code>m = (G_{A1A1} + G_{A2A2}) / 2</code>; genotypic deviations: <code>+a = G_{A1A1} - m</code>, <code>d = G_{A1A2} - m</code>, <code>-a = G_{A2A2} - m</code>.<br>"
+        "Population Mean (deviation from midpoint): <code>M = a(p - q) + 2dpq</code>; Actual Mean = <code>m + M</code>.<br>"
+        "<b>Average Effect of Gene Substitution (&alpha;):</b> <code>&alpha; = a + d(q - p)</code>.<br>"
+        "<b>Average Effect of Alleles:</b> <code>&alpha;_1 = q &times; &alpha;</code> and <code>&alpha;_2 = -p &times; &alpha;</code> (Note: <code>p &alpha;_1 + q &alpha;_2 = 0</code>).<br>"
+        "<b>Breeding Values:</b> <code>BV(A_1A_1) = 2&alpha;_1</code>, <code>BV(A_1A_2) = &alpha;_1 + &alpha;_2</code>, <code>BV(A_2A_2) = 2&alpha;_2</code>.</li>"
+        "<li><b>2. Paternal Half-Sib Heritability (One-Way ANOVA):</b><br>"
         "Sires (<code>s</code>) mated to multiple dams, each producing <code>k</code> daughters.<br>"
-        "Sire Mean Square (<code>MS_s</code>) and Within-Sire Mean Square (<code>MS_w</code>).<br>"
-        "Sire Variance Component: <code>&sigma;&sup2;_s = (MS_s - MS_w) / k</code>.<br>"
-        "Within-Sire Error Variance: <code>&sigma;&sup2;_w = MS_w</code>.<br>"
-        "Intraclass Correlation: <code>t = &sigma;&sup2;_s / (&sigma;&sup2;_s + &sigma;&sup2;_w)</code>.<br>"
-        "<b>Heritability:</b> <code>h&sup2; = 4 &times; t = 4 &times; &sigma;&sup2;_s / (&sigma;&sup2;_s + &sigma;&sup2;_w)</code>.</li>"
-        "<li><b>2. Offspring-Parent Regression Heritability:</b><br>"
-        "Offspring on Single Parent: <code>h&sup2; = 2 &times; b_{OP}</code>.<br>"
-        "Offspring on Mid-Parent Average: <code>h&sup2; = b_{OP̄}</code>.</li>"
-        "<li><b>3. Repeatability (r):</b><br>"
-        "Between-Animal Variance (<code>&sigma;&sup2;_a</code>) and Within-Animal Variance (<code>&sigma;&sup2;_e</code>):<br>"
-        "<code>r = &sigma;&sup2;_a / (&sigma;&sup2;_a + &sigma;&sup2;_e)</code>.</li>"
-        "<li><b>4. Estimated Breeding Value (EBV):</b><br>"
-        "Based on Individual Phenotype: <code>EBV = h&sup2; &times; (P - P̄)</code>.<br>"
+        "Sire Variance Component: <code>&sigma;&sup2;_s = (MS_s - MS_w) / k</code>; Within-Sire Error Variance: <code>&sigma;&sup2;_w = MS_w</code>.<br>"
+        "Intraclass Correlation: <code>t = &sigma;&sup2;_s / (&sigma;&sup2;_s + &sigma;&sup2;_w)</code>; <b>Heritability:</b> <code>h&sup2; = 4 &times; t = 4 &times; &sigma;&sup2;_s / (&sigma;&sup2;_s + &sigma;&sup2;_w)</code>.</li>"
+        "<li><b>3. Offspring-Parent Regression Heritability:</b><br>"
+        "Offspring on Single Parent: <code>h&sup2; = 2 &times; b_{OP}</code>; Offspring on Mid-Parent Average: <code>h&sup2; = b_{OP̄}</code>.</li>"
+        "<li><b>4. Repeatability (r — One-Way ANOVA Intraclass Correlation):</b><br>"
+        "Between-Animal Variance: <code>&sigma;&sup2;_B = (MS_B - MS_W) / k</code>; Within-Animal Variance: <code>&sigma;&sup2;_W = MS_W</code> (where <code>k</code> = repeated records/animal).<br>"
+        "<code>r = &sigma;&sup2;_B / (&sigma;&sup2;_B + &sigma;&sup2;_W)</code>.</li>"
+        "<li><b>5. Estimated Breeding Value (EBV):</b><br>"
+        "Based on Individual Phenotype: <code>EBV = h&sup2; &times; (P - P̄)</code>; Expected Transmitting Ability: <code>ETA = (1/2) &times; EBV</code>.<br>"
         "Based on Progeny Average (n daughters): <code>EBV = [ (2n &times; h&sup2;) / (4 + (n - 1)h&sup2;) ] &times; (D̄ - P̄)</code>.</li>"
+        "<li><b>6. Genetic &amp; Phenotypic Correlations (Paternal Half-Sib ANCOVA):</b><br>"
+        "<b>Genetic Correlation:</b> <code>r_G = Cov_s(X, Y) / &radic;[ &sigma;&sup2;_s(X) &times; &sigma;&sup2;_s(Y) ]</code>.<br>"
+        "<b>Phenotypic Correlation:</b> <code>r_P = [ Cov_s(X, Y) + Cov_w(X, Y) ] / &radic;[ (&sigma;&sup2;_s(X) + &sigma;&sup2;_w(X)) &times; (&sigma;&sup2;_s(Y) + &sigma;&sup2;_w(Y)) ] = Cov_P(X, Y) / &radic;[ &sigma;&sup2;_P(X) &times; &sigma;&sup2;_P(Y) ]</code>.</li>"
         "</ul><br>"
-        "<b>MODEL EXAM PROBLEM (PATERNAL HALF-SIB HERITABILITY):</b><br>"
+        "<b>MODEL EXAM PROBLEM 1 (POPULATION MEAN, AVERAGE EFFECT, GENE SUBSTITUTION &amp; BREEDING VALUE):</b><br>"
+        "At a growth-trait locus with alleles <code>A_1 (p = 0.60)</code> and <code>A_2 (q = 0.40)</code>, genotypic values for yearling weight are: <code>A_1A_1 = 40 kg</code>, <code>A_1A_2 = 34 kg</code>, <code>A_2A_2 = 20 kg</code>. "
+        "Compute the Population Mean, Average Effect of Gene Substitution (&alpha;), Average Effects (&alpha;_1, &alpha;_2), and Breeding Values of all three genotypes.<br>"
+        "<ol>"
+        "<li><b>Midpoint &amp; Falconer Metrics:</b> <code>m = (40 + 20) / 2 = 30 kg</code>; <code>a = 40 - 30 = +10 kg</code>; <code>d = 34 - 30 = +4 kg</code> (incomplete dominance).</li>"
+        "<li><b>Population Mean:</b> <code>M = a(p - q) + 2dpq = 10(0.60 - 0.40) + 2(4)(0.60)(0.40) = 2.00 + 1.92 = +3.92 kg</code>.<br>"
+        "<b>Actual Mean:</b> <code>30 + 3.92 = 33.92 kg</code> <i>(Check: 0.36(40) + 0.48(34) + 0.16(20) = 14.40 + 16.32 + 3.20 = 33.92 kg)</i>.</li>"
+        "<li><b>Average Effect of Gene Substitution (&alpha;):</b> <code>&alpha; = a + d(q - p) = 10 + 4(0.40 - 0.60) = 10 - 0.80 = 9.20 kg</code>.</li>"
+        "<li><b>Average Effect of Each Allele:</b> <code>&alpha;_1 = q &times; &alpha; = 0.40 &times; 9.20 = +3.68 kg</code>; <code>&alpha;_2 = -p &times; &alpha; = -0.60 &times; 9.20 = -5.52 kg</code>.<br>"
+        "<i>Check:</i> <code>p &alpha;_1 + q &alpha;_2 = 0.60(3.68) + 0.40(-5.52) = 2.208 - 2.208 = 0</code>.</li>"
+        "<li><b>Breeding Values:</b> <code>BV(A_1A_1) = 2(+3.68) = +7.36 kg</code>; <code>BV(A_1A_2) = +3.68 + (-5.52) = -1.84 kg</code>; <code>BV(A_2A_2) = 2(-5.52) = -11.04 kg</code>.</li>"
+        "</ol><br>"
+        "<b>MODEL EXAM PROBLEM 2 (PATERNAL HALF-SIB HERITABILITY):</b><br>"
         "An analysis of 305-day milk yield was conducted on 40 daughters belonging to 5 sires (8 daughters per sire, k = 8). "
-        "The ANOVA yielded: <code>Between-Sire SS = 1,400,000</code> and <code>Within-Sire SS = 2,800,000</code>. "
+        "The ANOVA yielded: <code>Between-Sire SS = 640,000</code> and <code>Within-Sire SS = 2,800,000</code>. "
         "Calculate the heritability of milk yield.<br><br>"
         "<b>STEP-BY-STEP CALCULATION:</b>"
         "<ol>"
-        "<li><code>Sires s = 5</code> &rarr; <code>df_s = 5 - 1 = 4</code>.</li>"
-        "<li><code>Total daughters N = 40</code> &rarr; <code>df_w = 40 - 5 = 35</code>.</li>"
-        "<li><code>MS_s = 1,400,000 / 4 = 350,000</code>.</li>"
-        "<li><code>MS_w = 2,800,000 / 35 = 80,000</code>.</li>"
-        "<li><code>&sigma;&sup2;_w = MS_w = 80,000</code>.</li>"
-        "<li><code>&sigma;&sup2;_s = (MS_s - MS_w) / k = (350,000 - 80,000) / 8 = 270,000 / 8 = 33,750</code>.</li>"
-        "<li>Total Phenotypic Variance: <code>&sigma;&sup2;_P = &sigma;&sup2;_s + &sigma;&sup2;_w = 33,750 + 80,000 = 113,750</code>.</li>"
-        "<li>Intraclass Correlation: <code>t = 33,750 / 113,750 = 0.2967</code>.</li>"
-        "<li><b>Heritability:</b> <code>h&sup2; = 4 &times; t = 4 &times; 0.2967 = 1.1868 &rarr; 0.2967 &times; 4</code>.<br>"
-        "(Note: When sampling variance produces h&sup2; &gt; 1.0, report calculated value and explain sampling error; here if MS_s was 240,000, <code>&sigma;&sup2;_s = 20,000</code>, <code>t = 0.20</code>, <code>h&sup2; = 0.80</code>).</li>"
+        "<li><code>Sires s = 5</code> &rarr; <code>df_s = 5 - 1 = 4</code>; <code>Total daughters N = 40</code> &rarr; <code>df_w = 40 - 5 = 35</code>.</li>"
+        "<li><code>MS_s = 640,000 / 4 = 160,000</code>; <code>MS_w = 2,800,000 / 35 = 80,000</code>.</li>"
+        "<li><code>&sigma;&sup2;_w = MS_w = 80,000</code>; <code>&sigma;&sup2;_s = (MS_s - MS_w) / k = (160,000 - 80,000) / 8 = 80,000 / 8 = 10,000</code>.</li>"
+        "<li>Total Phenotypic Variance: <code>&sigma;&sup2;_P = &sigma;&sup2;_s + &sigma;&sup2;_w = 10,000 + 80,000 = 90,000</code>.</li>"
+        "<li>Intraclass Correlation: <code>t = 10,000 / 90,000 = 0.1111</code>.</li>"
+        "<li><b>Heritability:</b> <code>h&sup2; = 4 &times; t = 4 &times; 0.1111 = 0.444</code> (44.4%).</li>"
         "</ol><br>"
-        "<b>MODEL EXAM PROBLEM 2 (BREEDING VALUE):</b><br>"
-        "A Sahiwal cow produces 3,200 kg milk in a herd averaging 2,500 kg. If heritability of milk yield is <code>h&sup2; = 0.30</code>, calculate her Estimated Breeding Value (EBV).<br>"
-        "<b>Solution:</b><br>"
-        "<code>EBV = h&sup2; &times; (P - P̄) = 0.30 &times; (3200 - 2500) = 0.30 &times; 700 = +210 kg</code>.<br>"
-        "Expected Transmitting Ability (ETA) = <code>(1/2) &times; EBV = +105 kg</code>."
+        "<b>MODEL EXAM PROBLEM 3 (INDIVIDUAL BREEDING VALUE — EBV &amp; ETA):</b><br>"
+        "A Sahiwal cow produces 3,200 kg milk in a herd averaging 2,500 kg. If heritability of milk yield is <code>h&sup2; = 0.30</code>, calculate her EBV and ETA.<br>"
+        "<b>Solution:</b> <code>EBV = h&sup2; &times; (P - P̄) = 0.30 &times; (3200 - 2500) = 0.30 &times; 700 = +210 kg</code>; <code>ETA = (1/2) &times; EBV = +105 kg</code>.<br><br>"
+        "<b>MODEL EXAM PROBLEM 4 (REPEATABILITY BY INTRACLASS CORRELATION):</b><br>"
+        "Three consecutive 305-day lactation records (<code>k = 3</code>) were analyzed for 10 Sahiwal cows (<code>N = 30</code>). "
+        "ANOVA gave <code>Between-Cow SS = 3,600,000</code> (<code>df = 9</code>) and <code>Within-Cow SS = 2,000,000</code> (<code>df = 20</code>). Estimate repeatability (<code>r</code>).<br>"
+        "<ol>"
+        "<li><code>MS_B = 3,600,000 / 9 = 400,000</code>; <code>MS_W = 2,000,000 / 20 = 100,000</code>.</li>"
+        "<li><code>&sigma;&sup2;_W = 100,000</code>; <code>&sigma;&sup2;_B = (400,000 - 100,000) / 3 = 100,000</code>.</li>"
+        "<li><b>Repeatability:</b> <code>r = &sigma;&sup2;_B / (&sigma;&sup2;_B + &sigma;&sup2;_W) = 100,000 / (100,000 + 100,000) = 0.50</code> (50%).</li>"
+        "</ol><br>"
+        "<b>MODEL EXAM PROBLEM 5 (GENETIC &amp; PHENOTYPIC CORRELATIONS):</b><br>"
+        "A paternal half-sib analysis between 305-day Milk Yield (<code>X</code>, kg) and Butterfat % (<code>Y</code>) yielded:<br>"
+        "<code>&sigma;&sup2;_s(X) = 900</code>, <code>&sigma;&sup2;_w(X) = 9,100</code>; <code>&sigma;&sup2;_s(Y) = 0.04</code>, <code>&sigma;&sup2;_w(Y) = 0.32</code>; <code>Cov_s(X,Y) = -1.80</code>, <code>Cov_w(X,Y) = -10.20</code>. Calculate <code>r_G</code> and <code>r_P</code>.<br>"
+        "<ol>"
+        "<li><b>Genetic Correlation (r_G):</b> <code>r_G = Cov_s(X,Y) / &radic;[ &sigma;&sup2;_s(X) &times; &sigma;&sup2;_s(Y) ] = -1.80 / &radic;(900 &times; 0.04) = -1.80 / &radic;36 = -1.80 / 6.0 = -0.30</code> (antagonistic genetic correlation).</li>"
+        "<li><b>Phenotypic Components:</b> <code>&sigma;&sup2;_P(X) = 900 + 9,100 = 10,000</code>; <code>&sigma;&sup2;_P(Y) = 0.04 + 0.32 = 0.36</code>; <code>Cov_P(X,Y) = -1.80 + (-10.20) = -12.00</code>.</li>"
+        "<li><b>Phenotypic Correlation (r_P):</b> <code>r_P = -12.00 / &radic;(10,000 &times; 0.36) = -12.00 / &radic;3,600 = -12.00 / 60.0 = -0.20</code>.</li>"
+        "</ol><br>"
+        "<b>VIVA-VOCE QUESTIONS &amp; ANSWERS:</b>"
+        "<ol>"
+        "<li><b>Q: Why is p &alpha;_1 + q &alpha;_2 always equal to zero?</b><br>"
+        "<b>A:</b> Because average effects of alleles (&alpha;_1, &alpha;_2) are defined as deviations from the population mean; the frequency-weighted mean of deviations is identically zero.</li>"
+        "<li><b>Q: Why can repeatability never be less than broad-sense heritability?</b><br>"
+        "<b>A:</b> Because repeatability numerator includes total genetic variance plus permanent environmental variance (<code>&sigma;&sup2;_G + &sigma;&sup2;_Eg</code>), setting the mathematical upper bound for heritability.</li>"
+        "</ol>"
     ),
     "eliteDesc": (
         "<b>EXAMINER'S SCORING TIPS & SHORTCUTS</b><br>"
         "<ul>"
         "<li>Why do we multiply by 4 in paternal half-sibs? Because paternal half-sibs share <b>1/4 of their additive genetic variance</b>: <code>Cov(PHS) = (1/4)&sigma;&sup2;_A = &sigma;&sup2;_s</code>. Therefore, <code>&sigma;&sup2;_A = 4 &times; &sigma;&sup2;_s</code>!</li>"
         "<li>Why is maternal half-sib analysis biased? Because maternal half-sibs share common maternal environmental effects (c&sup2;), inflating heritability estimates: <code>Cov(MHS) = (1/4)&sigma;&sup2;_A + &sigma;&sup2;_Ec</code>.</li>"
+        "<li>If small-sample PHS ANOVA yields an estimate <code>h&sup2; &gt; 1.0</code> or <code>h&sup2; &lt; 0</code> (when <code>MS_s &lt; MS_w</code>), report the computed value and note that sampling variance in small datasets pushes estimates outside the theoretical <code>[0, 1]</code> parameter bounds.</li>"
         "</ul>"
     ),
     "keyPoints": [
-        "Paternal half-sibs share 1/4 of additive genetic variance: Cov(PHS) = (1/4)σ²A.",
-        "Heritability from paternal half-sibs: h² = 4 * σ²s / (σ²s + σ²w).",
+        "Population mean (deviation from midpoint m): M = a(p - q) + 2dpq; actual mean = m + M.",
+        "Average effect of gene substitution: α = a + d(q - p); allele effects: α1 = qα, α2 = -pα (pα1 + qα2 = 0).",
+        "Paternal half-sibs share 1/4 of additive genetic variance: Cov(PHS) = (1/4)σ²A; h² = 4 * σ²s / (σ²s + σ²w).",
         "Sire variance component formula: σ²s = (MS_s - MS_w) / k.",
-        "Heritability from single-parent regression: h² = 2 * b_OP.",
-        "Heritability from mid-parent regression: h² = b_ŌP.",
-        "Repeatability is the upper limit of heritability: r = (σ²G + σ²Eg) / σ²P = (σ²A + σ²D + σ²I + σ²Eg) / σ²P.",
-        "Intraclass correlation for repeatability: r = σ²a / (σ²a + σ²e).",
-        "Individual Estimated Breeding Value: EBV = h² * (P - P̄).",
-        "Predicted Transmitting Ability (PTA) is half of breeding value: PTA = (1/2) * EBV.",
+        "Heritability from single-parent regression: h² = 2 * b_OP; mid-parent regression: h² = b_ŌP.",
+        "Repeatability is the upper limit of heritability: r = (σ²G + σ²Eg) / σ²P; ANOVA r = σ²B / (σ²B + σ²W).",
+        "Individual Estimated Breeding Value: EBV = h² * (P - P̄); PTA/ETA = (1/2) * EBV.",
+        "Genetic correlation from PHS ANCOVA: rG = Cov_s(X,Y) / √[σ²s(X) * σ²s(Y)].",
+        "Phenotypic correlation from PHS ANCOVA: rP = Cov_P(X,Y) / √[σ²P(X) * σ²P(Y)].",
         "Paternal half-sib design is free from maternal environmental bias (c²)."
     ],
     "tables": [
+        {
+            "title": "Single-Locus Quantitative Genetic Values (Population Mean, Average Effect & Breeding Value)",
+            "headers": ["Genotype", "Frequency", "Genotypic Value (Y)", "Deviation from m (G)", "Breeding Value (A = BV)"],
+            "rows": [
+                ["A_1A_1", "p&sup2; = 0.36", "40 kg", "+a = +10 kg", "2&alpha;_1 = 2(+3.68) = +7.36 kg"],
+                ["A_1A_2", "2pq = 0.48", "34 kg", "d = +4 kg", "&alpha;_1 + &alpha;_2 = +3.68 - 5.52 = -1.84 kg"],
+                ["A_2A_2", "q&sup2; = 0.16", "20 kg", "-a = -10 kg", "2&alpha;_2 = 2(-5.52) = -11.04 kg"],
+                ["Population Mean", "1.00", "33.92 kg", "M = +3.92 kg", "Mean BV = 0.00 kg"]
+            ]
+        },
         {
             "title": "Paternal Half-Sib Analysis of Variance (ANOVA) Design Table for Heritability",
             "headers": ["Source of Variation", "Degrees of Freedom (df)", "Mean Square (MS)", "Expected Mean Square E(MS)", "Variance Component Isolated"],

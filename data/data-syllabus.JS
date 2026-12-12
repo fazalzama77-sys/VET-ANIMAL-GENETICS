@@ -419,7 +419,7 @@ var syllabus = {
         },
         {
           "id": "p1-t08",
-          "title": "Small Sample Tests: Student's t-test (One-sample, Independent Two-sample and Paired t-test)"
+          "title": "Small Sample Tests: Student's t-test (One-sample, Two-sample, Paired) and Two-Sample F-test"
         },
         {
           "id": "p1-t09",
@@ -431,7 +431,7 @@ var syllabus = {
         },
         {
           "id": "p1-t11",
-          "title": "Computer Operations, Data Entry, Formulae and Statistical Analysis using MS-Excel"
+          "title": "Computer Basics & Components, Internet & E-mail Operations, and Statistical Analysis using MS-Excel"
         }
       ]
     },
@@ -446,7 +446,7 @@ var syllabus = {
       "topics": [
         {
           "id": "p2-t01",
-          "title": "Monohybrid and Dihybrid Crosses: Segregation and Independent Assortment Exercises"
+          "title": "Monohybrid Cross, Dihybrid Cross and Multiple Alleles Exercises"
         },
         {
           "id": "p2-t02",
@@ -474,7 +474,7 @@ var syllabus = {
         },
         {
           "id": "p2-t08",
-          "title": "Estimation of Heritability, Repeatability, Breeding Value, and Phenotypic / Genetic Correlations"
+          "title": "Computation of Population Mean, Average Effect, Gene Substitution, Breeding Value, Heritability, Repeatability, and Genetic / Phenotypic Correlations"
         }
       ]
     },

@@ -4,7 +4,7 @@ Read this whole file before doing anything else. It tells you who I am, what we 
 building, the codebase layout, my conventions, and how I prefer to work. After reading,
 say "Got it — what do you want to work on?" and wait for my actual task.
 
-**Last updated:** 2026-11-30 (Full Units 1–3 academic, statistical & ICAR/NBAGR breed accuracy audit & fixes completed across Theory, Practical, WHY, Q&A, 690-Q Quiz, 660-Term Glossary, Visual Lab/3D Simulations, and UI Search; `vgen-v29`, dual paper readiness, offline PWA)
+**Last updated:** 2026-12-12 (100% VCI syllabus completeness audit & fixes completed across Practical Units 1–2, Theory Units 1–3, `data-syllabus.JS`, and `CLAUDE-CONTEXT.md`; Rapid Revision PDFs, Q&A, 690-Q Quiz, 660-Term Glossary, Visual Lab/3D Simulations, dual paper readiness, offline PWA)
 
 ---
 
@@ -40,15 +40,16 @@ in the Gazette of India.
 This project follows the exact proven architecture, three-layer navigation model, and
 **shared IVRI Academic light theme** used across the veterinary studio series.
 
-### The 8 Core Sections
+### The 9 Core Sections
 1. **Theory** — Units 1–3 of the official VCI theory syllabus (79 topics total).
 2. **Practical** — Units 1–3 of the official practical syllabus (25 laboratory practicals total).
 3. **WHY** — Comparative species mechanism-first genetic, population, and breeding explanations.
-4. **Question & Answer** — Written-exam practice: short notes, long answers, differentiate-between tables, definitions, and numerical problems.
-5. **Quiz** — MCQ / True-False / Fill-blank, with unit-wise, paper-wise, grand mock test, practical, Exam Mode (timed) and Smart Review (spaced repetition).
-6. **Dashboard** — Dual VCI Board Exam readiness gauges (Paper I vs Paper II), 6-Unit Mastery Matrix, streak tracker, 84-day heatmap, and 5-box Leitner memory pipeline (0–1000 XP Genetics Mastery Index).
-7. **Library** — Bookmarks · Personal Notes · Multi-colour Highlights · 660-Term UG Animal Genetics Glossary with SpeechSynthesis audio pronunciation.
-8. **Settings** — Theme selection (Light canonical default, optional Dark), data backup/restore (JSON), and about modal.
+4. **Rapid Revision** — Last-minute high-yield exam sheets and downloadable large-print PDFs for Units 1–3 (`data/data-rapid-revision.js` + `revision/`).
+5. **Question & Answer** — Written-exam practice: short notes, long answers, differentiate-between tables, definitions, and numerical problems.
+6. **Quiz** — MCQ / True-False / Fill-blank, with unit-wise, paper-wise, grand mock test, practical, Exam Mode (timed) and Smart Review (spaced repetition).
+7. **Dashboard** — Dual VCI Board Exam readiness gauges (Paper I vs Paper II), 6-Unit Mastery Matrix, streak tracker, 84-day heatmap, and 5-box Leitner memory pipeline (0–1000 XP Genetics Mastery Index).
+8. **Library** — Bookmarks · Personal Notes · Multi-colour Highlights · 660-Term UG Animal Genetics Glossary with SpeechSynthesis audio pronunciation.
+9. **Settings** — Theme selection (Light canonical default, optional Dark), data backup/restore (JSON), and about modal.
 
 ### Exam Structure (VCI Annual Board Examination)
 | Examination Paper | Theory Units | Practical Units | Theory Marks | Practical Marks | Syllabus Weightage |
@@ -64,8 +65,8 @@ This project follows the exact proven architecture, three-layer navigation model
 - **Theory Unit 3: Principles of Animal Breeding (28 topics, `u3-t01` – `u3-t28`):**
   History of animal breeding; classification of breeds; economic traits of livestock and poultry; selection principles and response; bases of selection (individual, pedigree, family, sib, progeny); combined and indirect selection; methods of selection (tandem, independent culling, selection index); mating systems classification; inbreeding coefficient and coefficient of relationship; genetic and phenotypic consequences of inbreeding; outbreeding systems (crossbreeding, grading up); heterosis and hybrid vigour; selection for combining ability (RS, RRS); breeding strategies for dairy cattle and buffalo; breeding strategies for sheep, goat, swine; commercial poultry breeding; sire evaluation methods (contemporary comparison, BLUP); open nucleus breeding system (ONBS); breed synthesis; national and state breeding policies; animal genetic resources (AnGR) conservation; reproductive and biotechnological tools (AI, MOET, genomic selection); breeding for disease resistance; pet animal breeding (dog and cat breeds, pedigree sheets); breeding management of dogs and cats; pet birds breeding; wildlife population dynamics and effective population size (Ne); planned and controlled breeding of wildlife.
 - **Practical Units 1–3 (25 laboratory practicals, `p1-t01` – `p3-t06`):**
-  - *Practical Unit 1 (11 practicals):* Data compilation and tabulation; graphical presentation; central tendency calculations; dispersion and CV estimation; probability and normal curve problems; correlation and regression analysis; Z-test; Student's t-test; Chi-square test; ANOVA for CRD and RBD; MS-Excel biological analysis.
-  - *Practical Unit 2 (8 practicals):* Monohybrid and dihybrid crosses; modified ratios and sex linkage; linkage and crossing over estimation; demonstration of karyotyping; gene and genotypic frequency calculation; testing Hardy-Weinberg equilibrium; effects of evolutionary forces; heritability and repeatability estimation.
+  - *Practical Unit 1 (11 practicals):* Data compilation and tabulation; graphical presentation; central tendency calculations (simple and grouped data); dispersion (range, SD, SE, variance, CV for simple and grouped data); probability and normal curve problems; correlation and regression analysis; Z-test; Student's t-test (one-sample, two-sample, paired) and two-sample F-test; Chi-square test; ANOVA for CRD and RBD (with worked numericals); computer basics & components, internet & e-mail operations, and MS-Excel biological data entry & analysis.
+  - *Practical Unit 2 (8 practicals):* Monohybrid, dihybrid crosses and multiple alleles; modified ratios and sex linkage; linkage and crossing over estimation; demonstration of karyotyping; gene and genotypic frequency calculation; testing Hardy-Weinberg equilibrium; effects of mutation, migration, selection, and genetic drift; population mean, average effect of gene and gene substitution, breeding value, heritability, repeatability, and genetic/phenotypic correlations.
   - *Practical Unit 3 (6 practicals):* Selection differential, intensity and generation interval; expected genetic gain and correlated response; EPA and MPPA computation; inbreeding and relationship coefficient from pedigree; heterosis estimation; sire indices and selection index construction.
 
 ---
@@ -127,6 +128,7 @@ D:\ANIMAL GENETICS APPLICATION\
 │   ├── data-why.JS            Mechanism-first WHY entries
 │   ├── data-qa.JS             Written-exam Q&A bank
 │   ├── data-quiz.JS           Quiz question bank
+│   ├── data-rapid-revision.js Rapid Revision summary sheets for Units 1–3
 │   ├── events-data.js         Department announcements & academic updates
 │   ├── data-sims-unit1.js     Interactive Visual Lab configs — Unit 1 (22 topics)
 │   ├── data-sims-unit2.js     Interactive Visual Lab configs — Unit 2 (29 topics)
@@ -155,6 +157,7 @@ D:\ANIMAL GENETICS APPLICATION\
 │   └── simulations.css        Interactive Visual Lab & full-screen modal styles (100% tokens.css variables)
 │
 ├── images/                    theory/ practical/ why/ qa/
+├── revision/                  Rapid Revision HTML sheets & large-print PDFs (Units 1–3)
 └── tools/
     ├── start-server.bat       Double-click → http://localhost:5179
     ├── local-server.js        Zero-dependency Node server
