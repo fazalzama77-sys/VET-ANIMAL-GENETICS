@@ -201,6 +201,10 @@ def split_block(unit_id, idx, page_no, runner, cls_list, block_html):
     badge_match = re.search(r'<span class="n">(.*?)</span>', bh_raw, re.S)
     badge = re.sub(r"<[^>]+>", "", badge_match.group(1)).strip() if badge_match else str(idx)
     title_html = re.sub(r'<span class="n">.*?</span>', "", bh_raw, count=1, flags=re.S).strip()
+    # Preserve inline sub/sup without injecting spaces (e.g., N<sub>e</sub> -> Nₑ)
+    sub_map = str.maketrans("0123456789aeoix", "₀₁₂₃₄₅₆₇₈₉ₐₑₒᵢₓ")
+    title_html = re.sub(r"<sub>(.*?)</sub>", lambda m: m.group(1).translate(sub_map), title_html, flags=re.S | re.I)
+    title_html = re.sub(r"<sup>(.*?)</sup>", lambda m: m.group(1), title_html, flags=re.S | re.I)
     title_plain = re.sub(r"<[^>]+>", " ", title_html)
     title_plain = html_lib.unescape(re.sub(r"\s+", " ", title_plain).strip())
 
@@ -271,6 +275,13 @@ def main():
             blocks.append(split_block(u["id"], idx, page_no, runner, cls_list, block_html))
 
         unit_obj = {k: v for k, v in u.items() if k != "htmlFile"}
+        pdf_abs = os.path.join(ROOT, u["pdfUrl"].replace("/", os.sep))
+        if os.path.exists(pdf_abs):
+            pdf_bytes = open(pdf_abs, "rb").read()
+            pages = len(re.findall(rb"/Type\s*/Page\b(?!s)", pdf_bytes))
+            if pages > 0:
+                unit_obj["pdfPages"] = pages
+            unit_obj["pdfSize"] = f"{round(len(pdf_bytes) / 1024)} KB"
         unit_obj["blocksCount"] = len(blocks)
         unit_obj["sheetPages"] = ext.current_page_no
         unit_obj["blocks"] = blocks

@@ -4004,8 +4004,12 @@ var app = (function () {
       if (currentFilter === "todo" && doneMap[b.id]) return false;
       var q = currentSearch.trim().toLowerCase();
       if (q) {
-        var hay = (b.title + " " + b.section + " " + b.snippet).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
+        if (b._searchText == null) {
+          var tmp = document.createElement("div");
+          tmp.innerHTML = b.bodyHtml || "";
+          b._searchText = (b.title + " " + b.section + " " + (tmp.textContent || b.snippet || "")).toLowerCase();
+        }
+        if (b._searchText.indexOf(q) === -1) return false;
       }
       return true;
     }
@@ -4098,7 +4102,7 @@ var app = (function () {
       { id: "todo", label: "☐ Unswept" }
     ];
 
-    var pagePillsHtml = '<button type="button" class="rev-page-pill is-active" data-page="all">All 6 Pages</button>' +
+    var pagePillsHtml = '<button type="button" class="rev-page-pill is-active" data-page="all">All ' + pageOrder.length + ' Pages</button>' +
       pageOrder.map(function (pg) {
         return '<button type="button" class="rev-page-pill" data-page="' + pg + '">P' + pg + ' · ' + esc(shorten(pageLabelMap[pg], 22)) + '</button>';
       }).join("");
