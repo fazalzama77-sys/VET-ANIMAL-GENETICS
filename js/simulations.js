@@ -294,7 +294,7 @@ window.simEngine = (function () {
   }
 
   function roundRect(ctx, x, y, w, h, r) {
-    r = Math.min(r, w / 2, h / 2);
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
     ctx.beginPath();
     ctx.moveTo(x + r, y);
     ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -304,10 +304,90 @@ window.simEngine = (function () {
     ctx.closePath();
   }
 
+  function drawArrow(ctx, x1, y1, x2, y2, color, width, headLen) {
+    var hl = headLen || 9;
+    var ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width || 2.5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2 - Math.cos(ang) * (hl * 0.6), y2 - Math.sin(ang) * (hl * 0.6));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - Math.PI / 6), y2 - hl * Math.sin(ang - Math.PI / 6));
+    ctx.lineTo(x2 - hl * Math.cos(ang + Math.PI / 6), y2 - hl * Math.sin(ang + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBadge(ctx, x, y, text, bg, fg, align) {
+    ctx.save();
+    ctx.font = "700 11px sans-serif";
+    var tw = ctx.measureText(text).width;
+    var bw = tw + 16, bh = 22;
+    var bx = align === "left" ? x : (align === "right" ? x - bw : x - bw / 2);
+    var by = y - bh / 2;
+    roundRect(ctx, bx, by, bw, bh, 11);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.fillStyle = fg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, bx + bw / 2, y + 0.5);
+    ctx.restore();
+    return { x: bx, y: by, w: bw, h: bh };
+  }
+
+  function drawCard(ctx, x, y, w, h, r, bg, stroke, lw) {
+    ctx.save();
+    roundRect(ctx, x, y, w, h, r || 10);
+    if (bg) { ctx.fillStyle = bg; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1.5; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function wrapText(ctx, text, x, y, maxW, lineH, maxLines) {
+    var words = String(text || "").split(/\s+/);
+    var line = "", lines = [];
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines) lines = lines.slice(0, maxLines);
+    for (var j = 0; j < lines.length; j++) {
+      ctx.fillText(lines[j], x, y + j * lineH);
+    }
+    return lines.length;
+  }
+
   function escHtml(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function getLockedMap() {
+    try { return JSON.parse(localStorage.getItem("vgen-sim-locks") || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function isTopicLocked(id) { return !!getLockedMap()[id]; }
+  function markTopicLocked(id) {
+    try {
+      var m = getLockedMap();
+      m[id] = Date.now();
+      localStorage.setItem("vgen-sim-locks", JSON.stringify(m));
+    } catch (e) {}
   }
 
   /* ============================================================
@@ -321,10 +401,11 @@ window.simEngine = (function () {
     }
   }
 
-  function buildLabDOM(cfg, isModal) {
+  function buildLabDOM(topicId, cfg, isModal) {
     var hasSteps = cfg.steps && cfg.steps.length > 0;
     var hasControls = cfg.controls && cfg.controls.length > 0;
     var is3D = !!cfg.is3D;
+    var locked = isTopicLocked(topicId);
     var idSuffix = isModal ? "-modal" : "";
 
     var controlsHtml = "";
@@ -369,21 +450,26 @@ window.simEngine = (function () {
     var stepsHtml = "";
     if (hasSteps) {
       stepsHtml = '<div class="sim-steps">' +
-        '<span class="sim-steps__label">Guided Steps:</span>' +
-        cfg.steps.map(function (s, idx) {
-          return '<button type="button" class="sim-step-pill' + (idx === 0 ? ' is-active' : '') + '" data-step-idx="' + idx + '">' + (idx + 1) + '. ' + escHtml(s.label || s) + '</button>';
-        }).join("") +
+        '<div class="sim-steps__row">' +
+          '<span class="sim-steps__label">2-Min Story:</span>' +
+          cfg.steps.map(function (s, idx) {
+            return '<button type="button" class="sim-step-pill' + (idx === 0 ? ' is-active' : '') + '" data-step-idx="' + idx + '">' + (idx + 1) + '. ' + escHtml(s.label || s) + '</button>';
+          }).join("") +
+          '<button type="button" class="sim-step-next" data-sim-act="next-step">Next Beat →</button>' +
+        '</div>' +
+        '<div class="sim-story__note" data-sim-story-note hidden></div>' +
       '</div>';
     }
 
-    var hintText = cfg.hint || (is3D ? "Drag to rotate 3D · Scroll to zoom" : "Adjust controls below to explore");
+    var hintText = cfg.hint || (is3D ? "Drag to rotate 3D · Scroll to zoom" : "Interact directly with the visual or controls below");
 
     return '<section class="sim-lab" aria-label="Interactive Visual Lab">' +
       '<div class="sim-lab__header">' +
         '<div class="sim-lab__title-wrap">' +
           '<div class="sim-lab__kicker">' +
-            '<span class="sim-lab__badge">' + (is3D ? '3D INTERACTIVE LAB' : 'INTERACTIVE VISUAL LAB') + '</span>' +
+            '<span class="sim-lab__badge">' + (is3D ? '3D VISUAL MEMORY LAB' : '2-MIN VISUAL LAB') + '</span>' +
             (cfg.tag ? '<span>' + escHtml(cfg.tag) + '</span>' : '') +
+            '<span class="sim-lock-pill" data-sim-lock-pill' + (locked ? '' : ' hidden') + '>✓ Memory Locked</span>' +
           '</div>' +
           '<h3 class="sim-lab__title">' + escHtml(cfg.title) + '</h3>' +
         '</div>' +
@@ -399,16 +485,21 @@ window.simEngine = (function () {
           '</button>' +
         '</div>' +
       '</div>' +
+      '<div class="sim-memory-hook" data-sim-memory-hook hidden>' +
+        '<span class="sim-memory-hook__tag">Mental Picture</span>' +
+        '<span class="sim-memory-hook__text" data-sim-memory-text></span>' +
+      '</div>' +
+      stepsHtml +
       '<div class="sim-lab__stage">' +
         '<canvas class="sim-lab__canvas' + (is3D ? ' sim-lab__canvas--3d' : (cfg.interactiveCanvas ? ' sim-lab__canvas--interactive' : '')) + '"></canvas>' +
         '<div class="sim-lab__hint">' + escHtml(hintText) + '</div>' +
       '</div>' +
       '<div class="sim-readouts" data-sim-readouts></div>' +
       '<div class="sim-bench" data-sim-bench hidden></div>' +
-      stepsHtml +
       controlsHtml +
+      '<div class="sim-challenge' + (locked ? ' is-locked' : '') + '" data-sim-challenge hidden></div>' +
       '<div class="sim-insight">' +
-        '<div class="sim-insight__head">How It Works &amp; Exam Insight</div>' +
+        '<div class="sim-insight__head">How It Works &amp; VCI Exam Insight</div>' +
         '<p class="sim-insight__text" data-sim-insight-text></p>' +
         '<div class="sim-insight__formula" data-sim-insight-formula hidden></div>' +
       '</div>' +
@@ -416,13 +507,18 @@ window.simEngine = (function () {
   }
 
   function createController(container, topicId, cfg, sharedState, isModal) {
-    container.innerHTML = buildLabDOM(cfg, isModal);
+    container.innerHTML = buildLabDOM(topicId, cfg, isModal);
     var root = container.querySelector(".sim-lab");
     var canvas = root.querySelector(".sim-lab__canvas");
     var readoutsEl = root.querySelector("[data-sim-readouts]");
     var benchEl = root.querySelector("[data-sim-bench]");
     var insightTextEl = root.querySelector("[data-sim-insight-text]");
     var insightFormulaEl = root.querySelector("[data-sim-insight-formula]");
+    var memoryHookEl = root.querySelector("[data-sim-memory-hook]");
+    var memoryTextEl = root.querySelector("[data-sim-memory-text]");
+    var storyNoteEl = root.querySelector("[data-sim-story-note]");
+    var challengeEl = root.querySelector("[data-sim-challenge]");
+    var lockPillEl = root.querySelector("[data-sim-lock-pill]");
     var playBtn = root.querySelector('[data-sim-act="play"]');
 
     var st = sharedState || {
@@ -435,6 +531,9 @@ window.simEngine = (function () {
       params: {},
       custom: {}
     };
+
+    var hitRegions = [];
+    var challengeRenderedKey = "";
 
     function initParams() {
       st.params = {};
@@ -458,6 +557,17 @@ window.simEngine = (function () {
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Play</span>';
     }
 
+    function updateStoryNote() {
+      if (!storyNoteEl || !cfg.steps) return;
+      var curStep = cfg.steps[st.step];
+      if (curStep && curStep.note) {
+        storyNoteEl.hidden = false;
+        storyNoteEl.innerHTML = "<b>Beat " + (st.step + 1) + "/" + cfg.steps.length + ":</b> " + curStep.note;
+      } else {
+        storyNoteEl.hidden = true;
+      }
+    }
+
     function syncControlsFromState() {
       (cfg.controls || []).forEach(function (c) {
         var val = st.params[c.id];
@@ -478,6 +588,7 @@ window.simEngine = (function () {
       Array.prototype.forEach.call(root.querySelectorAll(".sim-step-pill"), function (b) {
         b.classList.toggle("is-active", Number(b.getAttribute("data-step-idx")) === st.step);
       });
+      updateStoryNote();
       updatePlayBtn();
     }
 
@@ -498,6 +609,71 @@ window.simEngine = (function () {
       else { benchEl.hidden = true; benchEl.innerHTML = ""; }
     }
 
+    function setMemoryHook(text) {
+      if (!memoryHookEl || !memoryTextEl) return;
+      var hook = text || cfg.memoryHook || "";
+      if (hook) {
+        memoryHookEl.hidden = false;
+        memoryTextEl.innerHTML = hook;
+      } else {
+        memoryHookEl.hidden = true;
+      }
+    }
+
+    function setChallenge(ch) {
+      if (!challengeEl) return;
+      var activeCh = ch || cfg.challenge || null;
+      if (!activeCh || !activeCh.options || !activeCh.options.length) {
+        challengeEl.hidden = true;
+        return;
+      }
+      var key = activeCh.q;
+      if (challengeRenderedKey === key) return;
+      challengeRenderedKey = key;
+      var locked = isTopicLocked(topicId);
+      challengeEl.hidden = false;
+      challengeEl.classList.toggle("is-locked", locked);
+      challengeEl.innerHTML =
+        '<div class="sim-challenge__head">' +
+          '<span class="sim-challenge__kicker">' + (locked ? '✓ MEMORY LOCKED IN' : '⚡ 15-SECOND MEMORY LOCK') + '</span>' +
+        '</div>' +
+        '<p class="sim-challenge__q">' + escHtml(activeCh.q) + '</p>' +
+        '<div class="sim-challenge__opts">' +
+          activeCh.options.map(function (opt, idx) {
+            return '<button type="button" class="sim-challenge__opt" data-ch-idx="' + idx + '">' + escHtml(opt.label) + '</button>';
+          }).join("") +
+        '</div>' +
+        '<div class="sim-challenge__fb" data-ch-fb hidden></div>';
+
+      var optsWrap = challengeEl.querySelector(".sim-challenge__opts");
+      var fbEl = challengeEl.querySelector("[data-ch-fb]");
+      var kickerEl = challengeEl.querySelector(".sim-challenge__kicker");
+      optsWrap.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-ch-idx]");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-ch-idx"));
+        var opt = activeCh.options[idx];
+        if (!opt) return;
+        Array.prototype.forEach.call(optsWrap.querySelectorAll(".sim-challenge__opt"), function (b) {
+          b.classList.remove("is-wrong", "is-correct");
+        });
+        fbEl.hidden = false;
+        if (opt.correct) {
+          btn.classList.add("is-correct");
+          challengeEl.classList.add("is-locked");
+          if (kickerEl) kickerEl.textContent = "✓ MEMORY LOCKED IN";
+          if (lockPillEl) lockPillEl.hidden = false;
+          markTopicLocked(topicId);
+          fbEl.className = "sim-challenge__fb is-ok";
+          fbEl.innerHTML = "✓ Spot on! " + (opt.explain || activeCh.explain || "Locked into long-term memory.");
+        } else {
+          btn.classList.add("is-wrong");
+          fbEl.className = "sim-challenge__fb is-err";
+          fbEl.innerHTML = "Not quite — look closely at the visual above! " + (opt.explain || "");
+        }
+      });
+    }
+
     function setInsight(text, formula) {
       if (insightTextEl) insightTextEl.innerHTML = text || cfg.insight || "";
       if (insightFormulaEl) {
@@ -516,15 +692,21 @@ window.simEngine = (function () {
       if (destroyed) return;
       var dim = setupCanvas(canvas);
       var P = getPalette();
+      hitRegions = [];
       drawBg(dim.ctx, dim.w, dim.h, P);
       if (rendererFn) {
         var out = rendererFn({
           ctx: dim.ctx, w: dim.w, h: dim.h, P: P, state: st, cfg: cfg, math: math,
-          drawAxes: drawAxes, roundRect: roundRect, escHtml: escHtml
+          drawAxes: drawAxes, roundRect: roundRect, drawArrow: drawArrow,
+          drawBadge: drawBadge, drawCard: drawCard, wrapText: wrapText,
+          escHtml: escHtml,
+          addHit: function (r) { hitRegions.push(r); }
         });
         if (out) {
           if (out.readouts) setReadouts(out.readouts);
           if (out.bench !== undefined) setBench(out.bench);
+          setMemoryHook(out.memoryHook);
+          setChallenge(out.challenge);
           if (out.insight !== undefined || out.formula !== undefined) {
             setInsight(out.insight, out.formula);
           }
@@ -577,14 +759,19 @@ window.simEngine = (function () {
       });
     });
 
+    function goToStep(idx) {
+      if (!cfg.steps || !cfg.steps.length) return;
+      st.step = ((idx % cfg.steps.length) + cfg.steps.length) % cfg.steps.length;
+      if (cfg.steps[st.step] && cfg.steps[st.step].apply) {
+        cfg.steps[st.step].apply(st);
+      }
+      syncControlsFromState();
+      renderFrame();
+    }
+
     Array.prototype.forEach.call(root.querySelectorAll("[data-step-idx]"), function (btn) {
       btn.addEventListener("click", function () {
-        st.step = Number(btn.getAttribute("data-step-idx"));
-        if (cfg.steps && cfg.steps[st.step] && cfg.steps[st.step].apply) {
-          cfg.steps[st.step].apply(st);
-        }
-        syncControlsFromState();
-        renderFrame();
+        goToStep(Number(btn.getAttribute("data-step-idx")));
       });
     });
 
@@ -596,6 +783,8 @@ window.simEngine = (function () {
         st.playing = !st.playing;
         updatePlayBtn();
         if (st.playing) startLoop();
+      } else if (act === "next-step") {
+        goToStep(st.step + 1);
       } else if (act === "reset") {
         st.t = 0;
         st.step = 0;
@@ -620,8 +809,28 @@ window.simEngine = (function () {
       return { x: cx - rect.left, y: cy - rect.top, w: rect.width, h: rect.height };
     }
 
+    function hitTest(pos) {
+      for (var i = hitRegions.length - 1; i >= 0; i--) {
+        var r = hitRegions[i];
+        if (r.r != null) {
+          var dx = pos.x - r.cx, dy = pos.y - r.cy;
+          if (dx * dx + dy * dy <= r.r * r.r) return r;
+        } else if (pos.x >= r.x && pos.x <= r.x + r.w && pos.y >= r.y && pos.y <= r.y + r.h) {
+          return r;
+        }
+      }
+      return null;
+    }
+
     function onDown(ev) {
       var pos = getCanvasPos(ev);
+      var hit = hitTest(pos);
+      if (hit && hit.onClick) {
+        hit.onClick(st, cfg, math);
+        syncControlsFromState();
+        renderFrame();
+        return;
+      }
       if (cfg.is3D) {
         dragging = true;
         lastPointer = pos;
@@ -634,8 +843,13 @@ window.simEngine = (function () {
     }
 
     function onMove(ev) {
-      if (!dragging) return;
       var pos = getCanvasPos(ev);
+      if (!dragging) {
+        if (!cfg.is3D && hitRegions.length) {
+          canvas.style.cursor = hitTest(pos) ? "pointer" : (cfg.interactiveCanvas ? "crosshair" : "default");
+        }
+        return;
+      }
       if (cfg.is3D) {
         ev.preventDefault();
         st.rotY += (pos.x - lastPointer.x) * 0.01;
@@ -659,8 +873,10 @@ window.simEngine = (function () {
       renderFrame();
     }
 
+    function onWinMove(ev) { if (dragging) onMove(ev); }
     canvas.addEventListener("mousedown", onDown);
-    window.addEventListener("mousemove", onMove);
+    canvas.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onWinMove);
     window.addEventListener("mouseup", onUp);
     canvas.addEventListener("touchstart", onDown, { passive: true });
     canvas.addEventListener("touchmove", onMove, { passive: false });
@@ -681,7 +897,7 @@ window.simEngine = (function () {
       destroy: function () {
         destroyed = true;
         if (rafId) cancelAnimationFrame(rafId);
-        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mousemove", onWinMove);
         window.removeEventListener("mouseup", onUp);
         window.removeEventListener("touchend", onUp);
         window.removeEventListener("resize", onResize);
