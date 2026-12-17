@@ -251,7 +251,7 @@
         });
       }
       if (chart === "hist") {
-        env.drawBadge(ctx, pad.l + 2.5 * stepW, pad.t + 16, "Histogram finds MODE graphically!", P.purple, P.textInvert, "center");
+        env.drawBadge(ctx, w - 24, 22, "Histogram finds MODE graphically!", P.purple, P.textInvert, "right");
       }
     }
 

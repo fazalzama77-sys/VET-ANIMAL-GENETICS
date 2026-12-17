@@ -402,15 +402,32 @@ window.simEngine = (function () {
   }
 
   function buildLabDOM(topicId, cfg, isModal) {
-    var hasSteps = cfg.steps && cfg.steps.length > 0;
-    var hasControls = cfg.controls && cfg.controls.length > 0;
+    var hasSteps = !!(cfg.steps && cfg.steps.length > 0);
+    var controls = cfg.controls || [];
+    var hasControls = controls.length > 0;
+    var hasSliders = controls.some(function (c) { return c.type === "slider"; });
+    var hasChallenge = !!(cfg.challenge && cfg.challenge.options && cfg.challenge.options.length > 0);
     var is3D = !!cfg.is3D;
     var locked = isTopicLocked(topicId);
     var idSuffix = isModal ? "-modal" : "";
 
+    // Smart deduplication: show ONE clean control layer — never both duplicate steps AND duplicate toggles!
+    // Show preset pills ONLY when there are steps AND (no controls OR sliders exist that benefit from 1-click presets).
+    var showStepPills = hasSteps && (!hasControls || hasSliders);
+
+    var quickPillsHtml = "";
+    if (showStepPills) {
+      quickPillsHtml = '<div class="sim-quick-bar">' +
+        '<span class="sim-quick-bar__lbl">Try:</span>' +
+        cfg.steps.map(function (s, idx) {
+          return '<button type="button" class="sim-quick-pill' + (idx === 0 ? ' is-active' : '') + '" data-step-idx="' + idx + '">' + (idx + 1) + '. ' + escHtml(s.label || s) + '</button>';
+        }).join("") +
+      '</div>';
+    }
+
     var controlsHtml = "";
     if (hasControls) {
-      controlsHtml = '<div class="sim-controls">' + cfg.controls.map(function (c) {
+      controlsHtml = '<div class="sim-controls">' + controls.map(function (c) {
         var domId = "sim-ctrl-" + escHtml(c.id) + idSuffix;
         if (c.type === "slider") {
           return '<div class="sim-control">' +
@@ -447,61 +464,51 @@ window.simEngine = (function () {
       }).join("") + '</div>';
     }
 
-    var stepsHtml = "";
-    if (hasSteps) {
-      stepsHtml = '<div class="sim-steps">' +
-        '<div class="sim-steps__row">' +
-          '<span class="sim-steps__label">2-Min Story:</span>' +
-          cfg.steps.map(function (s, idx) {
-            return '<button type="button" class="sim-step-pill' + (idx === 0 ? ' is-active' : '') + '" data-step-idx="' + idx + '">' + (idx + 1) + '. ' + escHtml(s.label || s) + '</button>';
-          }).join("") +
-          '<button type="button" class="sim-step-next" data-sim-act="next-step">Next Beat →</button>' +
-        '</div>' +
-        '<div class="sim-story__note" data-sim-story-note hidden></div>' +
-      '</div>';
-    }
-
-    var hintText = cfg.hint || (is3D ? "Drag to rotate 3D · Scroll to zoom" : "Interact directly with the visual or controls below");
+    var stageTipText = is3D ? "🔄 Drag to spin 3D" : (cfg.interactiveCanvas ? "👆 Drag / tap on picture" : "");
 
     return '<section class="sim-lab" aria-label="Interactive Visual Lab">' +
       '<div class="sim-lab__header">' +
         '<div class="sim-lab__title-wrap">' +
-          '<div class="sim-lab__kicker">' +
-            '<span class="sim-lab__badge">' + (is3D ? '3D VISUAL MEMORY LAB' : '2-MIN VISUAL LAB') + '</span>' +
-            (cfg.tag ? '<span>' + escHtml(cfg.tag) + '</span>' : '') +
-            '<span class="sim-lock-pill" data-sim-lock-pill' + (locked ? '' : ' hidden') + '>✓ Memory Locked</span>' +
-          '</div>' +
+          '<span class="sim-lab__badge">' + (is3D ? '🧊 3D Interactive Lab' : '✨ Interactive Lab') + '</span>' +
           '<h3 class="sim-lab__title">' + escHtml(cfg.title) + '</h3>' +
+          '<span class="sim-lock-pill" data-sim-lock-pill' + (locked ? '' : ' hidden') + '>🏆 Mastered!</span>' +
         '</div>' +
         '<div class="sim-lab__actions">' +
           (cfg.animated !== false ? '<button type="button" class="sim-btn sim-btn--primary" data-sim-act="play">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Play</span></button>' : '') +
-          '<button type="button" class="sim-btn" data-sim-act="reset">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>' +
-          '<button type="button" class="sim-btn" data-sim-act="' + (isModal ? 'close-modal' : 'expand') + '">' +
+          '<button type="button" class="sim-btn" data-sim-act="reset" title="Start Over">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Start Over</span></button>' +
+          '<button type="button" class="sim-btn" data-sim-act="' + (isModal ? 'close-modal' : 'expand') + '" title="' + (isModal ? 'Close' : 'Big Screen') + '">' +
             (isModal
               ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Close</span>'
-              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Expand</span>') +
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Big Screen</span>') +
           '</button>' +
         '</div>' +
       '</div>' +
-      '<div class="sim-memory-hook" data-sim-memory-hook hidden>' +
-        '<span class="sim-memory-hook__tag">Mental Picture</span>' +
-        '<span class="sim-memory-hook__text" data-sim-memory-text></span>' +
-      '</div>' +
-      stepsHtml +
       '<div class="sim-lab__stage">' +
         '<canvas class="sim-lab__canvas' + (is3D ? ' sim-lab__canvas--3d' : (cfg.interactiveCanvas ? ' sim-lab__canvas--interactive' : '')) + '"></canvas>' +
-        '<div class="sim-lab__hint">' + escHtml(hintText) + '</div>' +
+        (stageTipText ? '<div class="sim-stage-tip" data-sim-stage-tip>' + stageTipText + '</div>' : '') +
       '</div>' +
+      '<div class="sim-caption" data-sim-caption hidden>' +
+        '<span class="sim-caption__ico" aria-hidden="true">💡</span>' +
+        '<span class="sim-caption__body" data-sim-caption-body></span>' +
+      '</div>' +
+      quickPillsHtml +
+      controlsHtml +
       '<div class="sim-readouts" data-sim-readouts></div>' +
       '<div class="sim-bench" data-sim-bench hidden></div>' +
-      controlsHtml +
-      '<div class="sim-challenge' + (locked ? ' is-locked' : '') + '" data-sim-challenge hidden></div>' +
-      '<div class="sim-insight">' +
-        '<div class="sim-insight__head">How It Works &amp; VCI Exam Insight</div>' +
-        '<p class="sim-insight__text" data-sim-insight-text></p>' +
-        '<div class="sim-insight__formula" data-sim-insight-formula hidden></div>' +
+      '<div class="sim-foot">' +
+        '<div class="sim-foot__group">' +
+          (hasChallenge ? '<button type="button" class="sim-foot-btn ' + (locked ? 'sim-foot-btn--done' : 'sim-foot-btn--quiz') + '" data-sim-pop="check">' + (locked ? '🏆 Quiz Mastered!' : '🎯 Quick Fun Quiz (1 Q)') + '</button>' : '') +
+          '<button type="button" class="sim-foot-btn" data-sim-pop="formula">📘 Simple Notes &amp; Formula</button>' +
+        '</div>' +
+      '</div>' +
+      (hasChallenge ? '<div class="sim-pop" data-sim-pop-panel="check" hidden><div class="sim-challenge' + (locked ? ' is-locked' : '') + '" data-sim-challenge></div></div>' : '') +
+      '<div class="sim-pop" data-sim-pop-panel="formula" hidden>' +
+        '<div class="sim-insight">' +
+          '<p class="sim-insight__text" data-sim-insight-text></p>' +
+          '<div class="sim-insight__formula" data-sim-insight-formula hidden></div>' +
+        '</div>' +
       '</div>' +
     '</section>';
   }
@@ -514,17 +521,27 @@ window.simEngine = (function () {
     var benchEl = root.querySelector("[data-sim-bench]");
     var insightTextEl = root.querySelector("[data-sim-insight-text]");
     var insightFormulaEl = root.querySelector("[data-sim-insight-formula]");
-    var memoryHookEl = root.querySelector("[data-sim-memory-hook]");
-    var memoryTextEl = root.querySelector("[data-sim-memory-text]");
-    var storyNoteEl = root.querySelector("[data-sim-story-note]");
+    var captionEl = root.querySelector("[data-sim-caption]");
+    var captionBodyEl = root.querySelector("[data-sim-caption-body]");
+    var stageTipEl = root.querySelector("[data-sim-stage-tip]");
     var challengeEl = root.querySelector("[data-sim-challenge]");
     var lockPillEl = root.querySelector("[data-sim-lock-pill]");
     var playBtn = root.querySelector('[data-sim-act="play"]');
+
+    function paintSliderFill(inp) {
+      if (!inp || inp.type !== "range") return;
+      var mn = parseFloat(inp.min) || 0, mx = parseFloat(inp.max) || 100, v = parseFloat(inp.value) || 0;
+      var pct = Math.max(0, Math.min(100, ((v - mn) / Math.max(0.0001, mx - mn)) * 100));
+      inp.style.background = "linear-gradient(90deg, var(--accent) 0%, var(--accent) " + pct.toFixed(1) + "%, var(--bg-alt) " + pct.toFixed(1) + "%, var(--bg-alt) 100%)";
+    }
+
+    var hasSteps = !!(cfg.steps && cfg.steps.length > 0);
 
     var st = sharedState || {
       playing: !!(cfg.autoPlay && cfg.animated !== false),
       t: 0,
       step: 0,
+      openPop: "",
       rotX: cfg.rotX != null ? cfg.rotX : 0.35,
       rotY: cfg.rotY != null ? cfg.rotY : 0.55,
       zoom: 1,
@@ -550,6 +567,16 @@ window.simEngine = (function () {
     var dragging = false;
     var lastPointer = { x: 0, y: 0 };
 
+    function setPop(popId) {
+      st.openPop = (st.openPop === popId) ? "" : popId;
+      Array.prototype.forEach.call(root.querySelectorAll("[data-sim-pop]"), function (b) {
+        b.classList.toggle("is-open", b.getAttribute("data-sim-pop") === st.openPop);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll("[data-sim-pop-panel]"), function (p) {
+        p.hidden = (p.getAttribute("data-sim-pop-panel") !== st.openPop);
+      });
+    }
+
     function updatePlayBtn() {
       if (!playBtn) return;
       playBtn.innerHTML = st.playing
@@ -557,14 +584,18 @@ window.simEngine = (function () {
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Play</span>';
     }
 
-    function updateStoryNote() {
-      if (!storyNoteEl || !cfg.steps) return;
-      var curStep = cfg.steps[st.step];
-      if (curStep && curStep.note) {
-        storyNoteEl.hidden = false;
-        storyNoteEl.innerHTML = "<b>Beat " + (st.step + 1) + "/" + cfg.steps.length + ":</b> " + curStep.note;
+    function updateCaption(dynamicHook) {
+      if (!captionEl) return;
+      var text = dynamicHook || cfg.memoryHook || "";
+      if (hasSteps && cfg.steps[st.step] && cfg.steps[st.step].note && st.custom._stepClicked) {
+        text = cfg.steps[st.step].note;
+      }
+      if (text) {
+        captionEl.hidden = false;
+        if (captionBodyEl) captionBodyEl.innerHTML = text;
+        else captionEl.innerHTML = text;
       } else {
-        storyNoteEl.hidden = true;
+        captionEl.hidden = true;
       }
     }
 
@@ -573,7 +604,7 @@ window.simEngine = (function () {
         var val = st.params[c.id];
         if (c.type === "slider" || c.type === "select") {
           var inp = root.querySelector('[data-ctrl="' + c.id + '"]');
-          if (inp) inp.value = val;
+          if (inp) { inp.value = val; paintSliderFill(inp); }
           var badge = root.querySelector('[data-val-for="' + c.id + '"]');
           if (badge) badge.textContent = c.format ? c.format(val) : val;
         } else if (c.type === "toggle") {
@@ -585,20 +616,21 @@ window.simEngine = (function () {
           }
         }
       });
-      Array.prototype.forEach.call(root.querySelectorAll(".sim-step-pill"), function (b) {
+      Array.prototype.forEach.call(root.querySelectorAll(".sim-quick-pill"), function (b) {
         b.classList.toggle("is-active", Number(b.getAttribute("data-step-idx")) === st.step);
       });
-      updateStoryNote();
+      updateCaption();
       updatePlayBtn();
     }
 
     function setReadouts(items) {
       if (!readoutsEl) return;
-      readoutsEl.innerHTML = (items || []).map(function (r) {
+      if (!items || !items.length) { readoutsEl.hidden = true; return; }
+      readoutsEl.hidden = false;
+      readoutsEl.innerHTML = items.slice(0, 4).map(function (r) {
         return '<div class="sim-readout' + (r.tone ? ' sim-readout--' + r.tone : '') + '">' +
-          '<span class="sim-readout__label">' + escHtml(r.label) + '</span>' +
+          '<span class="sim-readout__label">' + escHtml(r.label) + ':</span>' +
           '<span class="sim-readout__value">' + escHtml(r.value) + '</span>' +
-          (r.sub ? '<span class="sim-readout__sub">' + escHtml(r.sub) + '</span>' : '') +
         '</div>';
       }).join("");
     }
@@ -609,34 +641,16 @@ window.simEngine = (function () {
       else { benchEl.hidden = true; benchEl.innerHTML = ""; }
     }
 
-    function setMemoryHook(text) {
-      if (!memoryHookEl || !memoryTextEl) return;
-      var hook = text || cfg.memoryHook || "";
-      if (hook) {
-        memoryHookEl.hidden = false;
-        memoryTextEl.innerHTML = hook;
-      } else {
-        memoryHookEl.hidden = true;
-      }
-    }
-
     function setChallenge(ch) {
       if (!challengeEl) return;
       var activeCh = ch || cfg.challenge || null;
-      if (!activeCh || !activeCh.options || !activeCh.options.length) {
-        challengeEl.hidden = true;
-        return;
-      }
+      if (!activeCh || !activeCh.options || !activeCh.options.length) return;
       var key = activeCh.q;
       if (challengeRenderedKey === key) return;
       challengeRenderedKey = key;
       var locked = isTopicLocked(topicId);
-      challengeEl.hidden = false;
       challengeEl.classList.toggle("is-locked", locked);
       challengeEl.innerHTML =
-        '<div class="sim-challenge__head">' +
-          '<span class="sim-challenge__kicker">' + (locked ? '✓ MEMORY LOCKED IN' : '⚡ 15-SECOND MEMORY LOCK') + '</span>' +
-        '</div>' +
         '<p class="sim-challenge__q">' + escHtml(activeCh.q) + '</p>' +
         '<div class="sim-challenge__opts">' +
           activeCh.options.map(function (opt, idx) {
@@ -647,7 +661,6 @@ window.simEngine = (function () {
 
       var optsWrap = challengeEl.querySelector(".sim-challenge__opts");
       var fbEl = challengeEl.querySelector("[data-ch-fb]");
-      var kickerEl = challengeEl.querySelector(".sim-challenge__kicker");
       optsWrap.addEventListener("click", function (e) {
         var btn = e.target.closest("[data-ch-idx]");
         if (!btn) return;
@@ -661,15 +674,20 @@ window.simEngine = (function () {
         if (opt.correct) {
           btn.classList.add("is-correct");
           challengeEl.classList.add("is-locked");
-          if (kickerEl) kickerEl.textContent = "✓ MEMORY LOCKED IN";
           if (lockPillEl) lockPillEl.hidden = false;
+          var popBtn = root.querySelector('[data-sim-pop="check"]');
+          if (popBtn) {
+            popBtn.classList.remove("sim-foot-btn--quiz");
+            popBtn.classList.add("sim-foot-btn--done");
+            popBtn.textContent = "🏆 Quiz Mastered!";
+          }
           markTopicLocked(topicId);
           fbEl.className = "sim-challenge__fb is-ok";
-          fbEl.innerHTML = "✓ Spot on! " + (opt.explain || activeCh.explain || "Locked into long-term memory.");
+          fbEl.innerHTML = "🎉 Boom! You nailed it! " + (opt.explain || activeCh.explain || "");
         } else {
           btn.classList.add("is-wrong");
           fbEl.className = "sim-challenge__fb is-err";
-          fbEl.innerHTML = "Not quite — look closely at the visual above! " + (opt.explain || "");
+          fbEl.innerHTML = "Almost! Look at the picture above and try one more time 😊 " + (opt.explain || "");
         }
       });
     }
@@ -705,7 +723,7 @@ window.simEngine = (function () {
         if (out) {
           if (out.readouts) setReadouts(out.readouts);
           if (out.bench !== undefined) setBench(out.bench);
-          setMemoryHook(out.memoryHook);
+          updateCaption(out.memoryHook);
           setChallenge(out.challenge);
           if (out.insight !== undefined || out.formula !== undefined) {
             setInsight(out.insight, out.formula);
@@ -742,6 +760,8 @@ window.simEngine = (function () {
       inp.addEventListener("input", function () {
         var val = ctrlDef && ctrlDef.type === "slider" ? parseFloat(inp.value) : inp.value;
         st.params[id] = val;
+        st.custom._stepClicked = false;
+        paintSliderFill(inp);
         var badge = root.querySelector('[data-val-for="' + id + '"]');
         if (badge) badge.textContent = ctrlDef && ctrlDef.format ? ctrlDef.format(val) : val;
         renderFrame();
@@ -754,14 +774,16 @@ window.simEngine = (function () {
         var btn = e.target.closest(".sim-toggle-pill");
         if (!btn) return;
         st.params[id] = btn.getAttribute("data-val");
+        st.custom._stepClicked = false;
         syncControlsFromState();
         renderFrame();
       });
     });
 
     function goToStep(idx) {
-      if (!cfg.steps || !cfg.steps.length) return;
-      st.step = ((idx % cfg.steps.length) + cfg.steps.length) % cfg.steps.length;
+      if (!hasSteps) return;
+      st.step = Math.max(0, Math.min(cfg.steps.length - 1, idx));
+      st.custom._stepClicked = true;
       if (cfg.steps[st.step] && cfg.steps[st.step].apply) {
         cfg.steps[st.step].apply(st);
       }
@@ -769,13 +791,17 @@ window.simEngine = (function () {
       renderFrame();
     }
 
-    Array.prototype.forEach.call(root.querySelectorAll("[data-step-idx]"), function (btn) {
-      btn.addEventListener("click", function () {
-        goToStep(Number(btn.getAttribute("data-step-idx")));
-      });
-    });
-
     root.addEventListener("click", function (e) {
+      var popBtn = e.target.closest("[data-sim-pop]");
+      if (popBtn) {
+        setPop(popBtn.getAttribute("data-sim-pop"));
+        return;
+      }
+      var stepBtn = e.target.closest("[data-step-idx]");
+      if (stepBtn) {
+        goToStep(Number(stepBtn.getAttribute("data-step-idx")));
+        return;
+      }
       var btn = e.target.closest("[data-sim-act]");
       if (!btn) return;
       var act = btn.getAttribute("data-sim-act");
@@ -783,8 +809,6 @@ window.simEngine = (function () {
         st.playing = !st.playing;
         updatePlayBtn();
         if (st.playing) startLoop();
-      } else if (act === "next-step") {
-        goToStep(st.step + 1);
       } else if (act === "reset") {
         st.t = 0;
         st.step = 0;
@@ -823,6 +847,7 @@ window.simEngine = (function () {
     }
 
     function onDown(ev) {
+      if (stageTipEl) stageTipEl.classList.add("is-faded");
       var pos = getCanvasPos(ev);
       var hit = hitTest(pos);
       if (hit && hit.onClick) {

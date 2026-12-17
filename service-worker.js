@@ -1,5 +1,5 @@
 /* Animal Genetics and Breeding Studio offline support. */
-var BUILD_HASH = "f53df9557eebdb1ef46f4a84020d1ed0781838e69c8b391b53040f7916550b9e";
+var BUILD_HASH = "51c663cb86ff264e022f6a51eea6b1a7e33f96fcfb13c2ed5f12b350cd8a15dc";
 var CACHE_PREFIX = "vgen:" + self.registration.scope + ":";
 var CACHE_NAME = CACHE_PREFIX + BUILD_HASH;
 var SCOPE_URL = new URL(self.registration.scope);

@@ -770,10 +770,16 @@
         ctx.fillText(t.sub, cx, t.y + 52);
       });
 
-      // Downward arrows (Males/Semen)
-      env.drawArrow(ctx, cx - 28, 128, cx - 28, 150, P.blue, 3.5);
-      env.drawArrow(ctx, cx - 28, 228, cx - 28, 250, P.blue, 3.5);
-      env.drawBadge(ctx, cx - 125, 190, "↓ Elite Bulls / Semen", P.blue, P.textInvert, "center");
+      // Downward arrows (Males/Semen) — cleanly placed on left flank (zero overlap!)
+      ctx.save();
+      ctx.strokeStyle = P.blue; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - w * 0.18, 92);
+      ctx.quadraticCurveTo(cx - w * 0.42, 175, cx - w * 0.32, 250);
+      ctx.stroke();
+      ctx.restore();
+      env.drawArrow(ctx, cx - w * 0.34, 236, cx - w * 0.315, 252, P.blue, 3.5, 10);
+      env.drawBadge(ctx, cx - w * 0.35, 168, "↓ Elite Bulls / Semen", P.blue, P.textInvert, "center");
 
       if (isOpen) {
         // Upward glowing arrow (Top Base Females -> Nucleus!)
