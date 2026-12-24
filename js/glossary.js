@@ -4005,10 +4005,17 @@ const glossary = {
         return this._sortedTerms;
     },
 
-    decorate(rootElement) {
+    decorate(rootElement, onRemoveHighlight) {
         if (!rootElement) return;
+        this._removeHighlight = onRemoveHighlight;
 
-        const sorted = this.getSortedTerms();
+        // Longest match at each position, including repeated terms in the same sentence.
+        if (!this._termPattern) {
+            const alternatives = this.getSortedTerms().map(key =>
+                key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')
+            );
+            this._termPattern = new RegExp('\\b(?:' + alternatives.join('|') + ')\\b', 'gi');
+        }
         const walker = document.createTreeWalker(
             rootElement,
             NodeFilter.SHOW_TEXT,
@@ -4020,6 +4027,7 @@ const glossary = {
                         const tag = p.tagName.toLowerCase();
                         if (['script', 'style', 'button', 'a', 'input', 'textarea', 'kbd', 'code', 'pre', 'h1', 'h2', 'h3'].includes(tag) ||
                             p.classList.contains('glossary-term') ||
+                            p.classList.contains('block--hl') ||
                             p.classList.contains('kicker') ||
                             p.classList.contains('chip')) {
                             return NodeFilter.FILTER_REJECT;
@@ -4036,27 +4044,23 @@ const glossary = {
         while (curr = walker.nextNode()) textNodes.push(curr);
 
         textNodes.forEach(node => {
-            const original = node.nodeValue;
-            let replaced = false;
-
-            for (const key of sorted) {
-                const escaped = key.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-                const regex = new RegExp(`\\b(${escaped})\\b`, 'i');
-                const match = regex.exec(node.nodeValue);
-
-                if (match) {
-                    const span = document.createElement('span');
-                    const before = node.nodeValue.substring(0, match.index);
-                    const matchedText = match[0];
-                    const after = node.nodeValue.substring(match.index + matchedText.length);
-
-                    span.innerHTML = `${app.esc(before)}<span class="glossary-term" data-term="${key}" tabindex="0" role="button" aria-label="Definition for ${app.esc(matchedText)}">${app.esc(matchedText)}</span>${app.esc(after)}`;
-
-                    node.parentNode.replaceChild(span, node);
-                    replaced = true;
-                    break;
-                }
+            const text = node.nodeValue;
+            const fragment = document.createDocumentFragment();
+            let offset = 0;
+            for (const match of text.matchAll(this._termPattern)) {
+                const term = document.createElement('span');
+                term.className = 'glossary-term';
+                term.dataset.term = match[0].toLowerCase().replace(/\s+/g, ' ');
+                term.tabIndex = 0;
+                term.setAttribute('role', 'button');
+                term.setAttribute('aria-label', 'Definition for ' + match[0]);
+                term.textContent = match[0];
+                fragment.append(text.slice(offset, match.index), term);
+                offset = match.index + match[0].length;
             }
+            if (!offset) return;
+            fragment.append(text.slice(offset));
+            node.replaceWith(fragment);
         });
 
         this.attachTooltips(rootElement);
@@ -4072,9 +4076,10 @@ const glossary = {
         if (this._tip) this._tip.remove();
         this._tip = null;
         this._tipTerm = null;
+        this._pinned = false;
     },
 
-    showTooltip(el) {
+    showTooltip(el, pinned = false) {
         const key = el.dataset.term;
         const data = this.terms[key];
         if (!data) return;
@@ -4099,9 +4104,22 @@ const glossary = {
             </div>
         `;
 
+        const mark = el.querySelector('mark.hl-inline');
+        if (mark && this._removeHighlight) {
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.textContent = 'Remove highlight';
+            remove.addEventListener('click', () => {
+                this.hideTooltip();
+                this._removeHighlight(mark);
+            });
+            tip.querySelector('.glossary-tooltip-foot').appendChild(remove);
+        }
+
         document.body.appendChild(tip);
         this._tip = tip;
         this._tipTerm = el;
+        this._pinned = pinned;
 
         // Place it right above the word (or below when there is no room), in page
         // coordinates so it stays glued to the word instead of jumping to the top.
@@ -4110,7 +4128,10 @@ const glossary = {
         const gap = 8;
 
         let top = rect.top - tipRect.height - gap;
-        if (top < 10) top = rect.bottom + gap;
+        if (top < 10) {
+            const toolbar = document.querySelector('#hl-popup');
+            top = Math.max(rect.bottom, toolbar ? toolbar.getBoundingClientRect().bottom : 0) + gap;
+        }
         let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
         left = Math.max(10, Math.min(left, document.documentElement.clientWidth - tipRect.width - 10));
 
@@ -4120,6 +4141,7 @@ const glossary = {
 
         tip.addEventListener('mouseenter', () => clearTimeout(this._hoverTimer));
         tip.addEventListener('mouseleave', () => this.scheduleHide());
+        tip.addEventListener('mousedown', (e) => e.preventDefault());
         tip.querySelector('.glossary-tooltip-close').addEventListener('click', () => this.hideTooltip());
         tip.querySelector('.glossary-speak-btn').addEventListener('click', () => this.speak(data.term));
         tip.querySelector('.glossary-open-btn').addEventListener('click', () => {
@@ -4129,6 +4151,7 @@ const glossary = {
     },
 
     scheduleHide() {
+        if (this._pinned) return;
         clearTimeout(this._hoverTimer);
         this._hoverTimer = setTimeout(() => this.hideTooltip(), 200);
     },
@@ -4141,7 +4164,8 @@ const glossary = {
             el.dataset.glossBound = '1';
 
             if (hoverCapable) {
-                el.addEventListener('mouseenter', () => {
+                el.addEventListener('mouseenter', (e) => {
+                    if (e.buttons || !window.getSelection().isCollapsed || this._pinned) return;
                     clearTimeout(this._hoverTimer);
                     if (this._tipTerm !== el) this.showTooltip(el);
                 });
@@ -4152,14 +4176,15 @@ const glossary = {
             el.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                if (this._tipTerm === el) this.hideTooltip();
-                else this.showTooltip(el);
+                if (!window.getSelection().isCollapsed) return;
+                if (this._tipTerm === el && this._pinned) this.hideTooltip();
+                else this.showTooltip(el, true);
             });
 
             el.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    this.showTooltip(el);
+                    this.showTooltip(el, true);
                 } else if (e.key === 'Escape') {
                     this.hideTooltip();
                 }
