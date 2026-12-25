@@ -65,7 +65,7 @@
         { id: "dist", type: "toggle", label: "Problem Type", value: "normal", options: [
           { value: "normal", label: "Normal Curve Z" }, { value: "binomial", label: "Binomial" }, { value: "poisson", label: "Poisson" }
         ]},
-        { id: "z", type: "slider", label: "Z-Score Lookup", min: -3.0, max: 3.0, step: 0.05, value: 1.64, format: function (v) { return "Z = " + Number(v).toFixed(2); } }
+        { id: "z", type: "slider", label: "Z-Score Lookup", min: -3.0, max: 3.0, step: 0.01, value: 1.64, format: function (v) { return "Z = " + Number(v).toFixed(2); } }
       ]
     },
     "p1-t06": {
@@ -75,7 +75,7 @@
       memoryHook: "Check your work in practicals: <b>r and slope b ALWAYS share the same sign</b>, and <b>r² = % variance explained</b>!",
       interactiveCanvas: true,
       controls: [
-        { id: "r", type: "slider", label: "Experimental Correlation (r)", min: -0.95, max: 0.98, step: 0.02, value: 0.88, format: function (v) { return "r = " + Number(v).toFixed(2); } }
+        { id: "r", type: "slider", label: "Experimental Correlation (r)", min: -0.95, max: 0.98, step: 0.01, value: 0.88, format: function (v) { return "r = " + Number(v).toFixed(2); } }
       ]
     },
     "p1-t07": {
@@ -318,7 +318,7 @@
       controls: [
         { id: "pA", type: "slider", label: "Parent Breed A Mean", min: 1500, max: 3500, step: 100, value: 2200, format: function (v) { return v + " kg"; } },
         { id: "pB", type: "slider", label: "Parent Breed B Mean", min: 3000, max: 5800, step: 100, value: 4200, format: function (v) { return v + " kg"; } },
-        { id: "f1", type: "slider", label: "Crossbred F1 Mean", min: 2500, max: 5200, step: 50, value: 3680, format: function (v) { return v + " kg"; } }
+        { id: "f1", type: "slider", label: "Crossbred F1 Mean", min: 2500, max: 5200, step: 10, value: 3680, format: function (v) { return v + " kg"; } }
       ]
     },
     "p3-t06": {

@@ -1360,7 +1360,7 @@
     return {
       readouts: [
         { label: "Herd Counts (AA/Aa/aa)", value: D + " / " + H + " / " + R, tone: "accent" },
-        { label: "Gene Freq (p / q)", value: p.toFixed(2) + " / " + q.toFixed(2), tone: "teal" },
+        { label: "Gene Freq (p / q)", value: p.toFixed(3) + " / " + q.toFixed(3), tone: "teal" },
         { label: "HWE Expected (p²/2pq/q²)", value: (p * p * 100).toFixed(0) + "% / " + (2 * p * q * 100).toFixed(0) + "% / " + (q * q * 100).toFixed(0) + "%", tone: "purple" }
       ],
       insight: "<b>Click cows on the left!</b> Notice that an <i>Individual</i> has a fixed genotype (`AA`), while a <i>Population</i> has a <b>Gene Pool</b> of `2N` alleles! On the right parabola, heterozygotes (<b>2pq</b>) can NEVER exceed <b>50% (0.50)</b> under random mating — peaking right at `p = q = 0.5`!",

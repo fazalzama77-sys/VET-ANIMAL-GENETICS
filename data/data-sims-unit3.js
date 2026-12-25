@@ -323,7 +323,7 @@
         ]},
         { id: "pA", type: "slider", label: "Indigenous Breed Mean (P_A)", min: 1500, max: 3500, step: 100, value: 2200, format: function (v) { return v + " kg"; } },
         { id: "pB", type: "slider", label: "Exotic Breed Mean (P_B)", min: 3000, max: 6000, step: 100, value: 4400, format: function (v) { return v + " kg"; } },
-        { id: "f1", type: "slider", label: "F1 Crossbred Mean (F̄₁)", min: 2500, max: 5500, step: 50, value: 3800, format: function (v) { return v + " kg"; } }
+        { id: "f1", type: "slider", label: "F1 Crossbred Mean (F̄₁)", min: 2500, max: 5500, step: 10, value: 3800, format: function (v) { return v + " kg"; } }
       ],
       steps: [
         { label: "Positive Heterosis (+15%)", note: "When F₁ (3800 kg) beats the Mid-Parent average (3300 kg), Heterosis H% = +15.2%!", apply: function (st) { st.params.pA = 2200; st.params.pB = 4400; st.params.f1 = 3800; } },
@@ -542,7 +542,7 @@
       memoryHook: "FAO Red Lines: <b>Critical ≤ 100 ♀</b> · <b>Endangered ≤ 1,000 ♀</b> · Backup = <b>Liquid N₂ at −196°C (NBAGR Cryobank)</b>!",
       animated: false,
       controls: [
-        { id: "females", type: "slider", label: "Breeding Females Census", min: 40, max: 3000, step: 20, value: 450, format: function (v) { return v + " ♀"; } }
+        { id: "females", type: "slider", label: "Breeding Females Census", min: 40, max: 3000, step: 10, value: 450, format: function (v) { return v + " ♀"; } }
       ],
       steps: [
         { label: "Critical (<100 ♀)", note: "Emergency! Breed faces imminent extinction — freeze semen/embryos at −196°C immediately!", apply: function (st) { st.params.females = 80; } },

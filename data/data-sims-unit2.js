@@ -590,7 +590,7 @@
         { id: "s", type: "slider", label: "Selection Intensity (s)", min: 0, max: 0.8, step: 0.05, value: 0.3, format: function (v) { return "s = " + Number(v).toFixed(2); } },
         { id: "m", type: "slider", label: "Migration Rate (m)", min: 0, max: 0.25, step: 0.01, value: 0.0, format: function (v) { return "m = " + Number(v).toFixed(2); } },
         { id: "mu", type: "slider", label: "Mutation Rate (μ)", min: 0, max: 0.05, step: 0.005, value: 0.0, format: function (v) { return "μ = " + Number(v).toFixed(3); } },
-        { id: "ne", type: "slider", label: "Effective Herd Size (Nₑ)", min: 15, max: 500, step: 15, value: 50, format: function (v) { return "Nₑ = " + v; } }
+        { id: "ne", type: "slider", label: "Effective Herd Size (Nₑ)", min: 15, max: 500, step: 5, value: 50, format: function (v) { return "Nₑ = " + v; } }
       ],
       steps: [
         { label: "Recessive Hides in Aa!", note: "Selection against aa slows drastically at low q because almost all 'a' alleles hide silently inside healthy Aa carriers!", apply: function (st) { st.params.selMode = "rec"; st.params.s = 0.5; st.params.m = 0; st.params.mu = 0; st.params.ne = 500; } },

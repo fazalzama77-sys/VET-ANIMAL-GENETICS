@@ -797,3 +797,55 @@
     height: 340px;
   }
 }
+
+/* Guided labs */
+.sim-lab [hidden] { display: none !important; }
+.sim-lab > * { flex-shrink: 0; min-width: 0; }
+.sim-lab__title { flex-basis: 100%; text-wrap: pretty; }
+.sim-guide, .sim-tools, .sim-guide__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.sim-guide, .sim-tools {
+  justify-content: space-between;
+  padding: var(--s4);
+  flex-wrap: wrap;
+}
+.sim-guide { background: var(--accent-soft); color: var(--text); }
+.sim-guide__copy { flex: 1 1 350px; font-size: 15px; line-height: 1.5; }
+.sim-guide__copy strong { display: block; color: var(--accent); font-size: 13px; margin-bottom: var(--s1); }
+.sim-guide__nav { margin-left: auto; }
+.sim-lab .sim-btn, .sim-toggle-pill, .sim-foot-btn { min-height: 42px; font-size: 13px; }
+.sim-guide__nav .sim-btn { min-height: 46px; padding-inline: var(--s4); font-size: 15px; }
+.sim-btn:disabled { opacity: .5; cursor: default; }
+.sim-tools { font-size: 13px; padding-block: var(--s2); color: var(--text-muted); }
+.sim-tools span { flex: 1 1 120px; }
+.sim-lab { container-type: inline-size; }
+.sim-lab__stage { overflow-x: auto; }
+.sim-lab .sim-lab__canvas { height: auto; aspect-ratio: 820 / 400; max-height: 460px; }
+.sim-lab__stage.is-enlarged .sim-lab__canvas { width: 940px; max-width: none; touch-action: pan-x pan-y; }
+@container (min-width: 820px) {
+  .sim-tools button { display: none; }
+  .sim-lab__stage.is-enlarged .sim-lab__canvas { width: 100%; }
+}
+.sim-lab summary {
+  cursor: pointer;
+  padding: var(--s4);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.sim-lab .sim-readout { min-width: 0; max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; border-radius: var(--r-md); }
+.sim-lab .sim-readouts { padding: var(--s4); }
+.sim-lab .sim-controls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.sim-lab .sim-control, .sim-lab .sim-select { min-width: 0; max-width: 100%; }
+.sim-lab .sim-lab__actions { flex-wrap: wrap; }
+@container (max-width: 480px) {
+  .sim-guide__nav { width: 100%; }
+  .sim-guide__nav .sim-btn--primary { flex: 1; }
+  .sim-lab .sim-readout { flex: 1 1 120px; }
+  .sim-lab .sim-btn { padding-inline: 10px; }
+  .sim-lab .sim-foot-btn { white-space: normal; }
+}

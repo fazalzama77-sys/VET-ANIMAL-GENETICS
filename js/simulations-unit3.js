@@ -857,7 +857,7 @@
       ];
       paths.forEach(function (p) {
         var bw = w * 0.40, bh = 96;
-        env.drawCard(ctx, p.x - bw / 2, p.y - bh / 2, bw, bh, 12, P.surface2, p.col, p.pct >= 25 ? 2.5 : 1.5);
+        env.drawCard(ctx, p.x - bw / 2, p.y - bh / 2, bw, bh, 12, P.surface2, p.col, (st.params.focus === "sires") === (p.id[0] === "S") ? 5 : 1);
         env.drawBadge(ctx, p.x + bw / 2 - 12, p.y - 24, p.pct + "% of ΔG", p.col, P.textInvert, "right");
         ctx.fillStyle = p.col; ctx.font = "700 14px " + P.fontSans; ctx.textAlign = "left";
         ctx.fillText(p.lbl, p.x - bw / 2 + 14, p.y - 20);
@@ -900,7 +900,7 @@
     env.drawArrow(ctx, bL.x + 20, bL.y + 30, f1.x - 30, f1.y - 32, P.blue, 3);
     env.drawArrow(ctx, bLW.x - 20, bLW.y + 30, f1.x + 30, f1.y - 32, P.teal, 3);
 
-    env.drawCard(ctx, f1.x - 110, f1.y - 30, 220, 60, 10, P.purpleLight, P.purple, 2.5);
+    env.drawCard(ctx, f1.x - 110, f1.y - 30, 220, 60, 10, P.purpleLight, P.purple, st.params.focus === "sow" ? 6 : 1);
     ctx.fillStyle = P.purple; ctx.font = "700 13px " + P.fontSans; ctx.fillText("F1 Maternal Sow (L × LW)", f1.x, f1.y - 4);
     ctx.fillStyle = P.text; ctx.font = "700 11px " + P.fontMono; ctx.fillText("100% MATERNAL HETEROSIS!", f1.x, f1.y + 15);
 
@@ -911,7 +911,7 @@
     env.drawArrow(ctx, f1.x + 40, f1.y + 32, mkt.x - 40, mkt.y - 32, P.purple, 3.5);
     env.drawArrow(ctx, bD.x - 20, bD.y + 32, mkt.x + 40, mkt.y - 32, P.coral, 3.5);
 
-    env.drawCard(ctx, mkt.x - 165, mkt.y - 30, 330, 60, 12, P.okSoft, P.sage, 2.5);
+    env.drawCard(ctx, mkt.x - 165, mkt.y - 30, 330, 60, 12, P.okSoft, P.sage, st.params.focus === "market" ? 6 : 1);
     ctx.fillStyle = P.sage; ctx.font = "700 14px " + P.fontSans; ctx.fillText("Commercial Market Pigs (All Slaughtered)", mkt.x, mkt.y - 4);
     ctx.fillStyle = P.text; ctx.font = "700 11px " + P.fontMono; ctx.fillText("100% Individual H + 100% Maternal H + Breed Complementarity!", mkt.x, mkt.y + 16);
 

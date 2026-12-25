@@ -1,5 +1,5 @@
 /* Animal Genetics and Breeding Studio offline support. */
-var BUILD_HASH = "618115b78bddff3ecd50e4ad8e141c364a0d3a00bb73b67a0f18a4c951cd5d27";
+var BUILD_HASH = "49740ae26f89270742ad378b71380873ae6086b6440518dab87c3ece4e811f47";
 var CACHE_PREFIX = "vgen:" + self.registration.scope + ":";
 var CACHE_NAME = CACHE_PREFIX + BUILD_HASH;
 var SCOPE_URL = new URL(self.registration.scope);
@@ -34,6 +34,7 @@ var PRECACHE = [
   "data/data-sims-unit2.js",
   "data/data-sims-unit3.js",
   "data/data-sims-practical.js",
+  "data/lab-guides.js",
 
   "js/store.js",
   "js/quiz.js",

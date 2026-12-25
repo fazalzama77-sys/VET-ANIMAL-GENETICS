@@ -152,7 +152,7 @@
       title: "Coefficient of Variation (CV%) & Standard Error of Mean (SEM = SD/√n)",
       memoryHook: "<b>CV% = (SD/Mean)×100</b> is UNIT-FREE (compares Elephants vs Mice!) · <b>SEM = SD/√n</b> shrinks 2× every time you quadruple n!",
       hint: "Slide Sample Size n from 4 → 100 and watch SEM shrink by √n while SD stays completely unchanged!",
-      interactiveCanvas: true,
+      interactiveCanvas: false, compareSEM: true,
       controls: [
         { id: "sampleSize", type: "slider", label: "Sample Size (n)", min: 4, max: 100, step: 4, value: 16, format: function (v) { return "n = " + v; } },
         { id: "outlier", type: "slider", label: "Herd Spread / Outlier", min: 12, max: 40, step: 0.5, value: 18, format: function (v) { return Number(v).toFixed(1); } }
@@ -258,7 +258,7 @@
       animated: false,
       controls: [
         { id: "dist", type: "toggle", label: "View", value: "normal", options: [{ value: "normal", label: "Standard Normal Curve" }] },
-        { id: "z", type: "slider", label: "Standard Normal Z-Score", min: -3.0, max: 3.0, step: 0.05, value: 1.96, format: function (v) { return "Z = " + Number(v).toFixed(2); } },
+        { id: "z", type: "slider", label: "Standard Normal Z-Score", min: -3.0, max: 3.0, step: 0.01, value: 1.96, format: function (v) { return "Z = " + Number(v).toFixed(2); } },
         { id: "mu", type: "slider", label: "Population Mean (μ)", min: 50, max: 150, step: 5, value: 100, format: function (v) { return "μ = " + v; } },
         { id: "sigma", type: "slider", label: "Standard Deviation (σ)", min: 5, max: 30, step: 1, value: 15, format: function (v) { return "σ = " + v; } }
       ],
@@ -305,7 +305,7 @@
       xLabel: "Heart Girth X (cm)",
       yLabel: "Predicted Body Weight Y (kg)",
       controls: [
-        { id: "r", type: "slider", label: "Strength of Relationship", min: -0.95, max: 0.98, step: 0.02, value: 0.90, format: function (v) { return "r = " + Number(v).toFixed(2); } }
+        { id: "r", type: "slider", label: "Strength of Relationship", min: -0.95, max: 0.98, step: 0.01, value: 0.90, format: function (v) { return "r = " + Number(v).toFixed(2); } }
       ],
       challenge: {
         q: "If Pearson r = 0.80 between Heart Girth and Body Weight, what % of variance in Body Weight is explained by Heart Girth?",
