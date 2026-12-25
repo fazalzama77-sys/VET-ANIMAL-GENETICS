@@ -4027,6 +4027,7 @@ const glossary = {
                         const tag = p.tagName.toLowerCase();
                         if (['script', 'style', 'button', 'a', 'input', 'textarea', 'kbd', 'code', 'pre', 'h1', 'h2', 'h3'].includes(tag) ||
                             p.classList.contains('glossary-term') ||
+                            p.classList.contains('math-symbol') ||
                             p.classList.contains('block--hl') ||
                             p.classList.contains('kicker') ||
                             p.classList.contains('chip')) {
@@ -4104,6 +4105,7 @@ const glossary = {
             </div>
         `;
 
+        formatFormulas(tip);
         const mark = el.querySelector('mark.hl-inline');
         if (mark && this._removeHighlight) {
             const remove = document.createElement('button');

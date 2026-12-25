@@ -516,6 +516,7 @@ window.simEngine = (function () {
   function createController(container, topicId, cfg, sharedState, isModal) {
     container.innerHTML = buildLabDOM(topicId, cfg, isModal);
     var root = container.querySelector(".sim-lab");
+    formatFormulas(root);
     var canvas = root.querySelector(".sim-lab__canvas");
     var readoutsEl = root.querySelector("[data-sim-readouts]");
     var benchEl = root.querySelector("[data-sim-bench]");
@@ -633,6 +634,7 @@ window.simEngine = (function () {
           '<span class="sim-readout__value">' + escHtml(r.value) + '</span>' +
         '</div>';
       }).join("");
+      if (readoutsEl.textContent.includes("_")) formatFormulas(readoutsEl);
     }
 
     function setBench(html) {
@@ -659,6 +661,7 @@ window.simEngine = (function () {
         '</div>' +
         '<div class="sim-challenge__fb" data-ch-fb hidden></div>';
 
+      formatFormulas(challengeEl);
       var optsWrap = challengeEl.querySelector(".sim-challenge__opts");
       var fbEl = challengeEl.querySelector("[data-ch-fb]");
       optsWrap.addEventListener("click", function (e) {
@@ -689,15 +692,20 @@ window.simEngine = (function () {
           fbEl.className = "sim-challenge__fb is-err";
           fbEl.innerHTML = "Almost! Look at the picture above and try one more time 😊 " + (opt.explain || "");
         }
+        formatFormulas(fbEl);
       });
     }
 
     function setInsight(text, formula) {
-      if (insightTextEl) insightTextEl.innerHTML = text || cfg.insight || "";
+      if (insightTextEl) {
+        insightTextEl.innerHTML = text || cfg.insight || "";
+        formatFormulas(insightTextEl);
+      }
       if (insightFormulaEl) {
         if (formula || cfg.formula) {
           insightFormulaEl.hidden = false;
           insightFormulaEl.textContent = formula || cfg.formula;
+          formatFormulas(insightFormulaEl);
         } else {
           insightFormulaEl.hidden = true;
         }

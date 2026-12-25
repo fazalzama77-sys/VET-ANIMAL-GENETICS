@@ -773,6 +773,7 @@ var app = (function () {
     var container = document.getElementById("home-why-content");
     if (!container) return;
     container.innerHTML = _renderWhyInner(item);
+    formatFormulas(container);
     toast("Loaded Mechanism #" + item.id + ": " + esc(shorten(item.title, 34)));
   }
 
@@ -812,6 +813,7 @@ var app = (function () {
     var container = document.getElementById("home-glossary-content");
     if (!container) return;
     container.innerHTML = _renderGlossaryInner(term, def);
+    formatFormulas(container);
     toast("High-Yield Term: " + esc(term));
   }
 
@@ -2113,6 +2115,7 @@ var app = (function () {
         var hlc = el("#topic-highlights-container");
         if (hlc) {
           hlc.innerHTML = renderHighlights(topicId);
+          formatFormulas(hlc);
           wireUnhlButtons(topicId);
         }
 
@@ -2555,6 +2558,7 @@ var app = (function () {
     wireUnhlButtons(t.id);
 
     var lessonMain = el(".lesson__main");
+    formatFormulas(lessonMain);
     // Restore marks inside the original glossary spans, just like a new selection.
     if (window.glossary && typeof window.glossary.decorate === 'function') {
       window.glossary.hideTooltip();
@@ -2798,6 +2802,7 @@ var app = (function () {
 
     var modal = document.getElementById("whyModalOverlay");
     if (modal) {
+      formatFormulas(modal);
       modal.style.display = "flex";
       void modal.offsetWidth; // Force layout reflow
       modal.classList.add("open");
@@ -3050,6 +3055,7 @@ var app = (function () {
           '</div>' +
         '</article>';
       }).join("");
+      formatFormulas(grid);
     }
 
     // Grid Event Delegation for robust clicking on both card and "Analyze" button
@@ -3446,6 +3452,7 @@ var app = (function () {
       '</div>';
 
     view.innerHTML = hudHtml + toolbarHtml + '<div class="stack" id="qa-list">' + questionsListHtml + '</div>' + noMatchHtml;
+    formatFormulas(el("#qa-list"));
 
     /* ------------------------------------------------------------
        INTERACTION WIRING — Live Search, Filters, Batch, Copy, HUD
@@ -4112,6 +4119,7 @@ var app = (function () {
         '</article>';
       }).join("");
 
+      formatFormulas(grid);
       applyGridPrefs();
     }
 
@@ -4726,6 +4734,7 @@ var app = (function () {
       }
 
       body.innerHTML = toolbarHtml + '<div id="hl-cards-container">' + cardsHtml + '</div>';
+      formatFormulas(el("#hl-cards-container"));
 
       // Wire search input
       var searchInput = el("#hl-search");
@@ -4840,6 +4849,7 @@ var app = (function () {
         : '<div class="empty"><h3>No matching terms</h3><p>No glossary definitions match your search or filter.</p></div>';
 
       body.innerHTML = toolbarHtml + cardsHtml;
+      formatFormulas(body);
 
       var searchInput = el("#gloss-search");
       if (searchInput) {

@@ -1,5 +1,5 @@
 /* Animal Genetics and Breeding Studio offline support. */
-var BUILD_HASH = "a778f8cc723c5f75306b5164d20e37c20bc7036812c0b2822f8e94a9d803035a";
+var BUILD_HASH = "618115b78bddff3ecd50e4ad8e141c364a0d3a00bb73b67a0f18a4c951cd5d27";
 var CACHE_PREFIX = "vgen:" + self.registration.scope + ":";
 var CACHE_NAME = CACHE_PREFIX + BUILD_HASH;
 var SCOPE_URL = new URL(self.registration.scope);
@@ -10,6 +10,7 @@ var PRECACHE = [
   "./",
   "index.html",
   "manifest.json",
+  "assets/fonts/Kalam-Regular.ttf",
 
   "assets/css/tokens.css",
   "assets/css/main.css",
@@ -47,6 +48,7 @@ var PRECACHE = [
   "js/simulations-unit1.js",
   "js/simulations-unit2.js",
   "js/simulations-unit3.js",
+  "js/formulas.js",
   "js/app.js",
 
   "images/icon-192.png",

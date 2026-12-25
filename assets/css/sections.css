@@ -216,6 +216,98 @@
 .block__body li + li { margin-top: var(--s2); }
 .block__body b { font-weight: 660; }
 
+/* Keep formulas in a legible pen face, including when reading offline. */
+@font-face {
+  font-family: "Kalam";
+  src: url("../fonts/Kalam-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+.math-inline, .math-symbol, code.math-formula, .math-frac, .math-root {
+  font-family: "Kalam", "Segoe Print", "Cambria Math", serif;
+  font-size: 1.24em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.math-symbol { white-space: nowrap; }
+/* Take a little of the slant out of the pen strokes. Apply it just once
+   so indices and fractions follow the same angle as their base. */
+.math-inline, code.math-formula, .math-symbol, .math-root, .math-frac {
+  transform: skewX(1.6deg);
+  transform-origin: 50% 65%;
+}
+.math-symbol, code.math-formula, .math-inline { display: inline-block; max-width: 100%; }
+:is(.math-inline, .math-symbol, .math-root, .math-frac, code.math-formula) :is(.math-symbol, .math-root, .math-frac) {
+  transform: none;
+  font-size: inherit;
+  color: inherit;
+}
+.math-symbol sub, code.math-formula sub {
+  position: relative;
+  top: .4em;
+  vertical-align: baseline;
+  font-size: .72em;
+  line-height: 0;
+}
+.math-separator { font-size: 0; line-height: 0; letter-spacing: 0; }
+.math-separator .hl-inline { padding: 0; border: none; }
+.math-symbol sub.math-index-print {
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-weight: 500;
+  padding-inline-start: .05em;
+}
+.math-symbol sup, code.math-formula sup {
+  vertical-align: super;
+  font-size: .72em;
+  line-height: 0;
+}
+.math-indices {
+  display: inline-grid;
+  vertical-align: baseline;
+  align-items: baseline;
+}
+.math-indices > * { grid-area: 1 / 1; }
+.math-indices > .math-power { position: relative; top: -.12em; }
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+  vertical-align: middle;
+  max-width: 100%;
+  line-height: 1.38;
+  margin: .12em .08em;
+}
+.math-num, .math-den { padding: .08em .2em; }
+.math-num { border-bottom: .06em solid currentColor; }
+.math-root { display: inline-flex; align-items: flex-start; max-width: 100%; vertical-align: middle; }
+.math-root > .math-radicand { margin-top: .1em; }
+.math-den > .math-root { margin-top: .15em; }
+.math-radicand > .math-group { display: inline-block; max-width: 100%; text-wrap: balance; }
+.math-radicand { border-top: .06em solid currentColor; min-width: 0; padding-inline: .08em; }
+code.math-formula {
+  max-width: 100%;
+  background: none;
+  padding: 0;
+  border: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-spacing: .07em;
+}
+code.math-formula--line {
+  display: inline-block;
+  font-size: clamp(1.6rem, 2.35vw, 2.1rem);
+  line-height: 1.65;
+  word-spacing: .14em;
+  border-bottom: 1px solid var(--accent-line);
+}
+@media (max-width: 540px) {
+  code.math-formula--line:has(.math-frac) { font-size: 1.38rem; }
+  .math-frac .math-frac { font-size: .9em; }
+}
+
 .block--key { background: var(--accent-soft); border-color: transparent; }
 .keylist { list-style: none; padding-left: 0; }
 .keylist li {

@@ -1141,6 +1141,7 @@ var quizApp = (function () {
 
       '</div>';
 
+    formatFormulas(host);
     run.tickAt = Date.now();
     wireRun(q);
   }
@@ -1879,6 +1880,7 @@ var quizApp = (function () {
           : '') +
       '</article>';
     }).join("");
+    formatFormulas(list);
   }
 
   function wireAnalysis(attempt, items) {
