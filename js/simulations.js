@@ -484,18 +484,20 @@ window.simEngine = (function () {
         '</div>' +
       '</div>' +
       '<div class="sim-tools">' +
-        '<span>' + (tip || "Use Next to change the example") + '</span>' +
-        '<button type="button" class="sim-btn" data-sim-act="zoom">Enlarge diagram</button>' +
+        '<span>' + (tip || "Tap Next to see what changes") + '</span>' +
+        '<button type="button" class="sim-btn" data-sim-act="zoom">Zoom in</button>' +
       '</div>' +
       '<div class="sim-lab__stage">' +
         '<canvas aria-label="' + escHtml(cfg.title) + '" class="sim-lab__canvas' + (is3D ? ' sim-lab__canvas--3d' : (cfg.interactiveCanvas ? ' sim-lab__canvas--interactive' : '')) + '"></canvas>' +
       '</div>' +
-      (hasControls ? '<details class="sim-options"><summary>Try your own settings</summary>' + controlsHtml + '</details>' : '') +
+      (hasControls ? '<details class="sim-options"><summary>Try it yourself</summary>' + controlsHtml + '</details>' : '') +
+      '<details class="sim-study"><summary>See results and study notes</summary>' +
+      '<div class="sim-guide__copy sim-detail" data-study></div>' +
       '<div class="sim-readouts" data-sim-readouts></div>' +
       '<details class="sim-data" hidden><summary>View data table</summary><div class="sim-bench" data-sim-bench></div></details>' +
       '<div class="sim-foot">' +
         '<div class="sim-foot__group">' +
-          (hasChallenge ? '<button type="button" class="sim-foot-btn ' + (locked ? 'sim-foot-btn--done' : 'sim-foot-btn--quiz') + '" data-sim-pop="check">' + (locked ? 'Quiz complete' : 'Check your understanding') + '</button>' : '') +
+          (hasChallenge ? '<button type="button" class="sim-foot-btn ' + (locked ? 'sim-foot-btn--done' : 'sim-foot-btn--quiz') + '" data-sim-pop="check">' + (locked ? 'Quiz complete' : 'Try a quiz') + '</button>' : '') +
           '<button type="button" class="sim-foot-btn" data-sim-pop="formula">Notes &amp; formula</button>' +
         '</div>' +
       '</div>' +
@@ -505,7 +507,7 @@ window.simEngine = (function () {
           '<p class="sim-insight__text" data-sim-insight-text></p>' +
           '<div class="sim-insight__formula" data-sim-insight-formula hidden></div>' +
         '</div>' +
-      '</div>' +
+      '</div></details>' +
     '</section>';
   }
 
@@ -595,14 +597,20 @@ window.simEngine = (function () {
       var custom = st.manual;
       var step = cfg.steps && cfg.steps[st.step];
       var last = hasSteps && st.step === cfg.steps.length - 1;
-      var heading = custom ? "Your experiment" : hasSteps ? "Step " + (st.step + 1) + " of " + cfg.steps.length : "Explore";
-      var note = custom ? "Compare the results below with the guided example. Change one setting at a time to see its effect."
+      var heading = custom ? "Your experiment" : hasSteps ? (last ? "What we learned · " : "Step ") + (st.step + 1) + " of " + cfg.steps.length : "Explore";
+      var note = custom ? "You changed the picture. Look below to compare your results with the example."
         : step && step.note || cfg.memoryHook || "";
       if (heading !== progress.textContent) progress.textContent = heading;
       if (captionBodyEl.innerHTML !== note) captionBodyEl.innerHTML = note;
-      back.hidden = next.hidden = !hasSteps;
+      var study = root.querySelector(".sim-study");
+      if (custom && !st.wasManual) study.open = true;
+      st.wasManual = custom;
+      root.querySelector("[data-study]").textContent = custom ? "" : step.detail;
+      next.hidden = !hasSteps;
+      back.hidden = !st.step && !custom;
+      root.querySelector(".sim-tools span").textContent = stage.classList.contains("is-enlarged") ? "Scroll sideways for details" : custom || last ? (originalTip.startsWith("Tap Next") ? "" : originalTip) : "Tap Next to see what changes";
       back.disabled = !custom && !st.step;
-      next.textContent = custom ? "Resume step " + (st.step + 1) : last ? "Repeat example" : "Next step →";
+      next.textContent = custom ? "Resume step " + (st.step + 1) : last ? "Start again" : "Next →";
     }
 
     function syncControlsFromState() {
@@ -809,6 +817,7 @@ window.simEngine = (function () {
       // Some presets change just one field of the previous example.
       for (var i = 1; i <= st.step; i++) cfg.steps[i].apply(st);
       if (options) options.open = false;
+      root.querySelector(".sim-study").open = false;
       setPop("");
       syncControlsFromState();
       renderFrame();
@@ -832,7 +841,7 @@ window.simEngine = (function () {
       } else if (act === "zoom") {
         var enlarged = stage.classList.toggle("is-enlarged");
         root.querySelector(".sim-tools span").textContent = enlarged ? "Scroll sideways for details" : originalTip;
-        zoomBtn.textContent = enlarged ? "Fit diagram" : "Enlarge diagram";
+        zoomBtn.textContent = enlarged ? "Zoom out" : "Zoom in";
         renderFrame();
         stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
       } else if (act === "play") {
@@ -843,7 +852,7 @@ window.simEngine = (function () {
         st.playing = st.manual = false;
         stage.classList.remove("is-enlarged");
         root.querySelector(".sim-tools span").textContent = originalTip;
-        zoomBtn.textContent = "Enlarge diagram";
+        zoomBtn.textContent = "Zoom in";
         root.querySelectorAll("details").forEach(function (d) { d.open = false; });
         setPop("");
         st.t = 0;

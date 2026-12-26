@@ -849,3 +849,7 @@
   .sim-lab .sim-btn { padding-inline: 10px; }
   .sim-lab .sim-foot-btn { white-space: normal; }
 }
+.sim-detail:not(:empty) { padding: var(--s4); color: var(--text); }
+.sim-study { background: var(--surface); }
+.sim-guide__copy { font-size: 16px; }
+.sim-guide__nav .sim-btn--primary { min-width: 122px; }
